@@ -2,6 +2,13 @@
 
 As versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## 0.5.0 - 2026-12-30
+
+- O exemplar avaliado fica na URL: recarregar não apaga os dados e o link pode ser compartilhado.
+- Corrige o campo de número que não deixava apagar para digitar outro valor.
+- Prévia com imagem e descrição ao compartilhar o link.
+- Licença: todos os direitos reservados.
+
 ## 0.4.1 - 2026-12-30
 
 - Remove a nota de rodapé e os asteriscos das cartas.
