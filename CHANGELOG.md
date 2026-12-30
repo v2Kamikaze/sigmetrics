@@ -2,6 +2,11 @@
 
 As versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## 0.3.0 - 2026-12-30
+
+- Verificação antes do push e na CI: lint, tipos, testes com cobertura mínima, build, busca de segredos e auditoria de dependências.
+- O push é bloqueado por commit fora do padrão, coautoria do Claude ou mudança no app sem nova versão.
+
 ## 0.2.2 - 2026-12-30
 
 - Corrige o sprite cobrindo o nome nas cartas em telas de celular.
