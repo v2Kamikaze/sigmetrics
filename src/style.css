@@ -17,22 +17,83 @@
   --color-gold: #f2d97a;
   --color-good: #6fdc8c;
   --color-bad: #ff8c7a;
+  --color-well: #0000004d;
+  --color-track: #ffffff14;
+  --color-side: #0b0a18;
   --font-sans: "JetBrains Mono", ui-monospace, monospace;
-  --shadow-block: 4px 4px 0 #0b0a18;
-  --animate-float: float 4s ease-in-out infinite;
+  --shadow-block:
+    1px 1px 0 var(--color-line), 2px 2px 0 var(--color-side), 3px 3px 0 var(--color-side),
+    4px 4px 0 var(--color-side), 5px 5px 0 var(--color-side), 6px 6px 0 var(--color-side), 12px 14px 18px #0005;
+}
 
-  @keyframes float {
-    50% {
-      transform: translateY(-8px);
-    }
+/* cor de tipo ou raridade usada como texto: escurecida no tema claro para continuar legível */
+@utility text-tone {
+  color: color-mix(in srgb, var(--c) var(--tone), black);
+}
+
+/* contorno que destaca o sprite do fundo */
+@utility sprite-volume {
+  filter: drop-shadow(1px 0 0 #0009) drop-shadow(-1px 0 0 #0009);
+}
+
+/* botão com altura: afunda ao ser pressionado */
+@utility key {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-option);
+  box-shadow: 0 4px 0 var(--color-side);
+  transition:
+    transform 80ms,
+    box-shadow 80ms;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 var(--color-side);
+  }
+  &:active,
+  &[aria-pressed="true"] {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--color-side);
   }
 }
 
 @layer base {
   :root {
     color-scheme: dark;
+    --tone: 100%;
     line-height: normal;
     font-weight: 500;
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --tone: 48%;
+    --color-bg: #e7e9f8;
+    --color-panel: #ffffff;
+    --color-head: #dcdff5;
+    --color-field: #f3f4fc;
+    --color-option: #f6f7fe;
+    --color-selected: #d5f3ee;
+    --color-line: #6b66a8;
+    --color-ink: #17142e;
+    --color-muted: #45416a;
+    --color-acc: #0b6b61;
+    --color-gold: #855c00;
+    --color-good: #14703a;
+    --color-bad: #b3301d;
+    --color-well: #1714320f;
+    --color-track: #17143217;
+    --color-side: #a9a6d4;
+  }
+  /* piso em grade isométrica */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.16;
+    background-image:
+      repeating-linear-gradient(26.565deg, var(--color-line) 0 1px, transparent 1px 36px),
+      repeating-linear-gradient(-26.565deg, var(--color-line) 0 1px, transparent 1px 36px);
   }
   body {
     min-height: 100vh;

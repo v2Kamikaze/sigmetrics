@@ -1,14 +1,14 @@
-import { LIMITS, RARITIES } from '../../engine/pokemon/pokemon.constants'
-import { isNature, NATURE_NAMES } from '../../engine/pokemon/pokemon.helpers'
-import { RARITY_COLORS, SHINY_COLOR } from '../shared/colors.constants'
-import { cssVars } from '../shared/dom.helpers'
+import { LIMITS, RARITIES } from '@/engine/pokemon/pokemon.constants'
+import { isNature, NATURE_NAMES } from '@/engine/pokemon/pokemon.helpers'
+import { RARITY_COLORS, SHINY_COLOR } from '@/ui/shared/colors.constants'
+import { cssVars } from '@/ui/shared/dom.helpers'
 import { IvSliders } from './iv-sliders.component'
 import { useSpecimen } from './specimen.context'
 import { natureLabel } from './specimen.helpers'
 import { FIELD } from './specimen.styles'
 
 const TOGGLE =
-  'rounded-xs border border-line px-3.5 py-1.5 text-(--c) aria-pressed:border-(--c) aria-pressed:bg-(--c)/18 aria-pressed:shadow-[0_0_16px_-4px_var(--c)]'
+  'key px-3.5 py-1.5 text-tone aria-pressed:!border-ink aria-pressed:!bg-(--c) aria-pressed:!text-[#14122a] aria-pressed:font-extrabold'
 
 export function SpecimenForm() {
   const { specimen, update, setLevel } = useSpecimen()

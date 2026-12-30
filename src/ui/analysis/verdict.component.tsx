@@ -1,6 +1,6 @@
-import type { Recommendation } from '../../engine/recommendation/recommendation'
-import { Eyebrow } from '../shared/eyebrow.component'
-import { Sprite } from '../shared/sprite.component'
+import type { Recommendation } from '@/engine/recommendation/recommendation'
+import { Eyebrow } from '@/ui/shared/eyebrow.component'
+import { Sprite } from '@/ui/shared/sprite.component'
 
 export function Verdict({ recommendation, shiny }: { recommendation: Recommendation; shiny: boolean }) {
   const { title, best, winners, reasons, worthCollecting } = recommendation
@@ -13,7 +13,7 @@ export function Verdict({ recommendation, shiny }: { recommendation: Recommendat
             id={species.id}
             shiny={shiny}
             name={species.name}
-            className="size-37.5 drop-shadow-[0_14px_14px_#000a]"
+            className={`sprite-volume ${winners.length > 2 ? 'size-24' : 'size-32'}`}
           />
         ))}
       </div>
