@@ -2,6 +2,10 @@
 
 As versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## 0.4.1 - 2026-12-30
+
+- Remove a nota de rodapé e os asteriscos das cartas.
+
 ## 0.4.0 - 2026-12-30
 
 - Temas claro e escuro, com a escolha guardada no navegador.
