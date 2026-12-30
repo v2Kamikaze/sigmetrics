@@ -2,6 +2,7 @@ import { LIMITS, RARITIES } from '@/engine/pokemon/pokemon.constants'
 import { isNature, NATURE_NAMES } from '@/engine/pokemon/pokemon.helpers'
 import { RARITY_COLORS, SHINY_COLOR } from '@/ui/shared/colors.constants'
 import { cssVars } from '@/ui/shared/dom.helpers'
+import { NumberField } from '@/ui/shared/number-field.component'
 import { IvSliders } from './iv-sliders.component'
 import { useSpecimen } from './specimen.context'
 import { natureLabel } from './specimen.helpers'
@@ -38,16 +39,10 @@ export function SpecimenForm() {
         </button>
       </div>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-3">
-        <label className="grid gap-1.5 text-[15px] text-muted">
-          Nível
-          <input
-            className={FIELD}
-            type="number"
-            {...LIMITS.level}
-            value={specimen.level}
-            onChange={(event) => setLevel(Number(event.target.value))}
-          />
-        </label>
+        <div className="grid gap-1.5 text-[15px] text-muted">
+          <label htmlFor="level">Nível</label>
+          <NumberField id="level" className={FIELD} limit={LIMITS.level} value={specimen.level} onCommit={setLevel} />
+        </div>
         <label className="grid gap-1.5 text-[15px] text-muted">
           Natureza
           <select

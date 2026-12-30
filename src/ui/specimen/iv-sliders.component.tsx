@@ -1,6 +1,7 @@
 import { LIMITS, STAT_LABELS, STATS } from '@/engine/pokemon/pokemon.constants'
 import { sumStats } from '@/engine/pokemon/pokemon.helpers'
 import { Eyebrow } from '@/ui/shared/eyebrow.component'
+import { NumberField } from '@/ui/shared/number-field.component'
 import { useSpecimen } from './specimen.context'
 import { FIELD } from './specimen.styles'
 
@@ -27,13 +28,12 @@ export function IvSliders() {
               value={ivs[stat]}
               onChange={(event) => setIv(stat, Number(event.target.value))}
             />
-            <input
-              type="number"
+            <NumberField
               className={FIELD}
-              {...LIMITS.iv}
+              limit={LIMITS.iv}
               value={ivs[stat]}
-              aria-label={`IV ${STAT_LABELS[stat]}`}
-              onChange={(event) => setIv(stat, Number(event.target.value))}
+              label={`IV ${STAT_LABELS[stat]}`}
+              onCommit={(iv) => setIv(stat, iv)}
             />
           </label>
         ))}
