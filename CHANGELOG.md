@@ -2,6 +2,13 @@
 
 As versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## 0.4.0 - 2026-12-30
+
+- Temas claro e escuro, com a escolha guardada no navegador.
+- Visual 2,5D: painéis e botões com volume, contorno nos sprites e piso em grade isométrica.
+- Tela um pouco mais larga.
+- Imports com os prefixos `@/` e `@data/`.
+
 ## 0.3.0 - 2026-12-30
 
 - Verificação antes do push e na CI: lint, tipos, testes com cobertura mínima, build, busca de segredos e auditoria de dependências.
