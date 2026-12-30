@@ -25,11 +25,6 @@ export function AnalysisResults({ species, specimen }: { species: Species; speci
           />
         ))}
       </section>
-      <p className="text-sm text-muted">
-        * Estimativa do Sigmetrics, não é regra do jogo. Fórmulas lidas da wiki e ainda não conferidas no jogo.
-        {hasEvolutions &&
-          ' Evoluções vindas dos jogos tradicionais: seguem a regra tradicional; pedras e níveis do Sigma não foram conferidos.'}
-      </p>
     </>
   )
 }

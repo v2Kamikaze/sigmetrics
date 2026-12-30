@@ -59,7 +59,7 @@ export function ResultCard({ result, current, shiny, maxStat }: Props) {
         </div>
         <div className={BOX}>
           <b className={BIG}>{ivFit}%</b>
-          <small className={SMALL}>encaixe IV*</small>
+          <small className={SMALL}>encaixe IV</small>
         </div>
       </div>
       <ul className="my-3.5 grid gap-1.5">
@@ -77,7 +77,7 @@ export function ResultCard({ result, current, shiny, maxStat }: Props) {
         ))}
       </ul>
       <p className="mt-1.5 text-[15px]">
-        Natureza*: <b>{natureFit === 'neutra' ? 'quase neutra' : natureFit}</b>
+        Natureza: <b>{natureFit === 'neutra' ? 'quase neutra' : natureFit}</b>
       </p>
       {strengths.length > 0 && <p className="mt-1.5 text-[15px] text-good">▲ IV alto em {names(strengths)}</p>}
       {weaknesses.length > 0 && <p className="mt-1.5 text-[15px] text-bad">▼ IV baixo em {names(weaknesses)}</p>}
