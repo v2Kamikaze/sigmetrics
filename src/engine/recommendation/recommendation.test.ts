@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { evaluate } from '../evaluation.helpers'
-import { mapStats } from '../pokemon/pokemon.helpers'
-import { getDescendants, getLine, getSpecies } from '../pokemon/pokemon.repository'
-import type { Specimen, Stats } from '../pokemon/pokemon.types'
+import { evaluate } from '@/engine/evaluation.helpers'
+import { mapStats } from '@/engine/pokemon/pokemon.helpers'
+import { getDescendants, getLine, getSpecies } from '@/engine/pokemon/pokemon.repository'
+import type { Specimen, Stats } from '@/engine/pokemon/pokemon.types'
 import { recommend } from './recommendation'
 
 const zero = mapStats(() => 0)

@@ -1,6 +1,6 @@
 import { createContext, type ReactNode, useContext, useState } from 'react'
-import { LIMITS } from '../../engine/pokemon/pokemon.constants'
-import type { Species, Specimen, Stat } from '../../engine/pokemon/pokemon.types'
+import { LIMITS } from '@/engine/pokemon/pokemon.constants'
+import type { Species, Specimen, Stat } from '@/engine/pokemon/pokemon.types'
 import { clamp, INITIAL_SPECIMEN } from './specimen.helpers'
 
 export type Selection = { status: 'empty' } | { status: 'selected'; species: Species }

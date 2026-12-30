@@ -1,8 +1,8 @@
 import { useMemo } from 'react'
-import { evaluate } from '../../engine/evaluation.helpers'
-import { getLine } from '../../engine/pokemon/pokemon.repository'
-import type { Species, Specimen } from '../../engine/pokemon/pokemon.types'
-import { recommend } from '../../engine/recommendation/recommendation'
+import { evaluate } from '@/engine/evaluation.helpers'
+import { getLine } from '@/engine/pokemon/pokemon.repository'
+import type { Species, Specimen } from '@/engine/pokemon/pokemon.types'
+import { recommend } from '@/engine/recommendation/recommendation'
 
 export function useAnalysis(species: Species, specimen: Specimen) {
   return useMemo(() => {

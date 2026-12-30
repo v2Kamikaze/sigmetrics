@@ -1,6 +1,6 @@
-import table from '../../../data/evolucoes.json'
-import calculator from '../../../data/sigma-calculadora.json'
-import tierList from '../../../data/sigma-tierlist.json'
+import table from '@data/evolucoes.json'
+import calculator from '@data/sigma-calculadora.json'
+import tierList from '@data/sigma-tierlist.json'
 import { POKEMON_TYPES, ROLES, TIERS } from './pokemon.constants'
 import type { NonEmpty, Species, Tier } from './pokemon.types'
 

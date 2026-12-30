@@ -1,5 +1,5 @@
-import type { Evaluation } from '../evaluation.helpers'
-import type { NonEmpty, Specimen } from '../pokemon/pokemon.types'
+import type { Evaluation } from '@/engine/evaluation.helpers'
+import type { NonEmpty, Specimen } from '@/engine/pokemon/pokemon.types'
 import { reasonRule } from './reason.rules'
 import { buildContext, type RecommendationContext } from './recommendation.context'
 import { DEFAULT_VERDICT, type VerdictKind, verdictRule } from './verdict.rules'

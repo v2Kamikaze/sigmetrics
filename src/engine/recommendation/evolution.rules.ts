@@ -1,7 +1,7 @@
 // Restrições: quais evoluções este exemplar consegue fazer, conforme as condições cadastradas nos dados.
-import { computeStats, type Evaluation } from '../evaluation.helpers'
-import { getStatRequirements } from '../pokemon/pokemon.repository'
-import type { Specimen } from '../pokemon/pokemon.types'
+import { computeStats, type Evaluation } from '@/engine/evaluation.helpers'
+import { getStatRequirements } from '@/engine/pokemon/pokemon.repository'
+import type { Specimen } from '@/engine/pokemon/pokemon.types'
 
 const SIGNS: Record<number, string> = { [-1]: '<', 0: '=', 1: '>' }
 

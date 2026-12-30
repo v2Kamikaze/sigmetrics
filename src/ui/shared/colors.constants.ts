@@ -1,4 +1,4 @@
-import type { PokemonType, Rarity } from '../../engine/pokemon/pokemon.types'
+import type { PokemonType, Rarity } from '@/engine/pokemon/pokemon.types'
 
 export const TYPE_COLORS: Record<PokemonType, string> = {
   NORMAL: '#c9c3db',

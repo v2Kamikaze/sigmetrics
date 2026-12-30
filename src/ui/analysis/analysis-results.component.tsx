@@ -1,5 +1,5 @@
-import { STATS } from '../../engine/pokemon/pokemon.constants'
-import type { Species, Specimen } from '../../engine/pokemon/pokemon.types'
+import { STATS } from '@/engine/pokemon/pokemon.constants'
+import type { Species, Specimen } from '@/engine/pokemon/pokemon.types'
 import { useAnalysis } from './analysis.hook'
 import { Comparison } from './comparison.component'
 import { ResultCard } from './result-card.component'

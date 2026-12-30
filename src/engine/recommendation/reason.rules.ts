@@ -1,5 +1,5 @@
 // Motivos listados no veredito, na ordem em que aparecem.
-import { STATS } from '../pokemon/pokemon.constants'
+import { STATS } from '@/engine/pokemon/pokemon.constants'
 import { statNames } from './recommendation.context'
 import { all, when } from './rule.helpers'
 

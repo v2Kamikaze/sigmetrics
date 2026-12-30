@@ -1,7 +1,7 @@
-import type { Evaluation } from '../evaluation.helpers'
-import { STAT_LABELS, STATS } from '../pokemon/pokemon.constants'
-import { evolvesWithin } from '../pokemon/pokemon.repository'
-import type { NonEmpty, Specimen, Stat } from '../pokemon/pokemon.types'
+import type { Evaluation } from '@/engine/evaluation.helpers'
+import { STAT_LABELS, STATS } from '@/engine/pokemon/pokemon.constants'
+import { evolvesWithin } from '@/engine/pokemon/pokemon.repository'
+import type { NonEmpty, Specimen, Stat } from '@/engine/pokemon/pokemon.types'
 import { restrictEvolutions } from './evolution.rules'
 
 /** diferença de nota considerada empate */

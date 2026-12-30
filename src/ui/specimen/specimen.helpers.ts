@@ -1,6 +1,6 @@
-import { NATURES, STAT_LABELS } from '../../engine/pokemon/pokemon.constants'
-import { isNeutral, mapStats } from '../../engine/pokemon/pokemon.helpers'
-import type { Limit, Nature, Specimen } from '../../engine/pokemon/pokemon.types'
+import { NATURES, STAT_LABELS } from '@/engine/pokemon/pokemon.constants'
+import { isNeutral, mapStats } from '@/engine/pokemon/pokemon.helpers'
+import type { Limit, Nature, Specimen } from '@/engine/pokemon/pokemon.types'
 
 export const INITIAL_SPECIMEN: Specimen = {
   ivs: mapStats(() => 15),

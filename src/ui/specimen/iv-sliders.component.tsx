@@ -1,6 +1,6 @@
-import { LIMITS, STAT_LABELS, STATS } from '../../engine/pokemon/pokemon.constants'
-import { sumStats } from '../../engine/pokemon/pokemon.helpers'
-import { Eyebrow } from '../shared/eyebrow.component'
+import { LIMITS, STAT_LABELS, STATS } from '@/engine/pokemon/pokemon.constants'
+import { sumStats } from '@/engine/pokemon/pokemon.helpers'
+import { Eyebrow } from '@/ui/shared/eyebrow.component'
 import { useSpecimen } from './specimen.context'
 import { FIELD } from './specimen.styles'
 

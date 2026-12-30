@@ -1,6 +1,6 @@
-import type { Evaluation } from '../../engine/evaluation.helpers'
-import { STAT_LABELS, STATS } from '../../engine/pokemon/pokemon.constants'
-import { Panel } from '../shared/panel.component'
+import type { Evaluation } from '@/engine/evaluation.helpers'
+import { STAT_LABELS, STATS } from '@/engine/pokemon/pokemon.constants'
+import { Panel } from '@/ui/shared/panel.component'
 
 const ROWS: [string, (result: Evaluation) => number][] = [
   ['Nota', (r) => r.score],
