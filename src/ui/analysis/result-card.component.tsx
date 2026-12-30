@@ -32,7 +32,7 @@ export function ResultCard({ result, current, shiny, maxStat }: Props) {
         <Eyebrow>{current ? 'forma atual' : 'evolução'}</Eyebrow>
         <span className="rounded-xs border border-line px-2.5 py-0.5 text-[13px]">{tier}</span>
       </header>
-      <div className="relative grid h-42.5 translate-z-12.5 place-items-center after:absolute after:bottom-1.5 after:h-4.5 after:w-3/5 after:rounded-[50%] after:bg-[radial-gradient(color-mix(in_srgb,var(--c)_55%,transparent),transparent_70%)]">
+      <div className="relative grid h-42.5 place-items-center after:absolute after:bottom-1.5 after:h-4.5 after:w-3/5 after:rounded-[50%] after:bg-[radial-gradient(color-mix(in_srgb,var(--c)_55%,transparent),transparent_70%)]">
         <Sprite
           id={species.id}
           shiny={shiny}
