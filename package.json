@@ -1,6 +1,6 @@
 {
   "name": "sigmetrics",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,7 +10,13 @@
     "test": "vitest run",
     "lint": "biome check",
     "lint:fix": "biome check --write",
-    "sprites": "node scripts/download-sprites.mjs"
+    "sprites": "node scripts/download-sprites.mjs",
+    "typecheck": "tsc --noEmit",
+    "test:coverage": "vitest run --coverage",
+    "secrets": "secretlint \"**/*\"",
+    "audit": "npm audit --audit-level=high",
+    "verify": "npm run lint && npm run typecheck && npm run test:coverage && npm run build && npm run secrets && npm run audit",
+    "prepare": "git config core.hooksPath .githooks || true"
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "^6.0.1",
@@ -19,10 +25,13 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
+    "@secretlint/secretlint-rule-preset-recommend": "^13.1.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "secretlint": "^15.5.0",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",
