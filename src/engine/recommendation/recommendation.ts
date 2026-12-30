@@ -1,0 +1,54 @@
+import type { Evaluation } from '../evaluation.helpers'
+import type { NonEmpty, Specimen } from '../pokemon/pokemon.types'
+import { reasonRule } from './reason.rules'
+import { buildContext, type RecommendationContext } from './recommendation.context'
+import { DEFAULT_VERDICT, type VerdictKind, verdictRule } from './verdict.rules'
+
+export interface Recommendation {
+  readonly title: string
+  readonly kind: VerdictKind
+  /** forma que o veredito aponta */
+  readonly best: Evaluation
+  /** formas em destaque (mais de uma em empate) */
+  readonly winners: NonEmpty<Evaluation>
+  readonly reasons: readonly string[]
+  readonly worthCollecting: boolean
+}
+
+interface Outcome {
+  readonly target: (context: RecommendationContext) => Evaluation
+  readonly winners: (context: RecommendationContext) => NonEmpty<Evaluation>
+  readonly title: (names: string) => string
+}
+
+const tiedForms = ({ tied, current }: RecommendationContext): NonEmpty<Evaluation> => {
+  const [leader = current, ...rest] = tied
+  return [leader, ...rest]
+}
+const bestForm = ({ best }: RecommendationContext) => best
+
+/** Como cada veredito é apresentado. */
+const OUTCOMES: Record<VerdictKind, Outcome> = {
+  skip: { target: bestForm, winners: tiedForms, title: () => 'Não investir: procure outro exemplar' },
+  keep: { target: (c) => c.current, winners: (c) => [c.current], title: (names) => `Manter como ${names}` },
+  tie: { target: bestForm, winners: tiedForms, title: (names) => `Empate: ${names}` },
+  either: { target: bestForm, winners: (c) => [c.current, c.best], title: (names) => `Tanto faz: ${names}` },
+  evolve: { target: bestForm, winners: tiedForms, title: (names) => `Evoluir para ${names}` },
+}
+
+/** ESTIMADO: recomendação do Sigmetrics. O primeiro item da linha é a forma atual. */
+export function recommend(line: NonEmpty<Evaluation>, specimen: Specimen): Recommendation {
+  const context = buildContext(line, specimen)
+  const [verdict = DEFAULT_VERDICT] = verdictRule(context)
+  const outcome = OUTCOMES[verdict.kind]
+  const winners = outcome.winners(context)
+
+  return {
+    kind: verdict.kind,
+    title: outcome.title(winners.map((w) => w.species.name).join(' ou ')),
+    best: outcome.target(context),
+    winners,
+    reasons: [...context.restrictionReasons, ...verdict.reasons, ...reasonRule(context)],
+    worthCollecting: specimen.shiny || specimen.rarity >= 1.6,
+  }
+}
