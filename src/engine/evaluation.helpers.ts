@@ -1,0 +1,100 @@
+import { NATURES, STATS } from './pokemon/pokemon.constants'
+import { mapStats, NATURE_NAMES, natureMult, sumStats } from './pokemon/pokemon.helpers'
+import { getTier } from './pokemon/pokemon.repository'
+import type { RarityMult, Species, Specimen, Stat, Stats, Tier } from './pokemon/pokemon.types'
+
+export type NatureFit = 'favorece' | 'prejudica' | 'neutra'
+
+export interface Evaluation {
+  readonly species: Species
+  readonly stats: Stats
+  readonly power: number
+  readonly genetics: number
+  /** ESTIMADO: 0–100, quanto os IVs altos caem nos atributos que importam */
+  readonly ivFit: number
+  readonly natureFit: NatureFit
+  /** ESTIMADO: ivFit ajustado pela natureza */
+  readonly score: number
+  readonly tier: Tier
+  readonly strengths: readonly Stat[]
+  readonly weaknesses: readonly Stat[]
+}
+
+// Fórmulas transcritas do JavaScript da calculadora da wiki (2026-12-30).
+// Ainda não conferidas contra um Pokémon dentro do jogo.
+
+const rawStat = (base: number, iv: number, level: number, stat: Stat) =>
+  Math.floor((2 * base + iv) * 0.63 * (level / 100)) + (stat === 'hp' ? 0 : 5)
+
+const scale = (value: number, factor: number) => Math.max(1, Math.round(value * factor))
+
+export function computeStats(
+  { base, shinyMult }: Pick<Species, 'base' | 'shinyMult'>,
+  { ivs, level, rarity, nature, shiny }: Specimen,
+): Stats {
+  return mapStats((stat) => {
+    let value = scale(rawStat(base[stat], ivs[stat], level, stat), rarity)
+    if (shiny && stat !== 'speed') value = scale(value, shinyMult)
+    if (stat !== 'hp') value = scale(value, natureMult(nature, stat))
+    return value
+  })
+}
+
+export const computePower = (stats: Stats, rarity: RarityMult): number =>
+  Math.round(sumStats((stat) => stats[stat]) * rarity)
+
+function geneticValue(base: Stats, { ivs, rarity, nature }: Pick<Specimen, 'ivs' | 'rarity' | 'nature'>) {
+  const average = (stat: Stat) => rawStat(base[stat], 15.5, 100, stat)
+  const natureFactor = sumStats((stat) => average(stat) * natureMult(nature, stat)) / sumStats(average)
+  return sumStats((stat) => rawStat(base[stat], ivs[stat], 100, stat)) * rarity * rarity * natureFactor
+}
+
+const PERFECT_IVS = mapStats(() => 31)
+
+/** Percentual de genética: quanto o exemplar chega do teto da própria espécie. */
+export function computeGenetics(base: Stats, specimen: Specimen): number {
+  const ceiling = Math.max(
+    ...NATURE_NAMES.map((nature) => geneticValue(base, { ivs: PERFECT_IVS, rarity: 1.8, nature })),
+  )
+  return Math.max(0, Math.min(100, Math.floor((geneticValue(base, specimen) / ceiling) * 100)))
+}
+
+/** ESTIMADO: peso de cada IV conforme os atributos-base e a função. Não é regra do jogo. */
+export function weights({ base, role }: Species): Stats {
+  const highest = Math.max(...STATS.map((stat) => base[stat]))
+  const relative = mapStats((stat) => (base[stat] / highest) ** 2)
+
+  if (role === 'attacker') {
+    // o ataque menos usado pela espécie quase não conta
+    const unused = base.atk >= base.spAtk ? 'spAtk' : 'atk'
+    return { ...relative, [unused]: relative[unused] * 0.3 }
+  }
+  return {
+    ...relative,
+    hp: Math.max(relative.hp, 0.8),
+    def: Math.max(relative.def, 0.7),
+    spDef: Math.max(relative.spDef, 0.7),
+  }
+}
+
+export function evaluate(species: Species, specimen: Specimen): Evaluation {
+  const { ivs, rarity, nature, shiny } = specimen
+  const stats = computeStats(species, specimen)
+  const weight = weights(species)
+  const ivFit = Math.round((sumStats((s) => weight[s] * ivs[s]) / (31 * sumStats((s) => weight[s]))) * 100)
+  const delta = weight[NATURES[nature].up] - weight[NATURES[nature].down]
+  const keyStats = [...STATS].sort((a, b) => weight[b] - weight[a]).slice(0, 3)
+
+  return {
+    species,
+    stats,
+    ivFit,
+    power: computePower(stats, rarity),
+    genetics: computeGenetics(species.base, specimen),
+    natureFit: delta > 0.2 ? 'favorece' : delta < -0.2 ? 'prejudica' : 'neutra',
+    score: Math.max(0, Math.min(100, Math.round(ivFit + delta * 12))),
+    tier: getTier(species.id, shiny),
+    strengths: keyStats.filter((s) => ivs[s] >= 24),
+    weaknesses: keyStats.filter((s) => ivs[s] <= 10),
+  }
+}
