@@ -1,0 +1,49 @@
+@import "tailwindcss";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/700.css";
+@import "@fontsource/jetbrains-mono/800.css";
+
+@theme {
+  --color-bg: #100e22;
+  --color-panel: #1b1835;
+  --color-head: #2b2755;
+  --color-field: #080d19;
+  --color-option: #101a2e;
+  --color-selected: #12323a;
+  --color-line: #5d57a0;
+  --color-ink: #ffffff;
+  --color-muted: #d8d6f0;
+  --color-acc: #7fded0;
+  --color-gold: #f2d97a;
+  --color-good: #6fdc8c;
+  --color-bad: #ff8c7a;
+  --font-sans: "JetBrains Mono", ui-monospace, monospace;
+  --shadow-block: 4px 4px 0 #0b0a18;
+  --animate-float: float 4s ease-in-out infinite;
+
+  @keyframes float {
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    line-height: normal;
+    font-weight: 500;
+  }
+  body {
+    min-height: 100vh;
+    background: var(--color-bg);
+    color: var(--color-ink);
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-acc);
+    outline-offset: 2px;
+  }
+}
