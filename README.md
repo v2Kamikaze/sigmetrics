@@ -9,6 +9,10 @@ Informe os dados dele e veja o melhor caminho, com os motivos.
 
 ## [▶ Abrir o Sigmetrics](https://v2kamikaze.github.io/sigmetrics/)
 
+<img src="docs/screenshots/desktop.png" alt="No computador: recomendação para um Eevee e comparação entre as evoluções" width="900">
+
+### No celular
+
 <img src="docs/screenshots/mobile.png" alt="Três telas no celular: dados do Eevee, recomendação e detalhes da evolução">
 
 </div>
