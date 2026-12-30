@@ -1,14 +1,19 @@
-import { createContext, type ReactNode, useContext, useState } from 'react'
+import { createContext, type ReactNode, useContext, useEffect, useState } from 'react'
 import { LIMITS } from '@/engine/pokemon/pokemon.constants'
 import type { Species, Specimen, Stat } from '@/engine/pokemon/pokemon.types'
-import { clamp, INITIAL_SPECIMEN } from './specimen.helpers'
-
-export type Selection = { status: 'empty' } | { status: 'selected'; species: Species }
+import { clamp } from './specimen.helpers'
+import type { Selection } from './specimen.types'
+import { fromSearch, toSearch } from './specimen-url.helpers'
 
 function useSpecimenState() {
-  const [selection, setSelection] = useState<Selection>({ status: 'empty' })
-  const [specimen, setSpecimen] = useState(INITIAL_SPECIMEN)
+  const [initial] = useState(() => fromSearch(window.location.search))
+  const [selection, setSelection] = useState<Selection>(initial.selection)
+  const [specimen, setSpecimen] = useState(initial.specimen)
   const update = (changes: Partial<Specimen>) => setSpecimen((previous) => ({ ...previous, ...changes }))
+
+  useEffect(() => {
+    history.replaceState(null, '', toSearch(selection, specimen) || window.location.pathname)
+  }, [selection, specimen])
 
   return {
     selection,
