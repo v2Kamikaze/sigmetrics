@@ -2,6 +2,10 @@
 
 As versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## 0.8.0 - 2026-12-31
+
+- Passo a passo na primeira visita, que pode ser revisto pelo botão "?".
+
 ## 0.7.2 - 2026-12-31
 
 - A busca não mostra mais espécies em dobro (as variantes dos dados, sem evoluções).
