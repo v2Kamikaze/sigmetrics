@@ -18,11 +18,13 @@ function nonEmpty<T>([first, ...rest]: readonly T[], context: string): NonEmpty<
 }
 
 // normal e shiny têm os mesmos atributos, tipos e função; só muda o multiplicador
-export const SPECIES: readonly Species[] = calculator.book.species.map(({ id, slug, name, variant, normal }) => ({
+// as "variantes" dos dados repetem o nome de uma espécie e não têm evoluções cadastradas: ficam de fora
+const listed = calculator.book.species.filter(({ variant }) => !variant)
+
+export const SPECIES: readonly Species[] = listed.map(({ id, slug, name, normal }) => ({
   id,
   slug,
   name,
-  variant,
   base: normal.base,
   types: nonEmpty(
     normal.types.map((type) => oneOf(POKEMON_TYPES, type, name)),
@@ -52,7 +54,7 @@ export function getDescendants(id: number): Species[] {
   return table.evolutions
     .filter((evolution) => evolution.from === id)
     .flatMap((evolution) => {
-      const target = SPECIES.find((species) => species.id === evolution.to && !species.variant)
+      const target = SPECIES.find((species) => species.id === evolution.to)
       return target ? [target, ...getDescendants(target.id)] : []
     })
 }

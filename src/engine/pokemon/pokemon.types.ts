@@ -23,7 +23,6 @@ export interface Species {
   readonly id: number
   readonly slug: string
   readonly name: string
-  readonly variant: boolean
   readonly base: Stats
   readonly types: NonEmpty<PokemonType>
   readonly role: Role
