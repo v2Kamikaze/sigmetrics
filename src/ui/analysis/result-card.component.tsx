@@ -7,6 +7,7 @@ import { Eyebrow } from '@/ui/shared/eyebrow.component'
 import { GlassWindow } from '@/ui/shared/glass-window.component'
 import { Hint } from '@/ui/shared/hint.component'
 import { Sprite } from '@/ui/shared/sprite.component'
+import { barValue } from './bars.helpers'
 import { HINTS } from './hints.constants'
 
 const names = (stats: readonly Stat[]) => stats.map((stat) => STAT_LABELS[stat]).join(', ')
@@ -68,15 +69,15 @@ export function ResultCard({ result, current, shiny, maxStat }: Props) {
       </div>
       <ul className="my-3.5 grid gap-1.5">
         {STATS.map((stat) => (
-          <li key={stat} className="grid grid-cols-[62px_1fr_44px] items-center gap-2 text-[13px]">
+          <li key={stat} className="grid grid-cols-[62px_1fr_52px] items-center gap-2 text-[13px]">
             <span>{STAT_LABELS[stat]}</span>
             <i className="block h-1.5 overflow-hidden rounded-xs bg-track">
               <i
                 className="block h-full bg-(--c) transition-[width]"
-                style={{ width: `${(stats[stat] / maxStat) * 100}%` }}
+                style={{ width: `${(barValue(stats, stat) / maxStat) * 100}%` }}
               />
             </i>
-            <b className="text-right">{stats[stat]}</b>
+            <b className="text-right">{stats[stat].toLocaleString('pt-BR')}</b>
           </li>
         ))}
       </ul>

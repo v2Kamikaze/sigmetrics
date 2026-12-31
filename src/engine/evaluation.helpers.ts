@@ -23,7 +23,10 @@ export interface Evaluation {
 }
 
 // Fórmulas transcritas do JavaScript da calculadora da wiki (2026-12-30).
-// Ainda não conferidas contra um Pokémon dentro do jogo.
+// Conferidas no jogo em 2026-12-31 com dois exemplares não shiny de natureza neutra.
+
+/** A ficha do jogo mostra a VIDA 24 vezes maior que a da calculadora. O POWER não foi conferido. */
+export const HP_FACTOR = 24
 
 const rawStat = (base: number, iv: number, level: number, stat: Stat) =>
   Math.floor((2 * base + iv) * 0.63 * (level / 100)) + (stat === 'hp' ? 0 : 5)
@@ -96,7 +99,7 @@ export function evaluate(species: Species, specimen: Specimen): Evaluation {
 
   return {
     species,
-    stats,
+    stats: { ...stats, hp: stats.hp * HP_FACTOR },
     ivFit,
     power: computePower(stats, rarity),
     genetics: computeGenetics(species.base, specimen),

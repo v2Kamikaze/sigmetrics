@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { computeGenetics, computePower, computeStats } from './evaluation.helpers'
+import { computeGenetics, computePower, computeStats, evaluate } from './evaluation.helpers'
 import { mapStats } from './pokemon/pokemon.helpers'
+import { getSpecies } from './pokemon/pokemon.repository'
 import type { Specimen, Stats } from './pokemon/pokemon.types'
 
 const base = mapStats(() => 35)
@@ -20,5 +21,34 @@ describe('fórmulas', () => {
   })
   it('exemplar perfeito tem 100% de genética', () => {
     expect(computeGenetics(base, { ...specimen(mapStats(() => 31)), rarity: 1.8 })).toBe(100)
+  })
+})
+
+describe('fichas vistas no jogo', () => {
+  const stats = (slug: string, ficha: Omit<Specimen, 'nature' | 'shiny'>) =>
+    evaluate(getSpecies(slug), { ...ficha, nature: 'quirky', shiny: false }).stats
+
+  it('Tyranitar lendário, nível 319', () => {
+    const ivs = { hp: 30, atk: 29, def: 7, spAtk: 27, spDef: 14, speed: 27 }
+    expect(stats('tyranitar', { ivs, level: 319, rarity: 1.8 })).toEqual({
+      hp: 19968,
+      atk: 1082,
+      def: 830,
+      spAtk: 794,
+      spDef: 783,
+      speed: 547,
+    })
+  })
+
+  it('Tyrogue épico, nível 1', () => {
+    const ivs = { hp: 23, atk: 14, def: 21, spAtk: 28, spDef: 13, speed: 26 }
+    expect(stats('tyrogue', { ivs, level: 1, rarity: 1.6 })).toEqual({
+      hp: 24,
+      atk: 8,
+      def: 8,
+      spAtk: 8,
+      spDef: 8,
+      speed: 8,
+    })
   })
 })

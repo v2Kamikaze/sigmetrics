@@ -1,13 +1,14 @@
 import { STATS } from '@/engine/pokemon/pokemon.constants'
 import type { Species, Specimen } from '@/engine/pokemon/pokemon.types'
 import { useAnalysis } from './analysis.hook'
+import { barValue } from './bars.helpers'
 import { Comparison } from './comparison.component'
 import { ResultCard } from './result-card.component'
 import { Verdict } from './verdict.component'
 
 export function AnalysisResults({ species, specimen }: { species: Species; specimen: Specimen }) {
   const { results, recommendation } = useAnalysis(species, specimen)
-  const maxStat = Math.max(1, ...results.flatMap((r) => STATS.map((stat) => r.stats[stat])))
+  const maxStat = Math.max(1, ...results.flatMap((r) => STATS.map((stat) => barValue(r.stats, stat))))
   const hasEvolutions = results.length > 1
 
   return (

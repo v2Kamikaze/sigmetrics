@@ -39,7 +39,7 @@ Eevee, Tyrogue e companhia: todos os caminhos cadastrados, comparados de uma vez
 
 <div align="center">
 
-<sub>A nota é uma estimativa do Sigmetrics, não uma regra do jogo. Fórmulas lidas da <a href="https://wiki.poke.sigmaproject.online">wiki do Sigma</a> e ainda não conferidas no jogo.<br>
+<sub>A nota é uma estimativa do Sigmetrics, não uma regra do jogo. Fórmulas lidas da <a href="https://wiki.poke.sigmaproject.online">wiki do Sigma</a> e conferidas no jogo em poucos exemplares.<br>
 Evoluções e sprites: <a href="https://github.com/PokeAPI">PokeAPI</a> e wiki do Sigma. Pokémon pertence à Nintendo e à Game Freak.<br>
 © 2026 Carlos Victor Torres Rufino. Todos os direitos reservados (<a href="LICENSE">licença</a>).</sub>
 

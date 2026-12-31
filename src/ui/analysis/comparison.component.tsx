@@ -43,11 +43,11 @@ export function Comparison({ results }: { results: readonly Evaluation[] }) {
                         key={result.species.slug}
                         className={`${CELL} ${value(result) === highest && !allEqual ? 'font-semibold text-acc' : ''}`}
                       >
-                        {value(result)}
+                        {value(result).toLocaleString('pt-BR')}
                         {difference !== 0 && (
                           <small className={`ml-1.5 text-[13px] ${difference > 0 ? 'text-good' : 'text-bad'}`}>
                             {difference > 0 ? '+' : ''}
-                            {difference}
+                            {difference.toLocaleString('pt-BR')}
                           </small>
                         )}
                       </td>
