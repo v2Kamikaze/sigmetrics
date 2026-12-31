@@ -25,12 +25,13 @@ describe('fórmulas', () => {
 })
 
 describe('fichas vistas no jogo', () => {
-  const stats = (slug: string, ficha: Omit<Specimen, 'nature' | 'shiny'>) =>
-    evaluate(getSpecies(slug), { ...ficha, nature: 'quirky', shiny: false }).stats
+  const ficha = (slug: string, dados: Omit<Specimen, 'nature' | 'shiny'>) =>
+    evaluate(getSpecies(slug), { ...dados, nature: 'quirky', shiny: false })
 
   it('Tyranitar lendário, nível 319', () => {
     const ivs = { hp: 30, atk: 29, def: 7, spAtk: 27, spDef: 14, speed: 27 }
-    expect(stats('tyranitar', { ivs, level: 319, rarity: 1.8 })).toEqual({
+    expect(ficha('tyranitar', { ivs, level: 320, rarity: 1.8 }).power).toBe(8784)
+    expect(ficha('tyranitar', { ivs, level: 319, rarity: 1.8 }).stats).toEqual({
       hp: 19968,
       atk: 1082,
       def: 830,
@@ -42,7 +43,9 @@ describe('fichas vistas no jogo', () => {
 
   it('Tyrogue épico, nível 1', () => {
     const ivs = { hp: 23, atk: 14, def: 21, spAtk: 28, spDef: 13, speed: 26 }
-    expect(stats('tyrogue', { ivs, level: 1, rarity: 1.6 })).toEqual({
+    const tyrogue = ficha('tyrogue', { ivs, level: 1, rarity: 1.6 })
+    expect(tyrogue.power).toBe(66)
+    expect(tyrogue.stats).toEqual({
       hp: 24,
       atk: 8,
       def: 8,

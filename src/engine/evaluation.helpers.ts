@@ -25,7 +25,7 @@ export interface Evaluation {
 // Fórmulas transcritas do JavaScript da calculadora da wiki (2026-12-30).
 // Conferidas no jogo em 2026-12-31 com dois exemplares não shiny de natureza neutra.
 
-/** A ficha do jogo mostra a VIDA 24 vezes maior que a da calculadora. O POWER não foi conferido. */
+/** A ficha do jogo mostra a VIDA 24 vezes maior que a da calculadora. O POWER (de PvE) não usa esse fator. */
 export const HP_FACTOR = 24
 
 const rawStat = (base: number, iv: number, level: number, stat: Stat) =>
