@@ -1,14 +1,10 @@
 // Motivos listados no veredito, na ordem em que aparecem.
-import { STATS } from '@/engine/pokemon/pokemon.constants'
 import { statNames } from './recommendation.context'
 import { all, when } from './rule.helpers'
 
 const mainStats = when(
   () => true,
-  ({ best }) => {
-    const highest = [...STATS].sort((a, b) => best.stats[b] - best.stats[a]).slice(0, 2)
-    return `Atributos principais de ${best.species.name}: ${statNames(highest)}.`
-  },
+  ({ best }) => `Atributos principais de ${best.species.name}: ${statNames(best.keyStats, ', ')}.`,
 )
 
 const goodIvs = when(
@@ -28,7 +24,11 @@ const nature = when(
 
 const powerGain = when(
   ({ best, current }) => best !== current,
-  ({ best, current }) => `POWER vai de ${current.power} para ${best.power} no mesmo nível.`,
+  ({ best, current }) => {
+    const change = best.power > current.power ? 'sobe' : best.power < current.power ? 'cai' : 'continua'
+    const values = change === 'continua' ? `em ${best.power}` : `de ${current.power} para ${best.power}`
+    return `Evoluindo para ${best.species.name} no mesmo nível, o POWER ${change} ${values}.`
+  },
 )
 
 const otherPaths = when(

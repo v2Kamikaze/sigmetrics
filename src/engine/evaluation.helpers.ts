@@ -16,6 +16,8 @@ export interface Evaluation {
   /** ESTIMADO: ivFit ajustado pela natureza */
   readonly score: number
   readonly tier: Tier
+  /** ESTIMADO: os de maior peso, no mínimo três */
+  readonly keyStats: readonly Stat[]
   readonly strengths: readonly Stat[]
   readonly weaknesses: readonly Stat[]
 }
@@ -77,13 +79,20 @@ export function weights({ base, role }: Species): Stats {
   }
 }
 
+/** Os três de maior peso e quem empatar com o terceiro. */
+function mainStats(weight: Stats): readonly Stat[] {
+  const ranked = [...STATS].sort((a, b) => weight[b] - weight[a])
+  const cut = weight[ranked[2] ?? 'hp']
+  return ranked.filter((stat) => weight[stat] >= cut)
+}
+
 export function evaluate(species: Species, specimen: Specimen): Evaluation {
   const { ivs, rarity, nature, shiny } = specimen
   const stats = computeStats(species, specimen)
   const weight = weights(species)
   const ivFit = Math.round((sumStats((s) => weight[s] * ivs[s]) / (31 * sumStats((s) => weight[s]))) * 100)
   const delta = weight[NATURES[nature].up] - weight[NATURES[nature].down]
-  const keyStats = [...STATS].sort((a, b) => weight[b] - weight[a]).slice(0, 3)
+  const keyStats = mainStats(weight)
 
   return {
     species,
@@ -94,6 +103,7 @@ export function evaluate(species: Species, specimen: Specimen): Evaluation {
     natureFit: delta > 0.2 ? 'favorece' : delta < -0.2 ? 'prejudica' : 'neutra',
     score: Math.max(0, Math.min(100, Math.round(ivFit + delta * 12))),
     tier: getTier(species.id, shiny),
+    keyStats,
     strengths: keyStats.filter((s) => ivs[s] >= 24),
     weaknesses: keyStats.filter((s) => ivs[s] <= 10),
   }
