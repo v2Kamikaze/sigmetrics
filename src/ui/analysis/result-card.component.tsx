@@ -4,6 +4,7 @@ import type { Stat } from '@/engine/pokemon/pokemon.types'
 import { TYPE_COLORS } from '@/ui/shared/colors.constants'
 import { cssVars, tiltHandlers } from '@/ui/shared/dom.helpers'
 import { Eyebrow } from '@/ui/shared/eyebrow.component'
+import { GlassWindow } from '@/ui/shared/glass-window.component'
 import { Sprite } from '@/ui/shared/sprite.component'
 
 const names = (stats: readonly Stat[]) => stats.map((stat) => STAT_LABELS[stat]).join(', ')
@@ -32,9 +33,9 @@ export function ResultCard({ result, current, shiny, maxStat }: Props) {
         <Eyebrow>{current ? 'forma atual' : 'evolução'}</Eyebrow>
         <span className="rounded-xs border border-line px-2.5 py-0.5 text-[13px]">{tier}</span>
       </header>
-      <div className="py-2">
+      <GlassWindow>
         <Sprite id={species.id} shiny={shiny} name={species.name} className="mx-auto size-32 sprite-volume" />
-      </div>
+      </GlassWindow>
       <h2 className="my-1.5 text-center text-lg font-bold">{species.name}</h2>
       <p className="mt-1.5 mb-3 flex flex-wrap justify-center gap-1.5 text-[13px]">
         {species.types.map((type) => (
