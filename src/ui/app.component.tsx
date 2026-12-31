@@ -4,15 +4,17 @@ import { SpeciesPicker } from './specimen/species-picker.component'
 import { SpecimenProvider, useSpecimen } from './specimen/specimen.context'
 import { SpecimenForm } from './specimen/specimen-form.component'
 import { ThemeToggle } from './theme/theme-toggle.component'
+import { Tutorial } from './tutorial/tutorial.component'
 
 function Page() {
   const { selection, specimen } = useSpecimen()
   return (
     <main className="mx-auto grid max-w-300 grid-cols-[minmax(0,1fr)] gap-5 p-4">
-      <nav className="-mx-4 -mt-1.5 flex items-center justify-between gap-3 rounded-xs border-2 border-line bg-panel px-5.5 py-3.5 shadow-block">
-        <strong className="text-lg font-extrabold text-gold">★ SIGMETRICS ★</strong>
-        <span className="flex items-center gap-3">
+      <nav className="-mx-4 -mt-1.5 flex items-center justify-between gap-3 rounded-xs border-2 border-line bg-panel px-3 py-3.5 shadow-block sm:px-5.5">
+        <strong className="text-base font-extrabold whitespace-nowrap text-gold sm:text-lg">★ SIGMETRICS ★</strong>
+        <span className="flex items-center gap-2 whitespace-nowrap sm:gap-3">
           <span className="text-sm text-muted">v{__APP_VERSION__}</span>
+          <Tutorial />
           <ThemeToggle />
         </span>
       </nav>
