@@ -7,7 +7,7 @@ const mainStats = when(
   () => true,
   ({ best }) => {
     const highest = [...STATS].sort((a, b) => best.stats[b] - best.stats[a]).slice(0, 2)
-    return `${best.species.name} se apoia em ${statNames(highest)}.`
+    return `Atributos principais de ${best.species.name}: ${statNames(highest)}.`
   },
 )
 
