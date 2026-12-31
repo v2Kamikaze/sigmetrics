@@ -16,7 +16,7 @@ export function Hint({ text, className, children }: Props) {
   return (
     <button
       type="button"
-      className={`!cursor-help ${className}`}
+      className={`cursor-help! ${className}`}
       onPointerEnter={(event) => event.pointerType === 'mouse' && setOpen(true)}
       onPointerLeave={(event) => event.pointerType === 'mouse' && setOpen(false)}
       onClick={(event) => {
