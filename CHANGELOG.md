@@ -2,6 +2,10 @@
 
 As versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## 0.8.2 - 2026-12-31
+
+- A explicação do POWER diz que ele é o de PvE.
+
 ## 0.8.1 - 2026-12-31
 
 - Corrige a VIDA, que no jogo é 24 vezes a da calculadora.
