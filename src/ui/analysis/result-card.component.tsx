@@ -5,13 +5,15 @@ import { TYPE_COLORS } from '@/ui/shared/colors.constants'
 import { cssVars, tiltHandlers } from '@/ui/shared/dom.helpers'
 import { Eyebrow } from '@/ui/shared/eyebrow.component'
 import { GlassWindow } from '@/ui/shared/glass-window.component'
+import { Hint } from '@/ui/shared/hint.component'
 import { Sprite } from '@/ui/shared/sprite.component'
+import { HINTS } from './hints.constants'
 
 const names = (stats: readonly Stat[]) => stats.map((stat) => STAT_LABELS[stat]).join(', ')
 
 const BOX = 'rounded-xs bg-well px-0.5 py-2'
 const BIG = 'block text-xl font-extrabold'
-const SMALL = 'text-xs text-muted uppercase'
+const SMALL = 'text-xs text-muted uppercase underline decoration-dotted underline-offset-4'
 
 interface Props {
   result: Evaluation
@@ -22,6 +24,11 @@ interface Props {
 
 export function ResultCard({ result, current, shiny, maxStat }: Props) {
   const { species, stats, power, genetics, ivFit, natureFit, tier, strengths, weaknesses } = result
+  const numbers = [
+    { label: 'POWER', value: power.toLocaleString('pt-BR'), hint: HINTS.power },
+    { label: 'genética', value: `${genetics}%`, hint: HINTS.genetics },
+    { label: 'encaixe IV', value: `${ivFit}%`, hint: HINTS.ivFit },
+  ]
 
   return (
     <article
@@ -29,9 +36,11 @@ export function ResultCard({ result, current, shiny, maxStat }: Props) {
       style={cssVars({ '--c': TYPE_COLORS[species.types[0]] })}
       {...tiltHandlers}
     >
-      <header className="flex items-center justify-between">
+      <header className="relative flex items-center justify-between">
         <Eyebrow>{current ? 'forma atual' : 'evolução'}</Eyebrow>
-        <span className="rounded-xs border border-line px-2.5 py-0.5 text-[13px]">{tier}</span>
+        <Hint text={HINTS.tier} className="rounded-xs border border-line px-2.5 py-0.5 text-[13px]">
+          {tier}
+        </Hint>
       </header>
       <GlassWindow>
         <Sprite id={species.id} shiny={shiny} name={species.name} className="mx-auto size-32 sprite-volume" />
@@ -49,19 +58,13 @@ export function ResultCard({ result, current, shiny, maxStat }: Props) {
         ))}
         <em className="p-0.5 text-muted not-italic">{ROLE_LABELS[species.role]}</em>
       </p>
-      <div className="grid grid-cols-[repeat(3,minmax(max-content,1fr))] gap-1.5 text-center">
-        <div className={BOX}>
-          <b className={BIG}>{power.toLocaleString('pt-BR')}</b>
-          <small className={SMALL}>POWER</small>
-        </div>
-        <div className={BOX}>
-          <b className={BIG}>{genetics}%</b>
-          <small className={SMALL}>genética</small>
-        </div>
-        <div className={BOX}>
-          <b className={BIG}>{ivFit}%</b>
-          <small className={SMALL}>encaixe IV</small>
-        </div>
+      <div className="relative grid grid-cols-[repeat(3,minmax(max-content,1fr))] gap-1.5 text-center">
+        {numbers.map(({ label, value, hint }) => (
+          <Hint key={label} text={hint} className={BOX}>
+            <b className={BIG}>{value}</b>
+            <small className={SMALL}>{label}</small>
+          </Hint>
+        ))}
       </div>
       <ul className="my-3.5 grid gap-1.5">
         {STATS.map((stat) => (

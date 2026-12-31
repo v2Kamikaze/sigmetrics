@@ -1,0 +1,7 @@
+export const HINTS = {
+  power: 'Soma dos seis atributos, multiplicada pelo bônus da raridade.',
+  genetics: 'Quão perto este exemplar chega do máximo da própria espécie, pelos IVs, raridade e natureza.',
+  ivFit: 'Estimativa de 0 a 100%: quanto os IVs altos caíram nos atributos principais da espécie.',
+  tier: 'Posição da espécie na tier list do Sigma.',
+  score: 'Encaixe dos IVs, ajustado para cima ou para baixo pela natureza. Vai de 0 a 100.',
+} as const

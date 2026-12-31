@@ -1,6 +1,8 @@
 import type { Recommendation } from '@/engine/recommendation/recommendation'
 import { Eyebrow } from '@/ui/shared/eyebrow.component'
+import { Hint } from '@/ui/shared/hint.component'
 import { Sprite } from '@/ui/shared/sprite.component'
+import { HINTS } from './hints.constants'
 
 export function Verdict({ recommendation, shiny }: { recommendation: Recommendation; shiny: boolean }) {
   const { title, best, winners, reasons, worthCollecting } = recommendation
@@ -20,8 +22,11 @@ export function Verdict({ recommendation, shiny }: { recommendation: Recommendat
       <div className="flex-[1_1_280px]">
         <Eyebrow>Melhor caminho (estimativa)</Eyebrow>
         <h2 className="my-1.5 text-[clamp(20px,2.6vw,26px)] leading-tight font-extrabold text-gold">{title}</h2>
-        <p className="my-1">
-          Nota de aproveitamento: <b>{best.score}/100</b>
+        <p className="relative my-1">
+          <Hint text={HINTS.score} className="underline decoration-dotted underline-offset-4">
+            Nota de aproveitamento
+          </Hint>
+          : <b>{best.score}/100</b>
         </p>
         <ul className="my-2 list-disc pl-4.5 text-sm leading-[1.6] text-muted">
           {reasons.map((reason) => (
