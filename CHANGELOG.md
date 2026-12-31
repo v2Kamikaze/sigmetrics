@@ -2,6 +2,11 @@
 
 As versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## 0.6.0 - 2026-12-31
+
+- O Pokémon de cada carta fica atrás de um vidro, com profundidade, e não acompanha a inclinação da carta.
+- O veredito passa a dizer "Atributos principais" no lugar de "se apoia em".
+
 ## 0.5.0 - 2026-12-30
 
 - O exemplar avaliado fica na URL: recarregar não apaga os dados e o link pode ser compartilhado.
