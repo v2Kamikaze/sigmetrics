@@ -2,6 +2,12 @@
 
 As versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## 0.7.0 - 2026-12-31
+
+- Frase mais clara sobre como o POWER muda ao evoluir.
+- POWER, genética, encaixe IV, Tier e nota de aproveitamento ganham explicação ao passar o mouse ou tocar.
+- O veredito lista pelo menos três atributos principais, os mesmos usados para avaliar os IVs.
+
 ## 0.6.0 - 2026-12-31
 
 - O Pokémon de cada carta fica atrás de um vidro, com profundidade, e não acompanha a inclinação da carta.
