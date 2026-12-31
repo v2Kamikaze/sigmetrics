@@ -2,6 +2,10 @@
 
 As versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## 0.7.2 - 2026-12-31
+
+- A busca não mostra mais espécies em dobro (as variantes dos dados, sem evoluções).
+
 ## 0.7.1 - 2026-12-31
 
 - Ajuste na classe do cursor das explicações, para a sintaxe atual do Tailwind.
