@@ -2,6 +2,12 @@
 
 As versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## 0.9.1 - 2027-01-01
+
+- O parallax fica só na caixa do Pokémon de cada carta, com o mouse em cima (ou pela rolagem, no toque).
+- O fundo, a recomendação, a lista de espécies e o texto das cartas não se movem mais.
+- Classes do Tailwind na sintaxe atual.
+
 ## 0.9.0 - 2027-01-01
 
 - A tier entra na recomendação: entre evoluções vence a melhor caixa, e o encaixe mínimo dos IVs muda conforme a tier.
