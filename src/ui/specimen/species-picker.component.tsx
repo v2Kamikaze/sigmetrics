@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { getSpecies, SPECIES } from '@/engine/pokemon/pokemon.repository'
 import type { Species } from '@/engine/pokemon/pokemon.types'
+import { pointerHandlers } from '@/ui/shared/dom.helpers'
 import { Sprite } from '@/ui/shared/sprite.component'
 import { useSpecimen } from './specimen.context'
 
@@ -42,11 +43,12 @@ export function SpeciesPicker() {
             key={species.slug}
             type="button"
             onClick={() => choose(species)}
+            {...pointerHandlers}
             className={`key grid justify-items-center gap-1 p-2.5 text-[15px] hover:border-acc ${
               selection.status === 'selected' && selection.species === species ? '!border-acc !bg-selected' : ''
             }`}
           >
-            <Sprite id={species.id} shiny={specimen.shiny} name="" className="size-16 sprite-volume" />
+            <Sprite id={species.id} shiny={specimen.shiny} name="" className="depth-near size-16 sprite-volume" />
             <span>{species.name}</span>
           </button>
         ))}
