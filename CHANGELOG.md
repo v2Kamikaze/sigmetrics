@@ -2,6 +2,13 @@
 
 As versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## 0.10.0 - 2027-01-01
+
+- A recomendação diz se o Pokémon é Ótimo, Bom, Mediano ou Ruim, e por quê.
+- Seletor PvE / PvP, com o multiplicador de cada espécie (dados da Sigma TierDex).
+- Corrige multiplicador shiny e função de algumas espécies.
+- 493 espécies (entra Sinnoh), com golpes, multiplicador na carta e as raridades Ancestral e Divino.
+
 ## 0.9.1 - 2027-01-01
 
 - O parallax fica só na caixa do Pokémon de cada carta, com o mouse em cima (ou pela rolagem, no toque).
