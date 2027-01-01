@@ -1,5 +1,6 @@
 import type { Evaluation } from '@/engine/evaluation.helpers'
 import type { NonEmpty, Specimen } from '@/engine/pokemon/pokemon.types'
+import { type Quality, rateQuality } from './quality.helpers'
 import { reasonRule } from './reason.rules'
 import { buildContext, type RecommendationContext } from './recommendation.context'
 import { DEFAULT_VERDICT, type VerdictKind, verdictRule } from './verdict.rules'
@@ -13,6 +14,7 @@ export interface Recommendation {
   readonly winners: NonEmpty<Evaluation>
   readonly reasons: readonly string[]
   readonly worthCollecting: boolean
+  readonly quality: Quality
 }
 
 interface Outcome {
@@ -50,5 +52,6 @@ export function recommend(line: NonEmpty<Evaluation>, specimen: Specimen): Recom
     winners,
     reasons: [...context.restrictionReasons, ...verdict.reasons, ...reasonRule(context)],
     worthCollecting: specimen.shiny || specimen.rarity >= 1.6,
+    quality: rateQuality(outcome.target(context), specimen),
   }
 }

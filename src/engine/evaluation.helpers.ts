@@ -1,6 +1,5 @@
 import { NATURES, STATS } from './pokemon/pokemon.constants'
 import { mapStats, NATURE_NAMES, natureMult, sumStats } from './pokemon/pokemon.helpers'
-import { getTier } from './pokemon/pokemon.repository'
 import type { RarityMult, Species, Specimen, Stat, Stats, Tier } from './pokemon/pokemon.types'
 
 export type NatureFit = 'favorece' | 'prejudica' | 'neutra'
@@ -9,7 +8,8 @@ export interface Evaluation {
   readonly species: Species
   readonly stats: Stats
   readonly power: number
-  readonly genetics: number
+  /** a fórmula conhecida vai só até a raridade Lendário */
+  readonly genetics: number | 'sem cálculo'
   /** ESTIMADO: 0–100, quanto os IVs altos caem nos atributos que importam */
   readonly ivFit: number
   readonly natureFit: NatureFit
@@ -25,7 +25,7 @@ export interface Evaluation {
 // Fórmulas transcritas do JavaScript da calculadora da wiki (2026-12-30).
 // Conferidas no jogo em 2026-12-31 com dois exemplares não shiny de natureza neutra.
 
-/** A ficha do jogo mostra a VIDA 24 vezes maior que a da calculadora. O POWER (de PvE) não usa esse fator. */
+/** A ficha do jogo mostra a VIDA 24 vezes maior que a da calculadora. O POWER não usa esse fator. */
 export const HP_FACTOR = 24
 
 const rawStat = (base: number, iv: number, level: number, stat: Stat) =>
@@ -34,12 +34,13 @@ const rawStat = (base: number, iv: number, level: number, stat: Stat) =>
 const scale = (value: number, factor: number) => Math.max(1, Math.round(value * factor))
 
 export function computeStats(
-  { base, shinyMult }: Pick<Species, 'base' | 'shinyMult'>,
-  { ivs, level, rarity, nature, shiny }: Specimen,
+  { base, scaling }: Pick<Species, 'base' | 'scaling'>,
+  { ivs, level, rarity, nature, shiny, mode }: Specimen,
 ): Stats {
+  const factor = scaling[shiny ? 'shiny' : 'normal'][mode]
   return mapStats((stat) => {
     let value = scale(rawStat(base[stat], ivs[stat], level, stat), rarity)
-    if (shiny && stat !== 'speed') value = scale(value, shinyMult)
+    if (stat !== 'speed') value = scale(value, factor)
     if (stat !== 'hp') value = scale(value, natureMult(nature, stat))
     return value
   })
@@ -54,12 +55,13 @@ function geneticValue(base: Stats, { ivs, rarity, nature }: Pick<Specimen, 'ivs'
   return sumStats((stat) => rawStat(base[stat], ivs[stat], 100, stat)) * rarity * rarity * natureFactor
 }
 
+const GENETICS_MAX_RARITY = 1.8
 const PERFECT_IVS = mapStats(() => 31)
 
 /** Percentual de genética: quanto o exemplar chega do teto da própria espécie. */
 export function computeGenetics(base: Stats, specimen: Specimen): number {
   const ceiling = Math.max(
-    ...NATURE_NAMES.map((nature) => geneticValue(base, { ivs: PERFECT_IVS, rarity: 1.8, nature })),
+    ...NATURE_NAMES.map((nature) => geneticValue(base, { ivs: PERFECT_IVS, rarity: GENETICS_MAX_RARITY, nature })),
   )
   return Math.max(0, Math.min(100, Math.floor((geneticValue(base, specimen) / ceiling) * 100)))
 }
@@ -102,10 +104,10 @@ export function evaluate(species: Species, specimen: Specimen): Evaluation {
     stats: { ...stats, hp: stats.hp * HP_FACTOR },
     ivFit,
     power: computePower(stats, rarity),
-    genetics: computeGenetics(species.base, specimen),
+    genetics: rarity > GENETICS_MAX_RARITY ? 'sem cálculo' : computeGenetics(species.base, specimen),
     natureFit: delta > 0.2 ? 'favorece' : delta < -0.2 ? 'prejudica' : 'neutra',
     score: Math.max(0, Math.min(100, Math.round(ivFit + delta * 12))),
-    tier: getTier(species.id, shiny),
+    tier: species.tiers[shiny ? 'shiny' : 'normal'],
     keyStats,
     strengths: keyStats.filter((s) => ivs[s] >= 24),
     weaknesses: keyStats.filter((s) => ivs[s] <= 10),

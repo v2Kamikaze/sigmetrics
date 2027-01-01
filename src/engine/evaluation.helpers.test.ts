@@ -5,8 +5,16 @@ import { getSpecies } from './pokemon/pokemon.repository'
 import type { Specimen, Stats } from './pokemon/pokemon.types'
 
 const base = mapStats(() => 35)
-const species = { base, shinyMult: 2 }
-const specimen = (ivs: Stats, shiny = false): Specimen => ({ ivs, level: 100, rarity: 1, nature: 'hardy', shiny })
+const one = { pve: 1, pvp: 1 }
+const species = { base, scaling: { normal: one, shiny: { pve: 2, pvp: 2 } } }
+const specimen = (ivs: Stats, shiny = false): Specimen => ({
+  ivs,
+  level: 100,
+  rarity: 1,
+  nature: 'hardy',
+  shiny,
+  mode: 'pve',
+})
 const zero = mapStats(() => 0)
 
 describe('fórmulas', () => {
@@ -25,8 +33,8 @@ describe('fórmulas', () => {
 })
 
 describe('fichas vistas no jogo', () => {
-  const ficha = (slug: string, dados: Omit<Specimen, 'nature' | 'shiny'>) =>
-    evaluate(getSpecies(slug), { ...dados, nature: 'quirky', shiny: false })
+  const ficha = (slug: string, dados: Omit<Specimen, 'nature' | 'shiny' | 'mode'>, mode: Specimen['mode'] = 'pve') =>
+    evaluate(getSpecies(slug), { ...dados, nature: 'quirky', shiny: false, mode })
 
   it('Tyranitar lendário, nível 319', () => {
     const ivs = { hp: 30, atk: 29, def: 7, spAtk: 27, spDef: 14, speed: 27 }
@@ -53,5 +61,11 @@ describe('fichas vistas no jogo', () => {
       spDef: 8,
       speed: 8,
     })
+  })
+
+  it('PvP multiplica os atributos do Tyranitar por 1,6, menos a velocidade', () => {
+    const ivs = { hp: 30, atk: 29, def: 7, spAtk: 27, spDef: 14, speed: 27 }
+    const { stats: result } = ficha('tyranitar', { ivs, level: 320, rarity: 1.8 }, 'pvp')
+    expect([result.atk, result.speed]).toEqual([1736, 549])
   })
 })

@@ -23,6 +23,14 @@ export const POKEMON_TYPES = [
   'FAIRY',
 ] as const
 
+/** PvE: rotas, dungeons, bosses e Pilar Celeste. PvP: arena, torneios, guerras e quadras. */
+export const MODES = [
+  { id: 'pve', name: 'PvE' },
+  { id: 'pvp', name: 'PvP' },
+] as const
+
+export const MOVE_CATEGORIES = ['PHYSICAL', 'SPECIAL'] as const
+
 export const ROLES = ['attacker', 'tank', 'support'] as const
 
 export const TIERS = [
@@ -49,6 +57,8 @@ export const RARITIES = [
   { name: 'Raro', mult: 1.4 },
   { name: 'Épico', mult: 1.6 },
   { name: 'Lendário', mult: 1.8 },
+  { name: 'Ancestral', mult: 2 },
+  { name: 'Divino', mult: 2.2 },
 ] as const
 
 export const LIMITS = { iv: { min: 0, max: 31 }, level: { min: 1, max: 2000 } } as const

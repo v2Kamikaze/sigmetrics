@@ -11,7 +11,7 @@ const mid = mapStats(() => 15)
 const max = mapStats(() => 31)
 
 function run(slug: string, ivs: Stats) {
-  const specimen: Specimen = { ivs, level: 50, rarity: 1, nature: 'hardy', shiny: false }
+  const specimen: Specimen = { ivs, level: 50, rarity: 1, nature: 'hardy', shiny: false, mode: 'pve' }
   const [first, ...rest] = getLine(getSpecies(slug))
   return recommend([evaluate(first, specimen), ...rest.map((s) => evaluate(s, specimen))], specimen)
 }

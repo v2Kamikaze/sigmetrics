@@ -1,7 +1,7 @@
 import table from '@data/evolucoes.json'
-import calculator from '@data/sigma-calculadora.json'
+import pokedex from '@data/pokedex.json'
 import tierList from '@data/sigma-tierlist.json'
-import { POKEMON_TYPES, ROLES, TIERS } from './pokemon.constants'
+import { MOVE_CATEGORIES, POKEMON_TYPES, ROLES, TIERS } from './pokemon.constants'
 import type { NonEmpty, Species, Tier } from './pokemon.types'
 
 // Validação do JSON externo: se a wiki mudar o formato, falha aqui com uma mensagem clara.
@@ -18,36 +18,47 @@ function nonEmpty<T>([first, ...rest]: readonly T[], context: string): NonEmpty<
 }
 
 // normal e shiny têm os mesmos atributos, tipos e função; só muda o multiplicador
-// as "variantes" dos dados repetem o nome de uma espécie e não têm evoluções cadastradas: ficam de fora
-const listed = calculator.book.species.filter(({ variant }) => !variant)
+// para espécies fora da tier list do Sigma, a caixa é deduzida do multiplicador PvP da TierDex
+const TIER_BY_PVP: Record<number, Tier> = {
+  1: 'Tier 5',
+  1.1: 'Tier 4',
+  1.35: 'Tier 3',
+  1.6: 'Tier 2',
+  1.65: 'Tier 1',
+  1.8: 'Ultra Rare',
+}
 
-export const SPECIES: readonly Species[] = listed.map(({ id, slug, name, normal }) => ({
-  id,
-  slug,
-  name,
-  base: normal.base,
-  types: nonEmpty(
-    normal.types.map((type) => oneOf(POKEMON_TYPES, type, name)),
+const listedTiers = new Map(tierList.species.map((entry) => [entry.id, oneOf(TIERS, entry.normal, entry.name)]))
+
+export const SPECIES: readonly Species[] = pokedex.map(
+  ({ id, slug, name, role, types, base, scaling, shinyTier, moves }) => ({
+    id,
+    slug,
     name,
-  ),
-  role: oneOf(ROLES, normal.role, name),
-  shinyMult: normal.shinyMult,
-}))
+    base,
+    types: nonEmpty(
+      types.map((type) => oneOf(POKEMON_TYPES, type, name)),
+      name,
+    ),
+    role: oneOf(ROLES, role, name),
+    scaling,
+    tiers: {
+      normal: listedTiers.get(id) ?? TIER_BY_PVP[scaling.normal.pvp] ?? 'sem caixa',
+      shiny: oneOf(TIERS, shinyTier, name),
+    },
+    moves: moves.map((move) => ({
+      ...move,
+      type: oneOf(POKEMON_TYPES, move.type, name),
+      category: oneOf(MOVE_CATEGORIES, move.category, name),
+    })),
+  }),
+)
 
 export function getSpecies(slug: string): Species {
   const found = SPECIES.find((species) => species.slug === slug)
   if (!found) throw new Error(`Espécie desconhecida: ${slug}`)
   return found
 }
-
-const byId = new Map(
-  tierList.species.map((entry) => [
-    entry.id,
-    { normal: oneOf(TIERS, entry.normal, entry.name), shiny: oneOf(TIERS, entry.shiny, entry.name) },
-  ]),
-)
-
-export const getTier = (id: number, shiny: boolean): Tier => byId.get(id)?.[shiny ? 'shiny' : 'normal'] ?? 'sem caixa'
 
 /** Todas as formas alcançáveis a partir da espécie (referência externa). */
 export function getDescendants(id: number): Species[] {
