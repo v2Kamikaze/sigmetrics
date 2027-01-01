@@ -2,6 +2,11 @@
 
 As versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## 0.9.0 - 2027-01-01
+
+- A tier entra na recomendação: entre evoluções vence a melhor caixa, e o encaixe mínimo dos IVs muda conforme a tier.
+- Parallax no fundo do site, nas cartas, na recomendação e na lista de espécies.
+
 ## 0.8.2 - 2026-12-31
 
 - A explicação do POWER diz que ele é o de PvE.
