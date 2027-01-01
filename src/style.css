@@ -38,23 +38,14 @@
 
 /* quanto mais fundo o plano, mais ele se desloca contra a inclinação da carta */
 @utility depth-near {
-  translate: calc(var(--x, var(--px, 0)) * -48px) calc(var(--y, var(--py, 0)) * -24px);
+  translate: calc(var(--x, 0) * -48px) calc(var(--y, 0) * -24px);
   transition: translate 100ms;
   @media (prefers-reduced-motion: reduce) {
     translate: none;
   }
 }
 @utility depth-far {
-  translate: calc(var(--x, var(--px, 0)) * -84px) calc(var(--y, var(--py, 0)) * -48px);
-  transition: translate 100ms;
-  @media (prefers-reduced-motion: reduce) {
-    translate: none;
-  }
-}
-
-/* o que está à frente da carta acompanha o ponteiro, ao contrário do que está atrás do vidro */
-@utility depth-front {
-  translate: calc(var(--x, var(--px, 0)) * 22px) calc(var(--y, var(--py, 0)) * 14px);
+  translate: calc(var(--x, 0) * -84px) calc(var(--y, 0) * -48px);
   transition: translate 100ms;
   @media (prefers-reduced-motion: reduce) {
     translate: none;
@@ -144,29 +135,16 @@
     --color-track: #17143217;
     --color-side: #a9a6d4;
   }
-  /* dois planos de fundo, em profundidades diferentes; --px/--py/--drift vêm do parallax.hook */
-  body::before,
-  body::after {
-    content: "";
-    position: fixed;
-    inset: -60px;
-    z-index: -1;
-    pointer-events: none;
-  }
   /* piso em grade isométrica */
   body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
     opacity: 0.16;
     background-image:
       repeating-linear-gradient(26.565deg, var(--color-line) 0 1px, transparent 1px 36px),
       repeating-linear-gradient(-26.565deg, var(--color-line) 0 1px, transparent 1px 36px);
-    translate: calc(var(--px, 0) * -24px) calc(var(--py, 0) * -18px - var(--drift, 0) * 1px);
-  }
-  /* pontos soltos, mais à frente */
-  body::after {
-    opacity: 0.35;
-    background-image: radial-gradient(circle, var(--color-line) 1.5px, transparent 2px);
-    background-size: 120px 120px;
-    translate: calc(var(--px, 0) * -48px) calc(var(--py, 0) * -36px - var(--dots, 0) * 1px);
   }
   body {
     min-height: 100vh;

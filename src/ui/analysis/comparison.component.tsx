@@ -33,7 +33,7 @@ export function Comparison({ results }: { results: readonly Evaluation[] }) {
               const allEqual = highest === Math.min(...values)
               return (
                 <tr key={label}>
-                  <th scope="row" className={`${CELL} !text-left font-normal text-muted`}>
+                  <th scope="row" className={`${CELL} text-left! font-normal text-muted`}>
                     {label}
                   </th>
                   {results.map((result) => {

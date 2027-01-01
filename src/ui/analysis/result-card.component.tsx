@@ -33,11 +33,11 @@ export function ResultCard({ result, current, shiny, maxStat }: Props) {
 
   return (
     <article
-      className="rounded-xs border-2 border-t-4 border-line border-t-(--c) bg-panel p-4 shadow-block transition-transform duration-100 [transform:perspective(900px)_rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] motion-reduce:![transform:none]"
+      className="rounded-xs border-2 border-t-4 border-line border-t-(--c) bg-panel p-4 shadow-block transition-transform duration-100 transform-[perspective(900px)_rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] motion-reduce:transform-none!"
       style={cssVars({ '--c': TYPE_COLORS[species.types[0]] })}
       {...pointerHandlers}
     >
-      <header className="depth-front relative flex items-center justify-between">
+      <header className="relative flex items-center justify-between">
         <Eyebrow>{current ? 'forma atual' : 'evolução'}</Eyebrow>
         <Hint
           text={HINTS.tier}
@@ -49,8 +49,8 @@ export function ResultCard({ result, current, shiny, maxStat }: Props) {
       <GlassWindow>
         <Sprite id={species.id} shiny={shiny} name={species.name} className="mx-auto size-32 sprite-volume" />
       </GlassWindow>
-      <h2 className="depth-front my-1.5 text-center text-lg font-bold">{species.name}</h2>
-      <p className="depth-front mt-1.5 mb-3 flex flex-wrap justify-center gap-1.5 text-[13px]">
+      <h2 className="my-1.5 text-center text-lg font-bold">{species.name}</h2>
+      <p className="mt-1.5 mb-3 flex flex-wrap justify-center gap-1.5 text-[13px]">
         {species.types.map((type) => (
           <span
             key={type}
@@ -62,7 +62,7 @@ export function ResultCard({ result, current, shiny, maxStat }: Props) {
         ))}
         <em className="p-0.5 text-muted not-italic">{ROLE_LABELS[species.role]}</em>
       </p>
-      <div className="depth-front relative grid grid-cols-[repeat(3,minmax(max-content,1fr))] gap-1.5 text-center">
+      <div className="relative grid grid-cols-[repeat(3,minmax(max-content,1fr))] gap-1.5 text-center">
         {numbers.map(({ label, value, hint }) => (
           <Hint key={label} text={hint} className={BOX}>
             <b className={BIG}>{value}</b>

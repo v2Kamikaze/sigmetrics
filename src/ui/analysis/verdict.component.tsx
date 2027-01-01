@@ -1,5 +1,4 @@
 import type { Recommendation } from '@/engine/recommendation/recommendation'
-import { pointerHandlers } from '@/ui/shared/dom.helpers'
 import { Eyebrow } from '@/ui/shared/eyebrow.component'
 import { Hint } from '@/ui/shared/hint.component'
 import { Sprite } from '@/ui/shared/sprite.component'
@@ -8,11 +7,8 @@ import { HINTS } from './hints.constants'
 export function Verdict({ recommendation, shiny }: { recommendation: Recommendation; shiny: boolean }) {
   const { title, best, winners, reasons, worthCollecting } = recommendation
   return (
-    <section
-      {...pointerHandlers}
-      className="flex flex-wrap items-center gap-5 rounded-xs border-2 border-acc bg-panel p-5.5 shadow-block"
-    >
-      <div className="depth-near mx-auto flex flex-wrap justify-center">
+    <section className="flex flex-wrap items-center gap-5 rounded-xs border-2 border-acc bg-panel p-5.5 shadow-block">
+      <div className="mx-auto flex flex-wrap justify-center">
         {winners.map(({ species }) => (
           <Sprite
             key={species.id}

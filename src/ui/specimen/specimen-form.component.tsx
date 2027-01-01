@@ -9,7 +9,7 @@ import { natureLabel } from './specimen.helpers'
 import { FIELD } from './specimen.styles'
 
 const TOGGLE =
-  'key px-3.5 py-1.5 text-tone aria-pressed:!border-ink aria-pressed:!bg-(--c) aria-pressed:!text-[#14122a] aria-pressed:font-extrabold'
+  'key px-3.5 py-1.5 text-tone aria-pressed:border-ink! aria-pressed:bg-(--c)! aria-pressed:text-[#14122a]! aria-pressed:font-extrabold'
 
 export function SpecimenForm() {
   const { specimen, update, setLevel } = useSpecimen()
