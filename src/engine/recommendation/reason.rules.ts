@@ -34,7 +34,7 @@ const powerGain = when(
 const otherPaths = when(
   ({ finals, tied }) => finals.length > tied.length,
   ({ finals, tied }) => {
-    const behind = finals.filter((e) => !tied.includes(e)).map((e) => `${e.species.name} (${e.score})`)
+    const behind = finals.filter((e) => !tied.includes(e)).map((e) => e.species.name)
     return `Ficam atrás: ${behind.join(', ')}.`
   },
 )

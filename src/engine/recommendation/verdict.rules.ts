@@ -1,6 +1,7 @@
 // Decide o veredito. A primeira regra que se aplica vence, então a ordem importa.
 import { statNames, TIE_MARGIN } from './recommendation.context'
 import { firstOf, when } from './rule.helpers'
+import { minScore } from './tier.helpers'
 
 export type VerdictKind = 'skip' | 'keep' | 'tie' | 'either' | 'evolve'
 
@@ -10,13 +11,10 @@ export interface Verdict {
   readonly reasons: readonly string[]
 }
 
-/** abaixo disso o exemplar encaixa mal */
-const MIN_SCORE = 45
-
 const verdict = (kind: VerdictKind, ...reasons: string[]): Verdict => ({ kind, reasons })
 
 const poorFit = when(
-  ({ best }) => best.score < MIN_SCORE,
+  ({ best }) => best.score < minScore(best.tier),
   () => verdict('skip'),
 )
 

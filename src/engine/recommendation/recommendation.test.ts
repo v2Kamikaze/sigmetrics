@@ -4,6 +4,7 @@ import { mapStats } from '@/engine/pokemon/pokemon.helpers'
 import { getDescendants, getLine, getSpecies } from '@/engine/pokemon/pokemon.repository'
 import type { Specimen, Stats } from '@/engine/pokemon/pokemon.types'
 import { recommend } from './recommendation'
+import { minScore } from './tier.helpers'
 
 const zero = mapStats(() => 0)
 const mid = mapStats(() => 15)
@@ -37,5 +38,13 @@ describe('recomendação', () => {
     const recommendation = run('scyther', mid)
     expect(recommendation.kind).toBe('either')
     expect(recommendation.reasons[0]).toContain('VEL (Scyther)')
+  })
+  it('entre evoluções, a melhor tier vence', () => {
+    expect(run('slowpoke', max).best.species.name).toBe('Slowking')
+    expect(run('eevee', max).winners.map((w) => w.tier)).toEqual(expect.arrayContaining(['Tier 2']))
+    expect(run('eevee', max).winners.every((w) => w.tier === 'Tier 2')).toBe(true)
+  })
+  it('caixa alta tolera IVs piores', () => {
+    expect([minScore('Tier 2'), minScore('Tier 4'), minScore('Tier 6')]).toEqual([35, 45, 55])
   })
 })
