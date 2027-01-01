@@ -1,6 +1,6 @@
 import type { Evaluation } from '@/engine/evaluation.helpers'
 import { ROLE_LABELS, STAT_LABELS, STATS } from '@/engine/pokemon/pokemon.constants'
-import type { Stat } from '@/engine/pokemon/pokemon.types'
+import type { Specimen, Stat } from '@/engine/pokemon/pokemon.types'
 import { TYPE_COLORS } from '@/ui/shared/colors.constants'
 import { cssVars, pointerHandlers } from '@/ui/shared/dom.helpers'
 import { Eyebrow } from '@/ui/shared/eyebrow.component'
@@ -9,6 +9,7 @@ import { Hint } from '@/ui/shared/hint.component'
 import { Sprite } from '@/ui/shared/sprite.component'
 import { barValue } from './bars.helpers'
 import { HINTS } from './hints.constants'
+import { MoveList } from './move-list.component'
 
 const names = (stats: readonly Stat[]) => stats.map((stat) => STAT_LABELS[stat]).join(', ')
 
@@ -19,15 +20,17 @@ const SMALL = 'text-xs text-muted uppercase underline decoration-dotted underlin
 interface Props {
   result: Evaluation
   current: boolean
-  shiny: boolean
+  specimen: Specimen
   maxStat: number
 }
 
-export function ResultCard({ result, current, shiny, maxStat }: Props) {
+export function ResultCard({ result, current, specimen, maxStat }: Props) {
   const { species, stats, power, genetics, ivFit, natureFit, tier, strengths, weaknesses } = result
+  const { shiny, mode, level } = specimen
+  const multiplier = species.scaling[shiny ? 'shiny' : 'normal'][mode]
   const numbers = [
     { label: 'POWER', value: power.toLocaleString('pt-BR'), hint: HINTS.power },
-    { label: 'genética', value: `${genetics}%`, hint: HINTS.genetics },
+    { label: 'genética', value: genetics === 'sem cálculo' ? '—' : `${genetics}%`, hint: HINTS.genetics },
     { label: 'encaixe IV', value: `${ivFit}%`, hint: HINTS.ivFit },
   ]
 
@@ -39,6 +42,9 @@ export function ResultCard({ result, current, shiny, maxStat }: Props) {
     >
       <header className="relative flex items-center justify-between">
         <Eyebrow>{current ? 'forma atual' : 'evolução'}</Eyebrow>
+        <span className="ml-auto mr-2 text-[13px] text-muted">
+          ×{multiplier.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
+        </span>
         <Hint
           text={HINTS.tier}
           className="rounded-xs border-2 border-gold px-2.5 py-0.5 text-sm font-extrabold text-gold"
@@ -89,6 +95,7 @@ export function ResultCard({ result, current, shiny, maxStat }: Props) {
       </p>
       {strengths.length > 0 && <p className="mt-1.5 text-[15px] text-good">▲ IV alto em {names(strengths)}</p>}
       {weaknesses.length > 0 && <p className="mt-1.5 text-[15px] text-bad">▼ IV baixo em {names(weaknesses)}</p>}
+      <MoveList moves={species.moves} level={level} />
     </article>
   )
 }

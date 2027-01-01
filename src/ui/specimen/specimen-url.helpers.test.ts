@@ -11,6 +11,7 @@ describe('exemplar na URL', () => {
       rarity: 1.4,
       nature: 'adamant',
       shiny: true,
+      mode: 'pvp',
       ivs: { hp: 0, atk: 31, def: 2, spAtk: 3, spDef: 4, speed: 5 },
     } as const
     expect(fromSearch(toSearch(selection, specimen))).toEqual({ selection, specimen })

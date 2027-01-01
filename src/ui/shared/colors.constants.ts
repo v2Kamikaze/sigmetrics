@@ -27,5 +27,7 @@ export const RARITY_COLORS: Record<Rarity['name'], string> = {
   Raro: '#5fb4ff',
   Épico: '#c78bff',
   Lendário: '#ffc857',
+  Ancestral: '#ff8c7a',
+  Divino: '#9ff3ff',
 }
 export const SHINY_COLOR = '#ffc857'

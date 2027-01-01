@@ -21,7 +21,7 @@ export function AnalysisResults({ species, specimen }: { species: Species; speci
             key={result.species.slug}
             result={result}
             current={index === 0}
-            shiny={specimen.shiny}
+            specimen={specimen}
             maxStat={maxStat}
           />
         ))}

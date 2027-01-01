@@ -1,4 +1,4 @@
-import { LIMITS, RARITIES } from '@/engine/pokemon/pokemon.constants'
+import { LIMITS, MODES, RARITIES } from '@/engine/pokemon/pokemon.constants'
 import { isNature, NATURE_NAMES } from '@/engine/pokemon/pokemon.helpers'
 import { RARITY_COLORS, SHINY_COLOR } from '@/ui/shared/colors.constants'
 import { cssVars } from '@/ui/shared/dom.helpers'
@@ -15,6 +15,21 @@ export function SpecimenForm() {
   const { specimen, update, setLevel } = useSpecimen()
   return (
     <>
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="text-[15px] text-muted">Combate</span>
+        {MODES.map(({ id, name }) => (
+          <button
+            key={id}
+            type="button"
+            className={TOGGLE}
+            aria-pressed={specimen.mode === id}
+            style={cssVars({ '--c': 'var(--color-acc)' })}
+            onClick={() => update({ mode: id })}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
       <div className="flex flex-wrap gap-2">
         {RARITIES.map(({ name, mult }) => (
           <button

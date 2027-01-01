@@ -1,7 +1,8 @@
 export const HINTS = {
-  power: 'POWER de PvE: soma dos atributos vezes o bônus da raridade. No PvP o valor é outro.',
-  genetics: 'Quão perto este exemplar chega do máximo da própria espécie, pelos IVs, raridade e natureza.',
+  power: 'Soma dos atributos vezes o bônus da raridade, no combate escolhido (PvE ou PvP).',
+  genetics:
+    'Quão perto este exemplar chega do máximo da própria espécie, pelos IVs, raridade e natureza. Calculada só até Lendário.',
   ivFit: 'Estimativa de 0 a 100%: quanto os IVs altos caíram nos atributos principais da espécie.',
-  tier: 'Posição da espécie na tier list do Sigma.',
+  tier: 'Caixa da espécie na tier list. O número ao lado é o multiplicador no combate escolhido.',
   score: 'Encaixe dos IVs, ajustado para cima ou para baixo pela natureza. Vai de 0 a 100.',
 } as const

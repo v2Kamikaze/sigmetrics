@@ -8,6 +8,7 @@ export const INITIAL_SPECIMEN: Specimen = {
   rarity: 1,
   nature: 'hardy',
   shiny: false,
+  mode: 'pve',
 }
 
 export const clamp = (value: number, { min, max }: Limit) => Math.max(min, Math.min(max, Math.trunc(value) || min))
