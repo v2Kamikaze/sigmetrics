@@ -1,2613 +1,4096 @@
 {
- "confidence": "referencia externa (nao confirmado no Sigma)",
- "source": "https://github.com/PokeAPI/pokeapi/tree/master/data/v2/csv",
- "retrieved": "2026-12-30",
- "evolutions": [
-  {
-   "from": 1,
-   "fromName": "Bulbasaur",
-   "to": 2,
-   "toName": "Ivysaur",
-   "targetTypes": [
-    "GRASS",
-    "POISON"
-   ],
-   "traditionalConditions": [
+  "confidence": "referencia externa (nao confirmado no Sigma)",
+  "source": "https://github.com/PokeAPI/pokeapi/tree/master/data/v2/csv",
+  "retrieved": "2026-12-30",
+  "evolutions": [
     {
-     "trigger": "level-up",
-     "minimum_level": "16"
-    }
-   ]
-  },
-  {
-   "from": 2,
-   "fromName": "Ivysaur",
-   "to": 3,
-   "toName": "Venusaur",
-   "targetTypes": [
-    "GRASS",
-    "POISON"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "32"
-    }
-   ]
-  },
-  {
-   "from": 4,
-   "fromName": "Charmander",
-   "to": 5,
-   "toName": "Charmeleon",
-   "targetTypes": [
-    "FIRE"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "16"
-    }
-   ]
-  },
-  {
-   "from": 5,
-   "fromName": "Charmeleon",
-   "to": 6,
-   "toName": "Charizard",
-   "targetTypes": [
-    "FIRE",
-    "FLYING"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "36"
-    }
-   ]
-  },
-  {
-   "from": 7,
-   "fromName": "Squirtle",
-   "to": 8,
-   "toName": "Wartortle",
-   "targetTypes": [
-    "WATER"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "16"
-    }
-   ]
-  },
-  {
-   "from": 8,
-   "fromName": "Wartortle",
-   "to": 9,
-   "toName": "Blastoise",
-   "targetTypes": [
-    "WATER"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "36"
-    }
-   ]
-  },
-  {
-   "from": 10,
-   "fromName": "Caterpie",
-   "to": 11,
-   "toName": "Metapod",
-   "targetTypes": [
-    "BUG"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "7"
-    }
-   ]
-  },
-  {
-   "from": 11,
-   "fromName": "Metapod",
-   "to": 12,
-   "toName": "Butterfree",
-   "targetTypes": [
-    "BUG",
-    "FLYING"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "10"
-    }
-   ]
-  },
-  {
-   "from": 13,
-   "fromName": "Weedle",
-   "to": 14,
-   "toName": "Kakuna",
-   "targetTypes": [
-    "BUG",
-    "POISON"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "7"
-    }
-   ]
-  },
-  {
-   "from": 14,
-   "fromName": "Kakuna",
-   "to": 15,
-   "toName": "Beedrill",
-   "targetTypes": [
-    "BUG",
-    "POISON"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "10"
-    }
-   ]
-  },
-  {
-   "from": 16,
-   "fromName": "Pidgey",
-   "to": 17,
-   "toName": "Pidgeotto",
-   "targetTypes": [
-    "NORMAL",
-    "FLYING"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "18"
-    }
-   ]
-  },
-  {
-   "from": 17,
-   "fromName": "Pidgeotto",
-   "to": 18,
-   "toName": "Pidgeot",
-   "targetTypes": [
-    "NORMAL",
-    "FLYING"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "36"
-    }
-   ]
-  },
-  {
-   "from": 19,
-   "fromName": "Rattata",
-   "to": 20,
-   "toName": "Raticate",
-   "targetTypes": [
-    "NORMAL"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "20"
+      "from": 1,
+      "fromName": "Bulbasaur",
+      "to": 2,
+      "toName": "Ivysaur",
+      "targetTypes": [
+        "GRASS",
+        "POISON"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "16"
+        }
+      ]
     },
     {
-     "trigger": "level-up",
-     "minimum_level": "20",
-     "time_of_day": "night",
-     "required_pokemon_form_id": "10193",
-     "evolved_pokemon_form_id": "10194"
-    }
-   ]
-  },
-  {
-   "from": 21,
-   "fromName": "Spearow",
-   "to": 22,
-   "toName": "Fearow",
-   "targetTypes": [
-    "NORMAL",
-    "FLYING"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "20"
-    }
-   ]
-  },
-  {
-   "from": 23,
-   "fromName": "Ekans",
-   "to": 24,
-   "toName": "Arbok",
-   "targetTypes": [
-    "POISON"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "22"
-    }
-   ]
-  },
-  {
-   "from": 25,
-   "fromName": "Pikachu",
-   "to": 26,
-   "toName": "Raichu",
-   "targetTypes": [
-    "ELECTRIC"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "use-item",
-     "trigger_item_id": "thunder-stone",
-     "required_pokemon_form_id": "25"
+      "from": 2,
+      "fromName": "Ivysaur",
+      "to": 3,
+      "toName": "Venusaur",
+      "targetTypes": [
+        "GRASS",
+        "POISON"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "32"
+        }
+      ]
     },
     {
-     "trigger": "use-item",
-     "trigger_item_id": "thunder-stone",
-     "region_id": "7",
-     "required_pokemon_form_id": "25",
-     "evolved_pokemon_form_id": "10202"
-    }
-   ]
-  },
-  {
-   "from": 27,
-   "fromName": "Sandshrew",
-   "to": 28,
-   "toName": "Sandslash",
-   "targetTypes": [
-    "GROUND"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "22"
+      "from": 4,
+      "fromName": "Charmander",
+      "to": 5,
+      "toName": "Charmeleon",
+      "targetTypes": [
+        "FIRE"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "16"
+        }
+      ]
     },
     {
-     "trigger": "use-item",
-     "trigger_item_id": "ice-stone",
-     "required_pokemon_form_id": "10203",
-     "evolved_pokemon_form_id": "10204"
-    }
-   ]
-  },
-  {
-   "from": 29,
-   "fromName": "Nidoran Female",
-   "to": 30,
-   "toName": "Nidorina",
-   "targetTypes": [
-    "POISON"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "16"
-    }
-   ]
-  },
-  {
-   "from": 30,
-   "fromName": "Nidorina",
-   "to": 31,
-   "toName": "Nidoqueen",
-   "targetTypes": [
-    "POISON",
-    "GROUND"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "use-item",
-     "trigger_item_id": "moon-stone"
-    }
-   ]
-  },
-  {
-   "from": 32,
-   "fromName": "Nidoran Male",
-   "to": 33,
-   "toName": "Nidorino",
-   "targetTypes": [
-    "POISON"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "16"
-    }
-   ]
-  },
-  {
-   "from": 33,
-   "fromName": "Nidorino",
-   "to": 34,
-   "toName": "Nidoking",
-   "targetTypes": [
-    "POISON",
-    "GROUND"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "use-item",
-     "trigger_item_id": "moon-stone"
-    }
-   ]
-  },
-  {
-   "from": 35,
-   "fromName": "Clefairy",
-   "to": 36,
-   "toName": "Clefable",
-   "targetTypes": [
-    "FAIRY"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "use-item",
-     "trigger_item_id": "moon-stone"
-    }
-   ]
-  },
-  {
-   "from": 37,
-   "fromName": "Vulpix",
-   "to": 38,
-   "toName": "Ninetales",
-   "targetTypes": [
-    "FIRE"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "use-item",
-     "trigger_item_id": "fire-stone"
+      "from": 5,
+      "fromName": "Charmeleon",
+      "to": 6,
+      "toName": "Charizard",
+      "targetTypes": [
+        "FIRE",
+        "FLYING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "36"
+        }
+      ]
     },
     {
-     "trigger": "use-item",
-     "trigger_item_id": "ice-stone",
-     "required_pokemon_form_id": "10205",
-     "evolved_pokemon_form_id": "10206"
-    }
-   ]
-  },
-  {
-   "from": 39,
-   "fromName": "Jigglypuff",
-   "to": 40,
-   "toName": "Wigglytuff",
-   "targetTypes": [
-    "NORMAL",
-    "FAIRY"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "use-item",
-     "trigger_item_id": "moon-stone"
-    }
-   ]
-  },
-  {
-   "from": 41,
-   "fromName": "Zubat",
-   "to": 42,
-   "toName": "Golbat",
-   "targetTypes": [
-    "POISON",
-    "FLYING"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "22"
-    }
-   ]
-  },
-  {
-   "from": 42,
-   "fromName": "Golbat",
-   "to": 169,
-   "toName": "Crobat",
-   "targetTypes": [
-    "POISON",
-    "FLYING"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_happiness": "160"
-    }
-   ]
-  },
-  {
-   "from": 43,
-   "fromName": "Oddish",
-   "to": 44,
-   "toName": "Gloom",
-   "targetTypes": [
-    "GRASS",
-    "POISON"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "21"
-    }
-   ]
-  },
-  {
-   "from": 44,
-   "fromName": "Gloom",
-   "to": 45,
-   "toName": "Vileplume",
-   "targetTypes": [
-    "GRASS",
-    "POISON"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "use-item",
-     "trigger_item_id": "leaf-stone"
-    }
-   ]
-  },
-  {
-   "from": 44,
-   "fromName": "Gloom",
-   "to": 182,
-   "toName": "Bellossom",
-   "targetTypes": [
-    "GRASS"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "use-item",
-     "trigger_item_id": "sun-stone"
-    }
-   ]
-  },
-  {
-   "from": 46,
-   "fromName": "Paras",
-   "to": 47,
-   "toName": "Parasect",
-   "targetTypes": [
-    "BUG",
-    "GRASS"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "24"
-    }
-   ]
-  },
-  {
-   "from": 48,
-   "fromName": "Venonat",
-   "to": 49,
-   "toName": "Venomoth",
-   "targetTypes": [
-    "BUG",
-    "POISON"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "31"
-    }
-   ]
-  },
-  {
-   "from": 50,
-   "fromName": "Diglett",
-   "to": 51,
-   "toName": "Dugtrio",
-   "targetTypes": [
-    "GROUND"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "26"
+      "from": 7,
+      "fromName": "Squirtle",
+      "to": 8,
+      "toName": "Wartortle",
+      "targetTypes": [
+        "WATER"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "16"
+        }
+      ]
     },
     {
-     "trigger": "level-up",
-     "minimum_level": "26",
-     "required_pokemon_form_id": "10207",
-     "evolved_pokemon_form_id": "10208"
-    }
-   ]
-  },
-  {
-   "from": 52,
-   "fromName": "Meowth",
-   "to": 53,
-   "toName": "Persian",
-   "targetTypes": [
-    "NORMAL"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "28"
+      "from": 8,
+      "fromName": "Wartortle",
+      "to": 9,
+      "toName": "Blastoise",
+      "targetTypes": [
+        "WATER"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "36"
+        }
+      ]
     },
     {
-     "trigger": "level-up",
-     "minimum_happiness": "160",
-     "required_pokemon_form_id": "10209",
-     "evolved_pokemon_form_id": "10210"
-    }
-   ]
-  },
-  {
-   "from": 54,
-   "fromName": "Psyduck",
-   "to": 55,
-   "toName": "Golduck",
-   "targetTypes": [
-    "WATER"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "33"
-    }
-   ]
-  },
-  {
-   "from": 56,
-   "fromName": "Mankey",
-   "to": 57,
-   "toName": "Primeape",
-   "targetTypes": [
-    "FIGHTING"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "28"
-    }
-   ]
-  },
-  {
-   "from": 58,
-   "fromName": "Growlithe",
-   "to": 59,
-   "toName": "Arcanine",
-   "targetTypes": [
-    "FIRE"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "use-item",
-     "trigger_item_id": "fire-stone"
+      "from": 10,
+      "fromName": "Caterpie",
+      "to": 11,
+      "toName": "Metapod",
+      "targetTypes": [
+        "BUG"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "7"
+        }
+      ]
     },
     {
-     "trigger": "use-item",
-     "trigger_item_id": "fire-stone",
-     "required_pokemon_form_id": "10398",
-     "evolved_pokemon_form_id": "10399"
-    }
-   ]
-  },
-  {
-   "from": 60,
-   "fromName": "Poliwag",
-   "to": 61,
-   "toName": "Poliwhirl",
-   "targetTypes": [
-    "WATER"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "25"
-    }
-   ]
-  },
-  {
-   "from": 61,
-   "fromName": "Poliwhirl",
-   "to": 62,
-   "toName": "Poliwrath",
-   "targetTypes": [
-    "WATER",
-    "FIGHTING"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "use-item",
-     "trigger_item_id": "water-stone"
-    }
-   ]
-  },
-  {
-   "from": 61,
-   "fromName": "Poliwhirl",
-   "to": 186,
-   "toName": "Politoed",
-   "targetTypes": [
-    "WATER"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "trade",
-     "held_item_id": "kings-rock"
-    }
-   ]
-  },
-  {
-   "from": 63,
-   "fromName": "Abra",
-   "to": 64,
-   "toName": "Kadabra",
-   "targetTypes": [
-    "PSYCHIC"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "16"
-    }
-   ]
-  },
-  {
-   "from": 64,
-   "fromName": "Kadabra",
-   "to": 65,
-   "toName": "Alakazam",
-   "targetTypes": [
-    "PSYCHIC"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "trade"
+      "from": 11,
+      "fromName": "Metapod",
+      "to": 12,
+      "toName": "Butterfree",
+      "targetTypes": [
+        "BUG",
+        "FLYING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "10"
+        }
+      ]
     },
     {
-     "trigger": "use-item",
-     "trigger_item_id": "linking-cord"
-    }
-   ]
-  },
-  {
-   "from": 66,
-   "fromName": "Machop",
-   "to": 67,
-   "toName": "Machoke",
-   "targetTypes": [
-    "FIGHTING"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "28"
-    }
-   ]
-  },
-  {
-   "from": 67,
-   "fromName": "Machoke",
-   "to": 68,
-   "toName": "Machamp",
-   "targetTypes": [
-    "FIGHTING"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "trade"
+      "from": 13,
+      "fromName": "Weedle",
+      "to": 14,
+      "toName": "Kakuna",
+      "targetTypes": [
+        "BUG",
+        "POISON"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "7"
+        }
+      ]
     },
     {
-     "trigger": "use-item",
-     "trigger_item_id": "linking-cord"
-    }
-   ]
-  },
-  {
-   "from": 69,
-   "fromName": "Bellsprout",
-   "to": 70,
-   "toName": "Weepinbell",
-   "targetTypes": [
-    "GRASS",
-    "POISON"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "21"
-    }
-   ]
-  },
-  {
-   "from": 70,
-   "fromName": "Weepinbell",
-   "to": 71,
-   "toName": "Victreebel",
-   "targetTypes": [
-    "GRASS",
-    "POISON"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "use-item",
-     "trigger_item_id": "leaf-stone"
-    }
-   ]
-  },
-  {
-   "from": 72,
-   "fromName": "Tentacool",
-   "to": 73,
-   "toName": "Tentacruel",
-   "targetTypes": [
-    "WATER",
-    "POISON"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "30"
-    }
-   ]
-  },
-  {
-   "from": 74,
-   "fromName": "Geodude",
-   "to": 75,
-   "toName": "Graveler",
-   "targetTypes": [
-    "ROCK",
-    "GROUND"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "25"
+      "from": 14,
+      "fromName": "Kakuna",
+      "to": 15,
+      "toName": "Beedrill",
+      "targetTypes": [
+        "BUG",
+        "POISON"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "10"
+        }
+      ]
     },
     {
-     "trigger": "level-up",
-     "minimum_level": "25",
-     "required_pokemon_form_id": "10211",
-     "evolved_pokemon_form_id": "10212"
-    }
-   ]
-  },
-  {
-   "from": 75,
-   "fromName": "Graveler",
-   "to": 76,
-   "toName": "Golem",
-   "targetTypes": [
-    "ROCK",
-    "GROUND"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "trade"
+      "from": 16,
+      "fromName": "Pidgey",
+      "to": 17,
+      "toName": "Pidgeotto",
+      "targetTypes": [
+        "NORMAL",
+        "FLYING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "18"
+        }
+      ]
     },
     {
-     "trigger": "trade",
-     "required_pokemon_form_id": "10212",
-     "evolved_pokemon_form_id": "10213"
+      "from": 17,
+      "fromName": "Pidgeotto",
+      "to": 18,
+      "toName": "Pidgeot",
+      "targetTypes": [
+        "NORMAL",
+        "FLYING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "36"
+        }
+      ]
     },
     {
-     "trigger": "use-item",
-     "trigger_item_id": "linking-cord"
-    }
-   ]
-  },
-  {
-   "from": 77,
-   "fromName": "Ponyta",
-   "to": 78,
-   "toName": "Rapidash",
-   "targetTypes": [
-    "FIRE"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "40"
+      "from": 19,
+      "fromName": "Rattata",
+      "to": 20,
+      "toName": "Raticate",
+      "targetTypes": [
+        "NORMAL"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "20"
+        },
+        {
+          "trigger": "level-up",
+          "minimum_level": "20",
+          "time_of_day": "night",
+          "required_pokemon_form_id": "10193",
+          "evolved_pokemon_form_id": "10194"
+        }
+      ]
     },
     {
-     "trigger": "level-up",
-     "minimum_level": "40",
-     "required_pokemon_form_id": "10321",
-     "evolved_pokemon_form_id": "10322"
-    }
-   ]
-  },
-  {
-   "from": 79,
-   "fromName": "Slowpoke",
-   "to": 80,
-   "toName": "Slowbro",
-   "targetTypes": [
-    "WATER",
-    "PSYCHIC"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "37"
+      "from": 21,
+      "fromName": "Spearow",
+      "to": 22,
+      "toName": "Fearow",
+      "targetTypes": [
+        "NORMAL",
+        "FLYING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "20"
+        }
+      ]
     },
     {
-     "trigger": "use-item",
-     "trigger_item_id": "galarica-cuff",
-     "required_pokemon_form_id": "10323",
-     "evolved_pokemon_form_id": "10324"
-    }
-   ]
-  },
-  {
-   "from": 79,
-   "fromName": "Slowpoke",
-   "to": 199,
-   "toName": "Slowking",
-   "targetTypes": [
-    "WATER",
-    "PSYCHIC"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "trade",
-     "held_item_id": "kings-rock"
+      "from": 23,
+      "fromName": "Ekans",
+      "to": 24,
+      "toName": "Arbok",
+      "targetTypes": [
+        "POISON"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "22"
+        }
+      ]
     },
     {
-     "trigger": "use-item",
-     "trigger_item_id": "galarica-wreath",
-     "required_pokemon_form_id": "10323",
-     "evolved_pokemon_form_id": "10331"
-    }
-   ]
-  },
-  {
-   "from": 81,
-   "fromName": "Magnemite",
-   "to": 82,
-   "toName": "Magneton",
-   "targetTypes": [
-    "ELECTRIC",
-    "STEEL"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "30"
-    }
-   ]
-  },
-  {
-   "from": 84,
-   "fromName": "Doduo",
-   "to": 85,
-   "toName": "Dodrio",
-   "targetTypes": [
-    "NORMAL",
-    "FLYING"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "31"
-    }
-   ]
-  },
-  {
-   "from": 86,
-   "fromName": "Seel",
-   "to": 87,
-   "toName": "Dewgong",
-   "targetTypes": [
-    "WATER",
-    "ICE"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "34"
-    }
-   ]
-  },
-  {
-   "from": 88,
-   "fromName": "Grimer",
-   "to": 89,
-   "toName": "Muk",
-   "targetTypes": [
-    "POISON"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "38"
+      "from": 25,
+      "fromName": "Pikachu",
+      "to": 26,
+      "toName": "Raichu",
+      "targetTypes": [
+        "ELECTRIC"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "use-item",
+          "trigger_item_id": "thunder-stone",
+          "required_pokemon_form_id": "25"
+        },
+        {
+          "trigger": "use-item",
+          "trigger_item_id": "thunder-stone",
+          "region_id": "7",
+          "required_pokemon_form_id": "25",
+          "evolved_pokemon_form_id": "10202"
+        }
+      ]
     },
     {
-     "trigger": "level-up",
-     "minimum_level": "38",
-     "required_pokemon_form_id": "10214",
-     "evolved_pokemon_form_id": "10215"
-    }
-   ]
-  },
-  {
-   "from": 90,
-   "fromName": "Shellder",
-   "to": 91,
-   "toName": "Cloyster",
-   "targetTypes": [
-    "WATER",
-    "ICE"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "use-item",
-     "trigger_item_id": "water-stone"
-    }
-   ]
-  },
-  {
-   "from": 92,
-   "fromName": "Gastly",
-   "to": 93,
-   "toName": "Haunter",
-   "targetTypes": [
-    "GHOST",
-    "POISON"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "25"
-    }
-   ]
-  },
-  {
-   "from": 93,
-   "fromName": "Haunter",
-   "to": 94,
-   "toName": "Gengar",
-   "targetTypes": [
-    "GHOST",
-    "POISON"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "trade"
+      "from": 27,
+      "fromName": "Sandshrew",
+      "to": 28,
+      "toName": "Sandslash",
+      "targetTypes": [
+        "GROUND"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "22"
+        },
+        {
+          "trigger": "use-item",
+          "trigger_item_id": "ice-stone",
+          "required_pokemon_form_id": "10203",
+          "evolved_pokemon_form_id": "10204"
+        }
+      ]
     },
     {
-     "trigger": "use-item",
-     "trigger_item_id": "linking-cord"
-    }
-   ]
-  },
-  {
-   "from": 95,
-   "fromName": "Onix",
-   "to": 208,
-   "toName": "Steelix",
-   "targetTypes": [
-    "STEEL",
-    "GROUND"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "trade",
-     "held_item_id": "metal-coat"
+      "from": 29,
+      "fromName": "Nidoran Female",
+      "to": 30,
+      "toName": "Nidorina",
+      "targetTypes": [
+        "POISON"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "16"
+        }
+      ]
     },
     {
-     "trigger": "use-item",
-     "trigger_item_id": "metal-coat"
-    }
-   ]
-  },
-  {
-   "from": 96,
-   "fromName": "Drowzee",
-   "to": 97,
-   "toName": "Hypno",
-   "targetTypes": [
-    "PSYCHIC"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "26"
-    }
-   ]
-  },
-  {
-   "from": 98,
-   "fromName": "Krabby",
-   "to": 99,
-   "toName": "Kingler",
-   "targetTypes": [
-    "WATER"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "28"
-    }
-   ]
-  },
-  {
-   "from": 100,
-   "fromName": "Voltorb",
-   "to": 101,
-   "toName": "Electrode",
-   "targetTypes": [
-    "ELECTRIC"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "30"
+      "from": 30,
+      "fromName": "Nidorina",
+      "to": 31,
+      "toName": "Nidoqueen",
+      "targetTypes": [
+        "POISON",
+        "GROUND"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "use-item",
+          "trigger_item_id": "moon-stone"
+        }
+      ]
     },
     {
-     "trigger": "use-item",
-     "trigger_item_id": "leaf-stone",
-     "required_pokemon_form_id": "10400",
-     "evolved_pokemon_form_id": "10401"
-    }
-   ]
-  },
-  {
-   "from": 102,
-   "fromName": "Exeggcute",
-   "to": 103,
-   "toName": "Exeggutor",
-   "targetTypes": [
-    "GRASS",
-    "PSYCHIC"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "use-item",
-     "trigger_item_id": "leaf-stone"
+      "from": 32,
+      "fromName": "Nidoran Male",
+      "to": 33,
+      "toName": "Nidorino",
+      "targetTypes": [
+        "POISON"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "16"
+        }
+      ]
     },
     {
-     "trigger": "use-item",
-     "trigger_item_id": "leaf-stone",
-     "region_id": "7",
-     "evolved_pokemon_form_id": "10216"
-    }
-   ]
-  },
-  {
-   "from": 104,
-   "fromName": "Cubone",
-   "to": 105,
-   "toName": "Marowak",
-   "targetTypes": [
-    "GROUND"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "28"
+      "from": 33,
+      "fromName": "Nidorino",
+      "to": 34,
+      "toName": "Nidoking",
+      "targetTypes": [
+        "POISON",
+        "GROUND"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "use-item",
+          "trigger_item_id": "moon-stone"
+        }
+      ]
     },
     {
-     "trigger": "level-up",
-     "minimum_level": "28",
-     "time_of_day": "night",
-     "region_id": "7",
-     "evolved_pokemon_form_id": "10217"
-    }
-   ]
-  },
-  {
-   "from": 109,
-   "fromName": "Koffing",
-   "to": 110,
-   "toName": "Weezing",
-   "targetTypes": [
-    "POISON"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "35"
+      "from": 35,
+      "fromName": "Clefairy",
+      "to": 36,
+      "toName": "Clefable",
+      "targetTypes": [
+        "FAIRY"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "use-item",
+          "trigger_item_id": "moon-stone"
+        }
+      ]
     },
     {
-     "trigger": "level-up",
-     "minimum_level": "35",
-     "region_id": "8",
-     "evolved_pokemon_form_id": "10326"
-    }
-   ]
-  },
-  {
-   "from": 111,
-   "fromName": "Rhyhorn",
-   "to": 112,
-   "toName": "Rhydon",
-   "targetTypes": [
-    "GROUND",
-    "ROCK"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "42"
-    }
-   ]
-  },
-  {
-   "from": 113,
-   "fromName": "Chansey",
-   "to": 242,
-   "toName": "Blissey",
-   "targetTypes": [
-    "NORMAL"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_happiness": "160"
-    }
-   ]
-  },
-  {
-   "from": 116,
-   "fromName": "Horsea",
-   "to": 117,
-   "toName": "Seadra",
-   "targetTypes": [
-    "WATER"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "32"
-    }
-   ]
-  },
-  {
-   "from": 117,
-   "fromName": "Seadra",
-   "to": 230,
-   "toName": "Kingdra",
-   "targetTypes": [
-    "WATER",
-    "DRAGON"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "trade",
-     "held_item_id": "dragon-scale"
-    }
-   ]
-  },
-  {
-   "from": 118,
-   "fromName": "Goldeen",
-   "to": 119,
-   "toName": "Seaking",
-   "targetTypes": [
-    "WATER"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "33"
-    }
-   ]
-  },
-  {
-   "from": 120,
-   "fromName": "Staryu",
-   "to": 121,
-   "toName": "Starmie",
-   "targetTypes": [
-    "WATER",
-    "PSYCHIC"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "use-item",
-     "trigger_item_id": "water-stone"
-    }
-   ]
-  },
-  {
-   "from": 123,
-   "fromName": "Scyther",
-   "to": 212,
-   "toName": "Scizor",
-   "targetTypes": [
-    "BUG",
-    "STEEL"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "trade",
-     "held_item_id": "metal-coat"
+      "from": 37,
+      "fromName": "Vulpix",
+      "to": 38,
+      "toName": "Ninetales",
+      "targetTypes": [
+        "FIRE"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "use-item",
+          "trigger_item_id": "fire-stone"
+        },
+        {
+          "trigger": "use-item",
+          "trigger_item_id": "ice-stone",
+          "required_pokemon_form_id": "10205",
+          "evolved_pokemon_form_id": "10206"
+        }
+      ]
     },
     {
-     "trigger": "use-item",
-     "trigger_item_id": "metal-coat"
-    }
-   ]
-  },
-  {
-   "from": 129,
-   "fromName": "Magikarp",
-   "to": 130,
-   "toName": "Gyarados",
-   "targetTypes": [
-    "WATER",
-    "FLYING"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "20"
-    }
-   ]
-  },
-  {
-   "from": 133,
-   "fromName": "Eevee",
-   "to": 134,
-   "toName": "Vaporeon",
-   "targetTypes": [
-    "WATER"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "use-item",
-     "trigger_item_id": "water-stone",
-     "required_pokemon_form_id": "133"
-    }
-   ]
-  },
-  {
-   "from": 133,
-   "fromName": "Eevee",
-   "to": 135,
-   "toName": "Jolteon",
-   "targetTypes": [
-    "ELECTRIC"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "use-item",
-     "trigger_item_id": "thunder-stone",
-     "required_pokemon_form_id": "133"
-    }
-   ]
-  },
-  {
-   "from": 133,
-   "fromName": "Eevee",
-   "to": 136,
-   "toName": "Flareon",
-   "targetTypes": [
-    "FIRE"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "use-item",
-     "trigger_item_id": "fire-stone",
-     "required_pokemon_form_id": "133"
-    }
-   ]
-  },
-  {
-   "from": 133,
-   "fromName": "Eevee",
-   "to": 196,
-   "toName": "Espeon",
-   "targetTypes": [
-    "PSYCHIC"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "time_of_day": "day",
-     "minimum_happiness": "160",
-     "required_pokemon_form_id": "133"
-    }
-   ]
-  },
-  {
-   "from": 133,
-   "fromName": "Eevee",
-   "to": 197,
-   "toName": "Umbreon",
-   "targetTypes": [
-    "DARK"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "time_of_day": "night",
-     "minimum_happiness": "160",
-     "required_pokemon_form_id": "133"
-    }
-   ]
-  },
-  {
-   "from": 137,
-   "fromName": "Porygon",
-   "to": 233,
-   "toName": "Porygon2",
-   "targetTypes": [
-    "NORMAL"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "trade",
-     "held_item_id": "up-grade"
+      "from": 39,
+      "fromName": "Jigglypuff",
+      "to": 40,
+      "toName": "Wigglytuff",
+      "targetTypes": [
+        "NORMAL",
+        "FAIRY"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "use-item",
+          "trigger_item_id": "moon-stone"
+        }
+      ]
     },
     {
-     "trigger": "use-item",
-     "trigger_item_id": "up-grade"
-    }
-   ]
-  },
-  {
-   "from": 138,
-   "fromName": "Omanyte",
-   "to": 139,
-   "toName": "Omastar",
-   "targetTypes": [
-    "ROCK",
-    "WATER"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "40"
-    }
-   ]
-  },
-  {
-   "from": 140,
-   "fromName": "Kabuto",
-   "to": 141,
-   "toName": "Kabutops",
-   "targetTypes": [
-    "ROCK",
-    "WATER"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "40"
-    }
-   ]
-  },
-  {
-   "from": 147,
-   "fromName": "Dratini",
-   "to": 148,
-   "toName": "Dragonair",
-   "targetTypes": [
-    "DRAGON"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "30"
-    }
-   ]
-  },
-  {
-   "from": 148,
-   "fromName": "Dragonair",
-   "to": 149,
-   "toName": "Dragonite",
-   "targetTypes": [
-    "DRAGON",
-    "FLYING"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "55"
-    }
-   ]
-  },
-  {
-   "from": 152,
-   "fromName": "Chikorita",
-   "to": 153,
-   "toName": "Bayleef",
-   "targetTypes": [
-    "GRASS"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "16"
-    }
-   ]
-  },
-  {
-   "from": 153,
-   "fromName": "Bayleef",
-   "to": 154,
-   "toName": "Meganium",
-   "targetTypes": [
-    "GRASS"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "32"
-    }
-   ]
-  },
-  {
-   "from": 155,
-   "fromName": "Cyndaquil",
-   "to": 156,
-   "toName": "Quilava",
-   "targetTypes": [
-    "FIRE"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "14"
+      "from": 41,
+      "fromName": "Zubat",
+      "to": 42,
+      "toName": "Golbat",
+      "targetTypes": [
+        "POISON",
+        "FLYING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "22"
+        }
+      ]
     },
     {
-     "trigger": "level-up",
-     "minimum_level": "17",
-     "region_id": "9"
-    }
-   ]
-  },
-  {
-   "from": 156,
-   "fromName": "Quilava",
-   "to": 157,
-   "toName": "Typhlosion",
-   "targetTypes": [
-    "FIRE"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "36"
+      "from": 42,
+      "fromName": "Golbat",
+      "to": 169,
+      "toName": "Crobat",
+      "targetTypes": [
+        "POISON",
+        "FLYING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_happiness": "160"
+        }
+      ]
     },
     {
-     "trigger": "level-up",
-     "minimum_level": "36",
-     "region_id": "9",
-     "evolved_pokemon_form_id": "10402"
-    }
-   ]
-  },
-  {
-   "from": 158,
-   "fromName": "Totodile",
-   "to": 159,
-   "toName": "Croconaw",
-   "targetTypes": [
-    "WATER"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "18"
-    }
-   ]
-  },
-  {
-   "from": 159,
-   "fromName": "Croconaw",
-   "to": 160,
-   "toName": "Feraligatr",
-   "targetTypes": [
-    "WATER"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "30"
-    }
-   ]
-  },
-  {
-   "from": 161,
-   "fromName": "Sentret",
-   "to": 162,
-   "toName": "Furret",
-   "targetTypes": [
-    "NORMAL"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "15"
-    }
-   ]
-  },
-  {
-   "from": 163,
-   "fromName": "Hoothoot",
-   "to": 164,
-   "toName": "Noctowl",
-   "targetTypes": [
-    "NORMAL",
-    "FLYING"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "20"
-    }
-   ]
-  },
-  {
-   "from": 165,
-   "fromName": "Ledyba",
-   "to": 166,
-   "toName": "Ledian",
-   "targetTypes": [
-    "BUG",
-    "FLYING"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "18"
-    }
-   ]
-  },
-  {
-   "from": 167,
-   "fromName": "Spinarak",
-   "to": 168,
-   "toName": "Ariados",
-   "targetTypes": [
-    "BUG",
-    "POISON"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "22"
-    }
-   ]
-  },
-  {
-   "from": 170,
-   "fromName": "Chinchou",
-   "to": 171,
-   "toName": "Lanturn",
-   "targetTypes": [
-    "WATER",
-    "ELECTRIC"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "27"
-    }
-   ]
-  },
-  {
-   "from": 172,
-   "fromName": "Pichu",
-   "to": 25,
-   "toName": "Pikachu",
-   "targetTypes": [
-    "ELECTRIC"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_happiness": "220"
-    }
-   ]
-  },
-  {
-   "from": 173,
-   "fromName": "Cleffa",
-   "to": 35,
-   "toName": "Clefairy",
-   "targetTypes": [
-    "FAIRY"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_happiness": "160"
-    }
-   ]
-  },
-  {
-   "from": 174,
-   "fromName": "Igglybuff",
-   "to": 39,
-   "toName": "Jigglypuff",
-   "targetTypes": [
-    "NORMAL",
-    "FAIRY"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_happiness": "160"
-    }
-   ]
-  },
-  {
-   "from": 175,
-   "fromName": "Togepi",
-   "to": 176,
-   "toName": "Togetic",
-   "targetTypes": [
-    "FAIRY",
-    "FLYING"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_happiness": "160"
-    }
-   ]
-  },
-  {
-   "from": 177,
-   "fromName": "Natu",
-   "to": 178,
-   "toName": "Xatu",
-   "targetTypes": [
-    "PSYCHIC",
-    "FLYING"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "25"
-    }
-   ]
-  },
-  {
-   "from": 179,
-   "fromName": "Mareep",
-   "to": 180,
-   "toName": "Flaaffy",
-   "targetTypes": [
-    "ELECTRIC"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "15"
-    }
-   ]
-  },
-  {
-   "from": 180,
-   "fromName": "Flaaffy",
-   "to": 181,
-   "toName": "Ampharos",
-   "targetTypes": [
-    "ELECTRIC"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "30"
-    }
-   ]
-  },
-  {
-   "from": 183,
-   "fromName": "Marill",
-   "to": 184,
-   "toName": "Azumarill",
-   "targetTypes": [
-    "WATER",
-    "FAIRY"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "18"
-    }
-   ]
-  },
-  {
-   "from": 187,
-   "fromName": "Hoppip",
-   "to": 188,
-   "toName": "Skiploom",
-   "targetTypes": [
-    "GRASS",
-    "FLYING"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "18"
-    }
-   ]
-  },
-  {
-   "from": 188,
-   "fromName": "Skiploom",
-   "to": 189,
-   "toName": "Jumpluff",
-   "targetTypes": [
-    "GRASS",
-    "FLYING"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "27"
-    }
-   ]
-  },
-  {
-   "from": 191,
-   "fromName": "Sunkern",
-   "to": 192,
-   "toName": "Sunflora",
-   "targetTypes": [
-    "GRASS"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "use-item",
-     "trigger_item_id": "sun-stone"
-    }
-   ]
-  },
-  {
-   "from": 194,
-   "fromName": "Wooper",
-   "to": 195,
-   "toName": "Quagsire",
-   "targetTypes": [
-    "WATER",
-    "GROUND"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "20"
-    }
-   ]
-  },
-  {
-   "from": 204,
-   "fromName": "Pineco",
-   "to": 205,
-   "toName": "Forretress",
-   "targetTypes": [
-    "BUG",
-    "STEEL"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "31"
-    }
-   ]
-  },
-  {
-   "from": 209,
-   "fromName": "Snubbull",
-   "to": 210,
-   "toName": "Granbull",
-   "targetTypes": [
-    "FAIRY"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "23"
-    }
-   ]
-  },
-  {
-   "from": 216,
-   "fromName": "Teddiursa",
-   "to": 217,
-   "toName": "Ursaring",
-   "targetTypes": [
-    "NORMAL"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "30"
-    }
-   ]
-  },
-  {
-   "from": 218,
-   "fromName": "Slugma",
-   "to": 219,
-   "toName": "Magcargo",
-   "targetTypes": [
-    "FIRE",
-    "ROCK"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "38"
-    }
-   ]
-  },
-  {
-   "from": 220,
-   "fromName": "Swinub",
-   "to": 221,
-   "toName": "Piloswine",
-   "targetTypes": [
-    "ICE",
-    "GROUND"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "33"
-    }
-   ]
-  },
-  {
-   "from": 223,
-   "fromName": "Remoraid",
-   "to": 224,
-   "toName": "Octillery",
-   "targetTypes": [
-    "WATER"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "25"
-    }
-   ]
-  },
-  {
-   "from": 228,
-   "fromName": "Houndour",
-   "to": 229,
-   "toName": "Houndoom",
-   "targetTypes": [
-    "DARK",
-    "FIRE"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "24"
-    }
-   ]
-  },
-  {
-   "from": 231,
-   "fromName": "Phanpy",
-   "to": 232,
-   "toName": "Donphan",
-   "targetTypes": [
-    "GROUND"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "25"
-    }
-   ]
-  },
-  {
-   "from": 236,
-   "fromName": "Tyrogue",
-   "to": 106,
-   "toName": "Hitmonlee",
-   "targetTypes": [
-    "FIGHTING"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "20",
-     "relative_physical_stats": "1"
-    }
-   ]
-  },
-  {
-   "from": 236,
-   "fromName": "Tyrogue",
-   "to": 107,
-   "toName": "Hitmonchan",
-   "targetTypes": [
-    "FIGHTING"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "20",
-     "relative_physical_stats": "-1"
-    }
-   ]
-  },
-  {
-   "from": 236,
-   "fromName": "Tyrogue",
-   "to": 237,
-   "toName": "Hitmontop",
-   "targetTypes": [
-    "FIGHTING"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "20",
-     "relative_physical_stats": "0"
-    }
-   ]
-  },
-  {
-   "from": 238,
-   "fromName": "Smoochum",
-   "to": 124,
-   "toName": "Jynx",
-   "targetTypes": [
-    "ICE",
-    "PSYCHIC"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "30"
-    }
-   ]
-  },
-  {
-   "from": 239,
-   "fromName": "Elekid",
-   "to": 125,
-   "toName": "Electabuzz",
-   "targetTypes": [
-    "ELECTRIC"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "30"
-    }
-   ]
-  },
-  {
-   "from": 240,
-   "fromName": "Magby",
-   "to": 126,
-   "toName": "Magmar",
-   "targetTypes": [
-    "FIRE"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "30"
-    }
-   ]
-  },
-  {
-   "from": 246,
-   "fromName": "Larvitar",
-   "to": 247,
-   "toName": "Pupitar",
-   "targetTypes": [
-    "ROCK",
-    "GROUND"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "30"
-    }
-   ]
-  },
-  {
-   "from": 247,
-   "fromName": "Pupitar",
-   "to": 248,
-   "toName": "Tyranitar",
-   "targetTypes": [
-    "ROCK",
-    "DARK"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "55"
-    }
-   ]
-  },
-  {
-   "from": 252,
-   "fromName": "Treecko",
-   "to": 253,
-   "toName": "Grovyle",
-   "targetTypes": [
-    "GRASS"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "16"
-    }
-   ]
-  },
-  {
-   "from": 253,
-   "fromName": "Grovyle",
-   "to": 254,
-   "toName": "Sceptile",
-   "targetTypes": [
-    "GRASS"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "36"
-    }
-   ]
-  },
-  {
-   "from": 255,
-   "fromName": "Torchic",
-   "to": 256,
-   "toName": "Combusken",
-   "targetTypes": [
-    "FIRE",
-    "FIGHTING"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "16"
-    }
-   ]
-  },
-  {
-   "from": 256,
-   "fromName": "Combusken",
-   "to": 257,
-   "toName": "Blaziken",
-   "targetTypes": [
-    "FIRE",
-    "FIGHTING"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "36"
-    }
-   ]
-  },
-  {
-   "from": 258,
-   "fromName": "Mudkip",
-   "to": 259,
-   "toName": "Marshtomp",
-   "targetTypes": [
-    "WATER",
-    "GROUND"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "16"
-    }
-   ]
-  },
-  {
-   "from": 259,
-   "fromName": "Marshtomp",
-   "to": 260,
-   "toName": "Swampert",
-   "targetTypes": [
-    "WATER",
-    "GROUND"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "36"
-    }
-   ]
-  },
-  {
-   "from": 261,
-   "fromName": "Poochyena",
-   "to": 262,
-   "toName": "Mightyena",
-   "targetTypes": [
-    "DARK"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "18"
-    }
-   ]
-  },
-  {
-   "from": 270,
-   "fromName": "Lotad",
-   "to": 271,
-   "toName": "Lombre",
-   "targetTypes": [
-    "WATER",
-    "GRASS"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "14"
-    }
-   ]
-  },
-  {
-   "from": 271,
-   "fromName": "Lombre",
-   "to": 272,
-   "toName": "Ludicolo",
-   "targetTypes": [
-    "WATER",
-    "GRASS"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "use-item",
-     "trigger_item_id": "water-stone"
-    }
-   ]
-  },
-  {
-   "from": 273,
-   "fromName": "Seedot",
-   "to": 274,
-   "toName": "Nuzleaf",
-   "targetTypes": [
-    "GRASS",
-    "DARK"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "14"
-    }
-   ]
-  },
-  {
-   "from": 274,
-   "fromName": "Nuzleaf",
-   "to": 275,
-   "toName": "Shiftry",
-   "targetTypes": [
-    "GRASS",
-    "DARK"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "use-item",
-     "trigger_item_id": "leaf-stone"
-    }
-   ]
-  },
-  {
-   "from": 276,
-   "fromName": "Taillow",
-   "to": 277,
-   "toName": "Swellow",
-   "targetTypes": [
-    "NORMAL",
-    "FLYING"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "22"
-    }
-   ]
-  },
-  {
-   "from": 278,
-   "fromName": "Wingull",
-   "to": 279,
-   "toName": "Pelipper",
-   "targetTypes": [
-    "WATER",
-    "FLYING"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "25"
-    }
-   ]
-  },
-  {
-   "from": 280,
-   "fromName": "Ralts",
-   "to": 281,
-   "toName": "Kirlia",
-   "targetTypes": [
-    "PSYCHIC",
-    "FAIRY"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "20"
-    }
-   ]
-  },
-  {
-   "from": 281,
-   "fromName": "Kirlia",
-   "to": 282,
-   "toName": "Gardevoir",
-   "targetTypes": [
-    "PSYCHIC",
-    "FAIRY"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "30"
-    }
-   ]
-  },
-  {
-   "from": 287,
-   "fromName": "Slakoth",
-   "to": 288,
-   "toName": "Vigoroth",
-   "targetTypes": [
-    "NORMAL"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "18"
-    }
-   ]
-  },
-  {
-   "from": 293,
-   "fromName": "Whismur",
-   "to": 294,
-   "toName": "Loudred",
-   "targetTypes": [
-    "NORMAL"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "20"
-    }
-   ]
-  },
-  {
-   "from": 294,
-   "fromName": "Loudred",
-   "to": 295,
-   "toName": "Exploud",
-   "targetTypes": [
-    "NORMAL"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "40"
-    }
-   ]
-  },
-  {
-   "from": 304,
-   "fromName": "Aron",
-   "to": 305,
-   "toName": "Lairon",
-   "targetTypes": [
-    "STEEL",
-    "ROCK"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "32"
-    }
-   ]
-  },
-  {
-   "from": 305,
-   "fromName": "Lairon",
-   "to": 306,
-   "toName": "Aggron",
-   "targetTypes": [
-    "STEEL",
-    "ROCK"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "42"
-    }
-   ]
-  },
-  {
-   "from": 307,
-   "fromName": "Meditite",
-   "to": 308,
-   "toName": "Medicham",
-   "targetTypes": [
-    "FIGHTING",
-    "PSYCHIC"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "37"
-    }
-   ]
-  },
-  {
-   "from": 309,
-   "fromName": "Electrike",
-   "to": 310,
-   "toName": "Manectric",
-   "targetTypes": [
-    "ELECTRIC"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "26"
-    }
-   ]
-  },
-  {
-   "from": 322,
-   "fromName": "Numel",
-   "to": 323,
-   "toName": "Camerupt",
-   "targetTypes": [
-    "FIRE",
-    "GROUND"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "33"
-    }
-   ]
-  },
-  {
-   "from": 325,
-   "fromName": "Spoink",
-   "to": 326,
-   "toName": "Grumpig",
-   "targetTypes": [
-    "PSYCHIC"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "32"
-    }
-   ]
-  },
-  {
-   "from": 328,
-   "fromName": "Trapinch",
-   "to": 329,
-   "toName": "Vibrava",
-   "targetTypes": [
-    "GROUND",
-    "DRAGON"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "35"
-    }
-   ]
-  },
-  {
-   "from": 329,
-   "fromName": "Vibrava",
-   "to": 330,
-   "toName": "Flygon",
-   "targetTypes": [
-    "GROUND",
-    "DRAGON"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "45"
-    }
-   ]
-  },
-  {
-   "from": 333,
-   "fromName": "Swablu",
-   "to": 334,
-   "toName": "Altaria",
-   "targetTypes": [
-    "DRAGON",
-    "FLYING"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "35"
-    }
-   ]
-  },
-  {
-   "from": 341,
-   "fromName": "Corphish",
-   "to": 342,
-   "toName": "Crawdaunt",
-   "targetTypes": [
-    "WATER",
-    "DARK"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "30"
-    }
-   ]
-  },
-  {
-   "from": 343,
-   "fromName": "Baltoy",
-   "to": 344,
-   "toName": "Claydol",
-   "targetTypes": [
-    "GROUND",
-    "PSYCHIC"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "36"
-    }
-   ]
-  },
-  {
-   "from": 355,
-   "fromName": "Duskull",
-   "to": 356,
-   "toName": "Dusclops",
-   "targetTypes": [
-    "GHOST"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "37"
-    }
-   ]
-  },
-  {
-   "from": 361,
-   "fromName": "Snorunt",
-   "to": 362,
-   "toName": "Glalie",
-   "targetTypes": [
-    "ICE"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "42"
-    }
-   ]
-  },
-  {
-   "from": 363,
-   "fromName": "Spheal",
-   "to": 364,
-   "toName": "Sealeo",
-   "targetTypes": [
-    "WATER",
-    "ICE"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "32"
-    }
-   ]
-  },
-  {
-   "from": 364,
-   "fromName": "Sealeo",
-   "to": 365,
-   "toName": "Walrein",
-   "targetTypes": [
-    "WATER",
-    "ICE"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "44"
-    }
-   ]
-  },
-  {
-   "from": 371,
-   "fromName": "Bagon",
-   "to": 372,
-   "toName": "Shelgon",
-   "targetTypes": [
-    "DRAGON"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "30"
-    }
-   ]
-  },
-  {
-   "from": 374,
-   "fromName": "Beldum",
-   "to": 375,
-   "toName": "Metang",
-   "targetTypes": [
-    "STEEL",
-    "PSYCHIC"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "minimum_level": "20"
-    }
-   ]
-  },
-  {
-   "from": 447,
-   "fromName": "Riolu",
-   "to": 448,
-   "toName": "Lucario",
-   "targetTypes": [
-    "STEEL",
-    "FIGHTING"
-   ],
-   "traditionalConditions": [
-    {
-     "trigger": "level-up",
-     "time_of_day": "day",
-     "minimum_happiness": "160"
-    }
-   ]
-  }
- ]
+      "from": 43,
+      "fromName": "Oddish",
+      "to": 44,
+      "toName": "Gloom",
+      "targetTypes": [
+        "GRASS",
+        "POISON"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "21"
+        }
+      ]
+    },
+    {
+      "from": 44,
+      "fromName": "Gloom",
+      "to": 45,
+      "toName": "Vileplume",
+      "targetTypes": [
+        "GRASS",
+        "POISON"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "use-item",
+          "trigger_item_id": "leaf-stone"
+        }
+      ]
+    },
+    {
+      "from": 44,
+      "fromName": "Gloom",
+      "to": 182,
+      "toName": "Bellossom",
+      "targetTypes": [
+        "GRASS"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "use-item",
+          "trigger_item_id": "sun-stone"
+        }
+      ]
+    },
+    {
+      "from": 46,
+      "fromName": "Paras",
+      "to": 47,
+      "toName": "Parasect",
+      "targetTypes": [
+        "BUG",
+        "GRASS"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "24"
+        }
+      ]
+    },
+    {
+      "from": 48,
+      "fromName": "Venonat",
+      "to": 49,
+      "toName": "Venomoth",
+      "targetTypes": [
+        "BUG",
+        "POISON"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "31"
+        }
+      ]
+    },
+    {
+      "from": 50,
+      "fromName": "Diglett",
+      "to": 51,
+      "toName": "Dugtrio",
+      "targetTypes": [
+        "GROUND"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "26"
+        },
+        {
+          "trigger": "level-up",
+          "minimum_level": "26",
+          "required_pokemon_form_id": "10207",
+          "evolved_pokemon_form_id": "10208"
+        }
+      ]
+    },
+    {
+      "from": 52,
+      "fromName": "Meowth",
+      "to": 53,
+      "toName": "Persian",
+      "targetTypes": [
+        "NORMAL"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "28"
+        },
+        {
+          "trigger": "level-up",
+          "minimum_happiness": "160",
+          "required_pokemon_form_id": "10209",
+          "evolved_pokemon_form_id": "10210"
+        }
+      ]
+    },
+    {
+      "from": 54,
+      "fromName": "Psyduck",
+      "to": 55,
+      "toName": "Golduck",
+      "targetTypes": [
+        "WATER"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "33"
+        }
+      ]
+    },
+    {
+      "from": 56,
+      "fromName": "Mankey",
+      "to": 57,
+      "toName": "Primeape",
+      "targetTypes": [
+        "FIGHTING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "28"
+        }
+      ]
+    },
+    {
+      "from": 58,
+      "fromName": "Growlithe",
+      "to": 59,
+      "toName": "Arcanine",
+      "targetTypes": [
+        "FIRE"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "use-item",
+          "trigger_item_id": "fire-stone"
+        },
+        {
+          "trigger": "use-item",
+          "trigger_item_id": "fire-stone",
+          "required_pokemon_form_id": "10398",
+          "evolved_pokemon_form_id": "10399"
+        }
+      ]
+    },
+    {
+      "from": 60,
+      "fromName": "Poliwag",
+      "to": 61,
+      "toName": "Poliwhirl",
+      "targetTypes": [
+        "WATER"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "25"
+        }
+      ]
+    },
+    {
+      "from": 61,
+      "fromName": "Poliwhirl",
+      "to": 62,
+      "toName": "Poliwrath",
+      "targetTypes": [
+        "WATER",
+        "FIGHTING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "use-item",
+          "trigger_item_id": "water-stone"
+        }
+      ]
+    },
+    {
+      "from": 61,
+      "fromName": "Poliwhirl",
+      "to": 186,
+      "toName": "Politoed",
+      "targetTypes": [
+        "WATER"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "trade",
+          "held_item_id": "kings-rock"
+        }
+      ]
+    },
+    {
+      "from": 63,
+      "fromName": "Abra",
+      "to": 64,
+      "toName": "Kadabra",
+      "targetTypes": [
+        "PSYCHIC"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "16"
+        }
+      ]
+    },
+    {
+      "from": 64,
+      "fromName": "Kadabra",
+      "to": 65,
+      "toName": "Alakazam",
+      "targetTypes": [
+        "PSYCHIC"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "trade"
+        },
+        {
+          "trigger": "use-item",
+          "trigger_item_id": "linking-cord"
+        }
+      ]
+    },
+    {
+      "from": 66,
+      "fromName": "Machop",
+      "to": 67,
+      "toName": "Machoke",
+      "targetTypes": [
+        "FIGHTING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "28"
+        }
+      ]
+    },
+    {
+      "from": 67,
+      "fromName": "Machoke",
+      "to": 68,
+      "toName": "Machamp",
+      "targetTypes": [
+        "FIGHTING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "trade"
+        },
+        {
+          "trigger": "use-item",
+          "trigger_item_id": "linking-cord"
+        }
+      ]
+    },
+    {
+      "from": 69,
+      "fromName": "Bellsprout",
+      "to": 70,
+      "toName": "Weepinbell",
+      "targetTypes": [
+        "GRASS",
+        "POISON"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "21"
+        }
+      ]
+    },
+    {
+      "from": 70,
+      "fromName": "Weepinbell",
+      "to": 71,
+      "toName": "Victreebel",
+      "targetTypes": [
+        "GRASS",
+        "POISON"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "use-item",
+          "trigger_item_id": "leaf-stone"
+        }
+      ]
+    },
+    {
+      "from": 72,
+      "fromName": "Tentacool",
+      "to": 73,
+      "toName": "Tentacruel",
+      "targetTypes": [
+        "WATER",
+        "POISON"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "30"
+        }
+      ]
+    },
+    {
+      "from": 74,
+      "fromName": "Geodude",
+      "to": 75,
+      "toName": "Graveler",
+      "targetTypes": [
+        "ROCK",
+        "GROUND"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "25"
+        },
+        {
+          "trigger": "level-up",
+          "minimum_level": "25",
+          "required_pokemon_form_id": "10211",
+          "evolved_pokemon_form_id": "10212"
+        }
+      ]
+    },
+    {
+      "from": 75,
+      "fromName": "Graveler",
+      "to": 76,
+      "toName": "Golem",
+      "targetTypes": [
+        "ROCK",
+        "GROUND"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "trade"
+        },
+        {
+          "trigger": "trade",
+          "required_pokemon_form_id": "10212",
+          "evolved_pokemon_form_id": "10213"
+        },
+        {
+          "trigger": "use-item",
+          "trigger_item_id": "linking-cord"
+        }
+      ]
+    },
+    {
+      "from": 77,
+      "fromName": "Ponyta",
+      "to": 78,
+      "toName": "Rapidash",
+      "targetTypes": [
+        "FIRE"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "40"
+        },
+        {
+          "trigger": "level-up",
+          "minimum_level": "40",
+          "required_pokemon_form_id": "10321",
+          "evolved_pokemon_form_id": "10322"
+        }
+      ]
+    },
+    {
+      "from": 79,
+      "fromName": "Slowpoke",
+      "to": 80,
+      "toName": "Slowbro",
+      "targetTypes": [
+        "WATER",
+        "PSYCHIC"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "37"
+        },
+        {
+          "trigger": "use-item",
+          "trigger_item_id": "galarica-cuff",
+          "required_pokemon_form_id": "10323",
+          "evolved_pokemon_form_id": "10324"
+        }
+      ]
+    },
+    {
+      "from": 79,
+      "fromName": "Slowpoke",
+      "to": 199,
+      "toName": "Slowking",
+      "targetTypes": [
+        "WATER",
+        "PSYCHIC"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "trade",
+          "held_item_id": "kings-rock"
+        },
+        {
+          "trigger": "use-item",
+          "trigger_item_id": "galarica-wreath",
+          "required_pokemon_form_id": "10323",
+          "evolved_pokemon_form_id": "10331"
+        }
+      ]
+    },
+    {
+      "from": 81,
+      "fromName": "Magnemite",
+      "to": 82,
+      "toName": "Magneton",
+      "targetTypes": [
+        "ELECTRIC",
+        "STEEL"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "30"
+        }
+      ]
+    },
+    {
+      "from": 82,
+      "fromName": "Magneton",
+      "to": 462,
+      "toName": "Magnezone",
+      "targetTypes": [
+        "ELECTRIC",
+        "STEEL"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up"
+        },
+        {
+          "trigger": "level-up"
+        },
+        {
+          "trigger": "level-up"
+        },
+        {
+          "trigger": "level-up"
+        },
+        {
+          "trigger": "level-up"
+        },
+        {
+          "trigger": "use-item"
+        },
+        {
+          "trigger": "level-up"
+        },
+        {
+          "trigger": "use-item"
+        },
+        {
+          "trigger": "level-up"
+        }
+      ]
+    },
+    {
+      "from": 84,
+      "fromName": "Doduo",
+      "to": 85,
+      "toName": "Dodrio",
+      "targetTypes": [
+        "NORMAL",
+        "FLYING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "31"
+        }
+      ]
+    },
+    {
+      "from": 86,
+      "fromName": "Seel",
+      "to": 87,
+      "toName": "Dewgong",
+      "targetTypes": [
+        "WATER",
+        "ICE"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "34"
+        }
+      ]
+    },
+    {
+      "from": 88,
+      "fromName": "Grimer",
+      "to": 89,
+      "toName": "Muk",
+      "targetTypes": [
+        "POISON"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "38"
+        },
+        {
+          "trigger": "level-up",
+          "minimum_level": "38",
+          "required_pokemon_form_id": "10214",
+          "evolved_pokemon_form_id": "10215"
+        }
+      ]
+    },
+    {
+      "from": 90,
+      "fromName": "Shellder",
+      "to": 91,
+      "toName": "Cloyster",
+      "targetTypes": [
+        "WATER",
+        "ICE"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "use-item",
+          "trigger_item_id": "water-stone"
+        }
+      ]
+    },
+    {
+      "from": 92,
+      "fromName": "Gastly",
+      "to": 93,
+      "toName": "Haunter",
+      "targetTypes": [
+        "GHOST",
+        "POISON"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "25"
+        }
+      ]
+    },
+    {
+      "from": 93,
+      "fromName": "Haunter",
+      "to": 94,
+      "toName": "Gengar",
+      "targetTypes": [
+        "GHOST",
+        "POISON"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "trade"
+        },
+        {
+          "trigger": "use-item",
+          "trigger_item_id": "linking-cord"
+        }
+      ]
+    },
+    {
+      "from": 95,
+      "fromName": "Onix",
+      "to": 208,
+      "toName": "Steelix",
+      "targetTypes": [
+        "STEEL",
+        "GROUND"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "trade",
+          "held_item_id": "metal-coat"
+        },
+        {
+          "trigger": "use-item",
+          "trigger_item_id": "metal-coat"
+        }
+      ]
+    },
+    {
+      "from": 96,
+      "fromName": "Drowzee",
+      "to": 97,
+      "toName": "Hypno",
+      "targetTypes": [
+        "PSYCHIC"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "26"
+        }
+      ]
+    },
+    {
+      "from": 98,
+      "fromName": "Krabby",
+      "to": 99,
+      "toName": "Kingler",
+      "targetTypes": [
+        "WATER"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "28"
+        }
+      ]
+    },
+    {
+      "from": 100,
+      "fromName": "Voltorb",
+      "to": 101,
+      "toName": "Electrode",
+      "targetTypes": [
+        "ELECTRIC"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "30"
+        },
+        {
+          "trigger": "use-item",
+          "trigger_item_id": "leaf-stone",
+          "required_pokemon_form_id": "10400",
+          "evolved_pokemon_form_id": "10401"
+        }
+      ]
+    },
+    {
+      "from": 102,
+      "fromName": "Exeggcute",
+      "to": 103,
+      "toName": "Exeggutor",
+      "targetTypes": [
+        "GRASS",
+        "PSYCHIC"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "use-item",
+          "trigger_item_id": "leaf-stone"
+        },
+        {
+          "trigger": "use-item",
+          "trigger_item_id": "leaf-stone",
+          "region_id": "7",
+          "evolved_pokemon_form_id": "10216"
+        }
+      ]
+    },
+    {
+      "from": 104,
+      "fromName": "Cubone",
+      "to": 105,
+      "toName": "Marowak",
+      "targetTypes": [
+        "GROUND"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "28"
+        },
+        {
+          "trigger": "level-up",
+          "minimum_level": "28",
+          "time_of_day": "night",
+          "region_id": "7",
+          "evolved_pokemon_form_id": "10217"
+        }
+      ]
+    },
+    {
+      "from": 108,
+      "fromName": "Lickitung",
+      "to": 463,
+      "toName": "Lickilicky",
+      "targetTypes": [
+        "NORMAL"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up"
+        }
+      ]
+    },
+    {
+      "from": 109,
+      "fromName": "Koffing",
+      "to": 110,
+      "toName": "Weezing",
+      "targetTypes": [
+        "POISON"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "35"
+        },
+        {
+          "trigger": "level-up",
+          "minimum_level": "35",
+          "region_id": "8",
+          "evolved_pokemon_form_id": "10326"
+        }
+      ]
+    },
+    {
+      "from": 111,
+      "fromName": "Rhyhorn",
+      "to": 112,
+      "toName": "Rhydon",
+      "targetTypes": [
+        "GROUND",
+        "ROCK"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "42"
+        }
+      ]
+    },
+    {
+      "from": 112,
+      "fromName": "Rhydon",
+      "to": 464,
+      "toName": "Rhyperior",
+      "targetTypes": [
+        "GROUND",
+        "ROCK"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "trade"
+        },
+        {
+          "trigger": "use-item"
+        }
+      ]
+    },
+    {
+      "from": 113,
+      "fromName": "Chansey",
+      "to": 242,
+      "toName": "Blissey",
+      "targetTypes": [
+        "NORMAL"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_happiness": "160"
+        }
+      ]
+    },
+    {
+      "from": 114,
+      "fromName": "Tangela",
+      "to": 465,
+      "toName": "Tangrowth",
+      "targetTypes": [
+        "GRASS"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up"
+        }
+      ]
+    },
+    {
+      "from": 116,
+      "fromName": "Horsea",
+      "to": 117,
+      "toName": "Seadra",
+      "targetTypes": [
+        "WATER"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "32"
+        }
+      ]
+    },
+    {
+      "from": 117,
+      "fromName": "Seadra",
+      "to": 230,
+      "toName": "Kingdra",
+      "targetTypes": [
+        "WATER",
+        "DRAGON"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "trade",
+          "held_item_id": "dragon-scale"
+        }
+      ]
+    },
+    {
+      "from": 118,
+      "fromName": "Goldeen",
+      "to": 119,
+      "toName": "Seaking",
+      "targetTypes": [
+        "WATER"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "33"
+        }
+      ]
+    },
+    {
+      "from": 120,
+      "fromName": "Staryu",
+      "to": 121,
+      "toName": "Starmie",
+      "targetTypes": [
+        "WATER",
+        "PSYCHIC"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "use-item",
+          "trigger_item_id": "water-stone"
+        }
+      ]
+    },
+    {
+      "from": 123,
+      "fromName": "Scyther",
+      "to": 212,
+      "toName": "Scizor",
+      "targetTypes": [
+        "BUG",
+        "STEEL"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "trade",
+          "held_item_id": "metal-coat"
+        },
+        {
+          "trigger": "use-item",
+          "trigger_item_id": "metal-coat"
+        }
+      ]
+    },
+    {
+      "from": 125,
+      "fromName": "Electabuzz",
+      "to": 466,
+      "toName": "Electivire",
+      "targetTypes": [
+        "ELECTRIC"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "trade"
+        },
+        {
+          "trigger": "use-item"
+        }
+      ]
+    },
+    {
+      "from": 126,
+      "fromName": "Magmar",
+      "to": 467,
+      "toName": "Magmortar",
+      "targetTypes": [
+        "FIRE"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "trade"
+        },
+        {
+          "trigger": "use-item"
+        }
+      ]
+    },
+    {
+      "from": 129,
+      "fromName": "Magikarp",
+      "to": 130,
+      "toName": "Gyarados",
+      "targetTypes": [
+        "WATER",
+        "FLYING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "20"
+        }
+      ]
+    },
+    {
+      "from": 133,
+      "fromName": "Eevee",
+      "to": 134,
+      "toName": "Vaporeon",
+      "targetTypes": [
+        "WATER"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "use-item",
+          "trigger_item_id": "water-stone",
+          "required_pokemon_form_id": "133"
+        }
+      ]
+    },
+    {
+      "from": 133,
+      "fromName": "Eevee",
+      "to": 135,
+      "toName": "Jolteon",
+      "targetTypes": [
+        "ELECTRIC"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "use-item",
+          "trigger_item_id": "thunder-stone",
+          "required_pokemon_form_id": "133"
+        }
+      ]
+    },
+    {
+      "from": 133,
+      "fromName": "Eevee",
+      "to": 136,
+      "toName": "Flareon",
+      "targetTypes": [
+        "FIRE"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "use-item",
+          "trigger_item_id": "fire-stone",
+          "required_pokemon_form_id": "133"
+        }
+      ]
+    },
+    {
+      "from": 133,
+      "fromName": "Eevee",
+      "to": 196,
+      "toName": "Espeon",
+      "targetTypes": [
+        "PSYCHIC"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "time_of_day": "day",
+          "minimum_happiness": "160",
+          "required_pokemon_form_id": "133"
+        }
+      ]
+    },
+    {
+      "from": 133,
+      "fromName": "Eevee",
+      "to": 197,
+      "toName": "Umbreon",
+      "targetTypes": [
+        "DARK"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "time_of_day": "night",
+          "minimum_happiness": "160",
+          "required_pokemon_form_id": "133"
+        }
+      ]
+    },
+    {
+      "from": 133,
+      "fromName": "Eevee",
+      "to": 470,
+      "toName": "Leafeon",
+      "targetTypes": [
+        "GRASS"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up"
+        },
+        {
+          "trigger": "level-up"
+        },
+        {
+          "trigger": "level-up"
+        },
+        {
+          "trigger": "use-item"
+        },
+        {
+          "trigger": "level-up"
+        },
+        {
+          "trigger": "level-up"
+        },
+        {
+          "trigger": "use-item"
+        },
+        {
+          "trigger": "level-up"
+        }
+      ]
+    },
+    {
+      "from": 133,
+      "fromName": "Eevee",
+      "to": 471,
+      "toName": "Glaceon",
+      "targetTypes": [
+        "ICE"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up"
+        },
+        {
+          "trigger": "level-up"
+        },
+        {
+          "trigger": "level-up"
+        },
+        {
+          "trigger": "use-item"
+        },
+        {
+          "trigger": "level-up"
+        },
+        {
+          "trigger": "level-up"
+        },
+        {
+          "trigger": "use-item"
+        },
+        {
+          "trigger": "level-up"
+        }
+      ]
+    },
+    {
+      "from": 137,
+      "fromName": "Porygon",
+      "to": 233,
+      "toName": "Porygon2",
+      "targetTypes": [
+        "NORMAL"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "trade",
+          "held_item_id": "up-grade"
+        },
+        {
+          "trigger": "use-item",
+          "trigger_item_id": "up-grade"
+        }
+      ]
+    },
+    {
+      "from": 138,
+      "fromName": "Omanyte",
+      "to": 139,
+      "toName": "Omastar",
+      "targetTypes": [
+        "ROCK",
+        "WATER"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "40"
+        }
+      ]
+    },
+    {
+      "from": 140,
+      "fromName": "Kabuto",
+      "to": 141,
+      "toName": "Kabutops",
+      "targetTypes": [
+        "ROCK",
+        "WATER"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "40"
+        }
+      ]
+    },
+    {
+      "from": 147,
+      "fromName": "Dratini",
+      "to": 148,
+      "toName": "Dragonair",
+      "targetTypes": [
+        "DRAGON"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "30"
+        }
+      ]
+    },
+    {
+      "from": 148,
+      "fromName": "Dragonair",
+      "to": 149,
+      "toName": "Dragonite",
+      "targetTypes": [
+        "DRAGON",
+        "FLYING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "55"
+        }
+      ]
+    },
+    {
+      "from": 152,
+      "fromName": "Chikorita",
+      "to": 153,
+      "toName": "Bayleef",
+      "targetTypes": [
+        "GRASS"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "16"
+        }
+      ]
+    },
+    {
+      "from": 153,
+      "fromName": "Bayleef",
+      "to": 154,
+      "toName": "Meganium",
+      "targetTypes": [
+        "GRASS"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "32"
+        }
+      ]
+    },
+    {
+      "from": 155,
+      "fromName": "Cyndaquil",
+      "to": 156,
+      "toName": "Quilava",
+      "targetTypes": [
+        "FIRE"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "14"
+        },
+        {
+          "trigger": "level-up",
+          "minimum_level": "17",
+          "region_id": "9"
+        }
+      ]
+    },
+    {
+      "from": 156,
+      "fromName": "Quilava",
+      "to": 157,
+      "toName": "Typhlosion",
+      "targetTypes": [
+        "FIRE"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "36"
+        },
+        {
+          "trigger": "level-up",
+          "minimum_level": "36",
+          "region_id": "9",
+          "evolved_pokemon_form_id": "10402"
+        }
+      ]
+    },
+    {
+      "from": 158,
+      "fromName": "Totodile",
+      "to": 159,
+      "toName": "Croconaw",
+      "targetTypes": [
+        "WATER"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "18"
+        }
+      ]
+    },
+    {
+      "from": 159,
+      "fromName": "Croconaw",
+      "to": 160,
+      "toName": "Feraligatr",
+      "targetTypes": [
+        "WATER"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "30"
+        }
+      ]
+    },
+    {
+      "from": 161,
+      "fromName": "Sentret",
+      "to": 162,
+      "toName": "Furret",
+      "targetTypes": [
+        "NORMAL"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "15"
+        }
+      ]
+    },
+    {
+      "from": 163,
+      "fromName": "Hoothoot",
+      "to": 164,
+      "toName": "Noctowl",
+      "targetTypes": [
+        "NORMAL",
+        "FLYING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "20"
+        }
+      ]
+    },
+    {
+      "from": 165,
+      "fromName": "Ledyba",
+      "to": 166,
+      "toName": "Ledian",
+      "targetTypes": [
+        "BUG",
+        "FLYING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "18"
+        }
+      ]
+    },
+    {
+      "from": 167,
+      "fromName": "Spinarak",
+      "to": 168,
+      "toName": "Ariados",
+      "targetTypes": [
+        "BUG",
+        "POISON"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "22"
+        }
+      ]
+    },
+    {
+      "from": 170,
+      "fromName": "Chinchou",
+      "to": 171,
+      "toName": "Lanturn",
+      "targetTypes": [
+        "WATER",
+        "ELECTRIC"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "27"
+        }
+      ]
+    },
+    {
+      "from": 172,
+      "fromName": "Pichu",
+      "to": 25,
+      "toName": "Pikachu",
+      "targetTypes": [
+        "ELECTRIC"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_happiness": "220"
+        }
+      ]
+    },
+    {
+      "from": 173,
+      "fromName": "Cleffa",
+      "to": 35,
+      "toName": "Clefairy",
+      "targetTypes": [
+        "FAIRY"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_happiness": "160"
+        }
+      ]
+    },
+    {
+      "from": 174,
+      "fromName": "Igglybuff",
+      "to": 39,
+      "toName": "Jigglypuff",
+      "targetTypes": [
+        "NORMAL",
+        "FAIRY"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_happiness": "160"
+        }
+      ]
+    },
+    {
+      "from": 175,
+      "fromName": "Togepi",
+      "to": 176,
+      "toName": "Togetic",
+      "targetTypes": [
+        "FAIRY",
+        "FLYING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_happiness": "160"
+        }
+      ]
+    },
+    {
+      "from": 176,
+      "fromName": "Togetic",
+      "to": 468,
+      "toName": "Togekiss",
+      "targetTypes": [
+        "FAIRY",
+        "FLYING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "use-item"
+        }
+      ]
+    },
+    {
+      "from": 177,
+      "fromName": "Natu",
+      "to": 178,
+      "toName": "Xatu",
+      "targetTypes": [
+        "PSYCHIC",
+        "FLYING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "25"
+        }
+      ]
+    },
+    {
+      "from": 179,
+      "fromName": "Mareep",
+      "to": 180,
+      "toName": "Flaaffy",
+      "targetTypes": [
+        "ELECTRIC"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "15"
+        }
+      ]
+    },
+    {
+      "from": 180,
+      "fromName": "Flaaffy",
+      "to": 181,
+      "toName": "Ampharos",
+      "targetTypes": [
+        "ELECTRIC"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "30"
+        }
+      ]
+    },
+    {
+      "from": 183,
+      "fromName": "Marill",
+      "to": 184,
+      "toName": "Azumarill",
+      "targetTypes": [
+        "WATER",
+        "FAIRY"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "18"
+        }
+      ]
+    },
+    {
+      "from": 187,
+      "fromName": "Hoppip",
+      "to": 188,
+      "toName": "Skiploom",
+      "targetTypes": [
+        "GRASS",
+        "FLYING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "18"
+        }
+      ]
+    },
+    {
+      "from": 188,
+      "fromName": "Skiploom",
+      "to": 189,
+      "toName": "Jumpluff",
+      "targetTypes": [
+        "GRASS",
+        "FLYING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "27"
+        }
+      ]
+    },
+    {
+      "from": 190,
+      "fromName": "Aipom",
+      "to": 424,
+      "toName": "Ambipom",
+      "targetTypes": [
+        "NORMAL"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up"
+        }
+      ]
+    },
+    {
+      "from": 191,
+      "fromName": "Sunkern",
+      "to": 192,
+      "toName": "Sunflora",
+      "targetTypes": [
+        "GRASS"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "use-item",
+          "trigger_item_id": "sun-stone"
+        }
+      ]
+    },
+    {
+      "from": 193,
+      "fromName": "Yanma",
+      "to": 469,
+      "toName": "Yanmega",
+      "targetTypes": [
+        "BUG",
+        "FLYING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up"
+        }
+      ]
+    },
+    {
+      "from": 194,
+      "fromName": "Wooper",
+      "to": 195,
+      "toName": "Quagsire",
+      "targetTypes": [
+        "WATER",
+        "GROUND"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "20"
+        }
+      ]
+    },
+    {
+      "from": 198,
+      "fromName": "Murkrow",
+      "to": 430,
+      "toName": "Honchkrow",
+      "targetTypes": [
+        "DARK",
+        "FLYING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "use-item"
+        }
+      ]
+    },
+    {
+      "from": 200,
+      "fromName": "Misdreavus",
+      "to": 429,
+      "toName": "Mismagius",
+      "targetTypes": [
+        "GHOST"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "use-item"
+        }
+      ]
+    },
+    {
+      "from": 204,
+      "fromName": "Pineco",
+      "to": 205,
+      "toName": "Forretress",
+      "targetTypes": [
+        "BUG",
+        "STEEL"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "31"
+        }
+      ]
+    },
+    {
+      "from": 207,
+      "fromName": "Gligar",
+      "to": 472,
+      "toName": "Gliscor",
+      "targetTypes": [
+        "GROUND",
+        "FLYING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up"
+        },
+        {
+          "trigger": "use-item"
+        }
+      ]
+    },
+    {
+      "from": 209,
+      "fromName": "Snubbull",
+      "to": 210,
+      "toName": "Granbull",
+      "targetTypes": [
+        "FAIRY"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "23"
+        }
+      ]
+    },
+    {
+      "from": 215,
+      "fromName": "Sneasel",
+      "to": 461,
+      "toName": "Weavile",
+      "targetTypes": [
+        "DARK",
+        "ICE"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up"
+        },
+        {
+          "trigger": "use-item"
+        }
+      ]
+    },
+    {
+      "from": 216,
+      "fromName": "Teddiursa",
+      "to": 217,
+      "toName": "Ursaring",
+      "targetTypes": [
+        "NORMAL"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "30"
+        }
+      ]
+    },
+    {
+      "from": 218,
+      "fromName": "Slugma",
+      "to": 219,
+      "toName": "Magcargo",
+      "targetTypes": [
+        "FIRE",
+        "ROCK"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "38"
+        }
+      ]
+    },
+    {
+      "from": 220,
+      "fromName": "Swinub",
+      "to": 221,
+      "toName": "Piloswine",
+      "targetTypes": [
+        "ICE",
+        "GROUND"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "33"
+        }
+      ]
+    },
+    {
+      "from": 221,
+      "fromName": "Piloswine",
+      "to": 473,
+      "toName": "Mamoswine",
+      "targetTypes": [
+        "ICE",
+        "GROUND"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up"
+        }
+      ]
+    },
+    {
+      "from": 223,
+      "fromName": "Remoraid",
+      "to": 224,
+      "toName": "Octillery",
+      "targetTypes": [
+        "WATER"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "25"
+        }
+      ]
+    },
+    {
+      "from": 228,
+      "fromName": "Houndour",
+      "to": 229,
+      "toName": "Houndoom",
+      "targetTypes": [
+        "DARK",
+        "FIRE"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "24"
+        }
+      ]
+    },
+    {
+      "from": 231,
+      "fromName": "Phanpy",
+      "to": 232,
+      "toName": "Donphan",
+      "targetTypes": [
+        "GROUND"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "25"
+        }
+      ]
+    },
+    {
+      "from": 233,
+      "fromName": "Porygon2",
+      "to": 474,
+      "toName": "Porygon-Z",
+      "targetTypes": [
+        "NORMAL"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "trade"
+        },
+        {
+          "trigger": "use-item"
+        }
+      ]
+    },
+    {
+      "from": 236,
+      "fromName": "Tyrogue",
+      "to": 106,
+      "toName": "Hitmonlee",
+      "targetTypes": [
+        "FIGHTING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "20",
+          "relative_physical_stats": "1"
+        }
+      ]
+    },
+    {
+      "from": 236,
+      "fromName": "Tyrogue",
+      "to": 107,
+      "toName": "Hitmonchan",
+      "targetTypes": [
+        "FIGHTING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "20",
+          "relative_physical_stats": "-1"
+        }
+      ]
+    },
+    {
+      "from": 236,
+      "fromName": "Tyrogue",
+      "to": 237,
+      "toName": "Hitmontop",
+      "targetTypes": [
+        "FIGHTING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "20",
+          "relative_physical_stats": "0"
+        }
+      ]
+    },
+    {
+      "from": 238,
+      "fromName": "Smoochum",
+      "to": 124,
+      "toName": "Jynx",
+      "targetTypes": [
+        "ICE",
+        "PSYCHIC"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "30"
+        }
+      ]
+    },
+    {
+      "from": 239,
+      "fromName": "Elekid",
+      "to": 125,
+      "toName": "Electabuzz",
+      "targetTypes": [
+        "ELECTRIC"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "30"
+        }
+      ]
+    },
+    {
+      "from": 240,
+      "fromName": "Magby",
+      "to": 126,
+      "toName": "Magmar",
+      "targetTypes": [
+        "FIRE"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "30"
+        }
+      ]
+    },
+    {
+      "from": 246,
+      "fromName": "Larvitar",
+      "to": 247,
+      "toName": "Pupitar",
+      "targetTypes": [
+        "ROCK",
+        "GROUND"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "30"
+        }
+      ]
+    },
+    {
+      "from": 247,
+      "fromName": "Pupitar",
+      "to": 248,
+      "toName": "Tyranitar",
+      "targetTypes": [
+        "ROCK",
+        "DARK"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "55"
+        }
+      ]
+    },
+    {
+      "from": 252,
+      "fromName": "Treecko",
+      "to": 253,
+      "toName": "Grovyle",
+      "targetTypes": [
+        "GRASS"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "16"
+        }
+      ]
+    },
+    {
+      "from": 253,
+      "fromName": "Grovyle",
+      "to": 254,
+      "toName": "Sceptile",
+      "targetTypes": [
+        "GRASS"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "36"
+        }
+      ]
+    },
+    {
+      "from": 255,
+      "fromName": "Torchic",
+      "to": 256,
+      "toName": "Combusken",
+      "targetTypes": [
+        "FIRE",
+        "FIGHTING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "16"
+        }
+      ]
+    },
+    {
+      "from": 256,
+      "fromName": "Combusken",
+      "to": 257,
+      "toName": "Blaziken",
+      "targetTypes": [
+        "FIRE",
+        "FIGHTING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "36"
+        }
+      ]
+    },
+    {
+      "from": 258,
+      "fromName": "Mudkip",
+      "to": 259,
+      "toName": "Marshtomp",
+      "targetTypes": [
+        "WATER",
+        "GROUND"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "16"
+        }
+      ]
+    },
+    {
+      "from": 259,
+      "fromName": "Marshtomp",
+      "to": 260,
+      "toName": "Swampert",
+      "targetTypes": [
+        "WATER",
+        "GROUND"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "36"
+        }
+      ]
+    },
+    {
+      "from": 261,
+      "fromName": "Poochyena",
+      "to": 262,
+      "toName": "Mightyena",
+      "targetTypes": [
+        "DARK"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "18"
+        }
+      ]
+    },
+    {
+      "from": 263,
+      "fromName": "Zigzagoon",
+      "to": 264,
+      "toName": "Linoone",
+      "targetTypes": [
+        "NORMAL"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "20"
+        },
+        {
+          "trigger": "level-up",
+          "minimum_level": "20"
+        }
+      ]
+    },
+    {
+      "from": 265,
+      "fromName": "Wurmple",
+      "to": 266,
+      "toName": "Silcoon",
+      "targetTypes": [
+        "BUG"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "7"
+        },
+        {
+          "trigger": "level-up",
+          "minimum_level": "7"
+        }
+      ]
+    },
+    {
+      "from": 265,
+      "fromName": "Wurmple",
+      "to": 268,
+      "toName": "Cascoon",
+      "targetTypes": [
+        "BUG"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "7"
+        },
+        {
+          "trigger": "level-up",
+          "minimum_level": "7"
+        }
+      ]
+    },
+    {
+      "from": 266,
+      "fromName": "Silcoon",
+      "to": 267,
+      "toName": "Beautifly",
+      "targetTypes": [
+        "BUG",
+        "FLYING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "10"
+        }
+      ]
+    },
+    {
+      "from": 268,
+      "fromName": "Cascoon",
+      "to": 269,
+      "toName": "Dustox",
+      "targetTypes": [
+        "BUG",
+        "POISON"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "10"
+        }
+      ]
+    },
+    {
+      "from": 270,
+      "fromName": "Lotad",
+      "to": 271,
+      "toName": "Lombre",
+      "targetTypes": [
+        "WATER",
+        "GRASS"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "14"
+        }
+      ]
+    },
+    {
+      "from": 271,
+      "fromName": "Lombre",
+      "to": 272,
+      "toName": "Ludicolo",
+      "targetTypes": [
+        "WATER",
+        "GRASS"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "use-item",
+          "trigger_item_id": "water-stone"
+        }
+      ]
+    },
+    {
+      "from": 273,
+      "fromName": "Seedot",
+      "to": 274,
+      "toName": "Nuzleaf",
+      "targetTypes": [
+        "GRASS",
+        "DARK"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "14"
+        }
+      ]
+    },
+    {
+      "from": 274,
+      "fromName": "Nuzleaf",
+      "to": 275,
+      "toName": "Shiftry",
+      "targetTypes": [
+        "GRASS",
+        "DARK"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "use-item",
+          "trigger_item_id": "leaf-stone"
+        }
+      ]
+    },
+    {
+      "from": 276,
+      "fromName": "Taillow",
+      "to": 277,
+      "toName": "Swellow",
+      "targetTypes": [
+        "NORMAL",
+        "FLYING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "22"
+        }
+      ]
+    },
+    {
+      "from": 278,
+      "fromName": "Wingull",
+      "to": 279,
+      "toName": "Pelipper",
+      "targetTypes": [
+        "WATER",
+        "FLYING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "25"
+        }
+      ]
+    },
+    {
+      "from": 280,
+      "fromName": "Ralts",
+      "to": 281,
+      "toName": "Kirlia",
+      "targetTypes": [
+        "PSYCHIC",
+        "FAIRY"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "20"
+        }
+      ]
+    },
+    {
+      "from": 281,
+      "fromName": "Kirlia",
+      "to": 282,
+      "toName": "Gardevoir",
+      "targetTypes": [
+        "PSYCHIC",
+        "FAIRY"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "30"
+        }
+      ]
+    },
+    {
+      "from": 281,
+      "fromName": "Kirlia",
+      "to": 475,
+      "toName": "Gallade",
+      "targetTypes": [
+        "PSYCHIC",
+        "FIGHTING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "use-item"
+        }
+      ]
+    },
+    {
+      "from": 283,
+      "fromName": "Surskit",
+      "to": 284,
+      "toName": "Masquerain",
+      "targetTypes": [
+        "BUG",
+        "FLYING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "22"
+        }
+      ]
+    },
+    {
+      "from": 285,
+      "fromName": "Shroomish",
+      "to": 286,
+      "toName": "Breloom",
+      "targetTypes": [
+        "GRASS",
+        "FIGHTING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "23"
+        }
+      ]
+    },
+    {
+      "from": 287,
+      "fromName": "Slakoth",
+      "to": 288,
+      "toName": "Vigoroth",
+      "targetTypes": [
+        "NORMAL"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "18"
+        }
+      ]
+    },
+    {
+      "from": 288,
+      "fromName": "Vigoroth",
+      "to": 289,
+      "toName": "Slaking",
+      "targetTypes": [
+        "NORMAL"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "36"
+        }
+      ]
+    },
+    {
+      "from": 290,
+      "fromName": "Nincada",
+      "to": 291,
+      "toName": "Ninjask",
+      "targetTypes": [
+        "BUG",
+        "FLYING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "20"
+        }
+      ]
+    },
+    {
+      "from": 290,
+      "fromName": "Nincada",
+      "to": 292,
+      "toName": "Shedinja",
+      "targetTypes": [
+        "BUG",
+        "GHOST"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "shed"
+        }
+      ]
+    },
+    {
+      "from": 293,
+      "fromName": "Whismur",
+      "to": 294,
+      "toName": "Loudred",
+      "targetTypes": [
+        "NORMAL"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "20"
+        }
+      ]
+    },
+    {
+      "from": 294,
+      "fromName": "Loudred",
+      "to": 295,
+      "toName": "Exploud",
+      "targetTypes": [
+        "NORMAL"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "40"
+        }
+      ]
+    },
+    {
+      "from": 296,
+      "fromName": "Makuhita",
+      "to": 297,
+      "toName": "Hariyama",
+      "targetTypes": [
+        "FIGHTING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "24"
+        }
+      ]
+    },
+    {
+      "from": 298,
+      "fromName": "Azurill",
+      "to": 183,
+      "toName": "Marill",
+      "targetTypes": [
+        "WATER",
+        "FAIRY"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up"
+        }
+      ]
+    },
+    {
+      "from": 299,
+      "fromName": "Nosepass",
+      "to": 476,
+      "toName": "Probopass",
+      "targetTypes": [
+        "ROCK",
+        "STEEL"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up"
+        },
+        {
+          "trigger": "level-up"
+        },
+        {
+          "trigger": "level-up"
+        },
+        {
+          "trigger": "level-up"
+        },
+        {
+          "trigger": "level-up"
+        },
+        {
+          "trigger": "use-item"
+        },
+        {
+          "trigger": "level-up"
+        },
+        {
+          "trigger": "level-up"
+        }
+      ]
+    },
+    {
+      "from": 300,
+      "fromName": "Skitty",
+      "to": 301,
+      "toName": "Delcatty",
+      "targetTypes": [
+        "NORMAL"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "use-item"
+        }
+      ]
+    },
+    {
+      "from": 304,
+      "fromName": "Aron",
+      "to": 305,
+      "toName": "Lairon",
+      "targetTypes": [
+        "STEEL",
+        "ROCK"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "32"
+        }
+      ]
+    },
+    {
+      "from": 305,
+      "fromName": "Lairon",
+      "to": 306,
+      "toName": "Aggron",
+      "targetTypes": [
+        "STEEL",
+        "ROCK"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "42"
+        }
+      ]
+    },
+    {
+      "from": 307,
+      "fromName": "Meditite",
+      "to": 308,
+      "toName": "Medicham",
+      "targetTypes": [
+        "FIGHTING",
+        "PSYCHIC"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "37"
+        }
+      ]
+    },
+    {
+      "from": 309,
+      "fromName": "Electrike",
+      "to": 310,
+      "toName": "Manectric",
+      "targetTypes": [
+        "ELECTRIC"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "26"
+        }
+      ]
+    },
+    {
+      "from": 315,
+      "fromName": "Roselia",
+      "to": 407,
+      "toName": "Roserade",
+      "targetTypes": [
+        "GRASS",
+        "POISON"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "use-item"
+        }
+      ]
+    },
+    {
+      "from": 316,
+      "fromName": "Gulpin",
+      "to": 317,
+      "toName": "Swalot",
+      "targetTypes": [
+        "POISON"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "26"
+        }
+      ]
+    },
+    {
+      "from": 318,
+      "fromName": "Carvanha",
+      "to": 319,
+      "toName": "Sharpedo",
+      "targetTypes": [
+        "WATER",
+        "DARK"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "30"
+        }
+      ]
+    },
+    {
+      "from": 320,
+      "fromName": "Wailmer",
+      "to": 321,
+      "toName": "Wailord",
+      "targetTypes": [
+        "WATER"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "40"
+        }
+      ]
+    },
+    {
+      "from": 322,
+      "fromName": "Numel",
+      "to": 323,
+      "toName": "Camerupt",
+      "targetTypes": [
+        "FIRE",
+        "GROUND"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "33"
+        }
+      ]
+    },
+    {
+      "from": 325,
+      "fromName": "Spoink",
+      "to": 326,
+      "toName": "Grumpig",
+      "targetTypes": [
+        "PSYCHIC"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "32"
+        }
+      ]
+    },
+    {
+      "from": 328,
+      "fromName": "Trapinch",
+      "to": 329,
+      "toName": "Vibrava",
+      "targetTypes": [
+        "GROUND",
+        "DRAGON"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "35"
+        }
+      ]
+    },
+    {
+      "from": 329,
+      "fromName": "Vibrava",
+      "to": 330,
+      "toName": "Flygon",
+      "targetTypes": [
+        "GROUND",
+        "DRAGON"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "45"
+        }
+      ]
+    },
+    {
+      "from": 331,
+      "fromName": "Cacnea",
+      "to": 332,
+      "toName": "Cacturne",
+      "targetTypes": [
+        "GRASS",
+        "DARK"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "32"
+        }
+      ]
+    },
+    {
+      "from": 333,
+      "fromName": "Swablu",
+      "to": 334,
+      "toName": "Altaria",
+      "targetTypes": [
+        "DRAGON",
+        "FLYING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "35"
+        }
+      ]
+    },
+    {
+      "from": 339,
+      "fromName": "Barboach",
+      "to": 340,
+      "toName": "Whiscash",
+      "targetTypes": [
+        "WATER",
+        "GROUND"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "30"
+        }
+      ]
+    },
+    {
+      "from": 341,
+      "fromName": "Corphish",
+      "to": 342,
+      "toName": "Crawdaunt",
+      "targetTypes": [
+        "WATER",
+        "DARK"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "30"
+        }
+      ]
+    },
+    {
+      "from": 343,
+      "fromName": "Baltoy",
+      "to": 344,
+      "toName": "Claydol",
+      "targetTypes": [
+        "GROUND",
+        "PSYCHIC"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "36"
+        }
+      ]
+    },
+    {
+      "from": 345,
+      "fromName": "Lileep",
+      "to": 346,
+      "toName": "Cradily",
+      "targetTypes": [
+        "ROCK",
+        "GRASS"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "40"
+        }
+      ]
+    },
+    {
+      "from": 347,
+      "fromName": "Anorith",
+      "to": 348,
+      "toName": "Armaldo",
+      "targetTypes": [
+        "ROCK",
+        "BUG"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "40"
+        }
+      ]
+    },
+    {
+      "from": 349,
+      "fromName": "Feebas",
+      "to": 350,
+      "toName": "Milotic",
+      "targetTypes": [
+        "WATER"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up"
+        },
+        {
+          "trigger": "trade"
+        },
+        {
+          "trigger": "level-up"
+        },
+        {
+          "trigger": "level-up"
+        },
+        {
+          "trigger": "trade"
+        }
+      ]
+    },
+    {
+      "from": 353,
+      "fromName": "Shuppet",
+      "to": 354,
+      "toName": "Banette",
+      "targetTypes": [
+        "GHOST"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "37"
+        }
+      ]
+    },
+    {
+      "from": 355,
+      "fromName": "Duskull",
+      "to": 356,
+      "toName": "Dusclops",
+      "targetTypes": [
+        "GHOST"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "37"
+        }
+      ]
+    },
+    {
+      "from": 356,
+      "fromName": "Dusclops",
+      "to": 477,
+      "toName": "Dusknoir",
+      "targetTypes": [
+        "GHOST"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "trade"
+        },
+        {
+          "trigger": "use-item"
+        }
+      ]
+    },
+    {
+      "from": 360,
+      "fromName": "Wynaut",
+      "to": 202,
+      "toName": "Wobbuffet",
+      "targetTypes": [
+        "PSYCHIC"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "15"
+        }
+      ]
+    },
+    {
+      "from": 361,
+      "fromName": "Snorunt",
+      "to": 362,
+      "toName": "Glalie",
+      "targetTypes": [
+        "ICE"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "42"
+        }
+      ]
+    },
+    {
+      "from": 361,
+      "fromName": "Snorunt",
+      "to": 478,
+      "toName": "Froslass",
+      "targetTypes": [
+        "ICE",
+        "GHOST"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "use-item"
+        }
+      ]
+    },
+    {
+      "from": 363,
+      "fromName": "Spheal",
+      "to": 364,
+      "toName": "Sealeo",
+      "targetTypes": [
+        "WATER",
+        "ICE"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "32"
+        }
+      ]
+    },
+    {
+      "from": 364,
+      "fromName": "Sealeo",
+      "to": 365,
+      "toName": "Walrein",
+      "targetTypes": [
+        "WATER",
+        "ICE"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "44"
+        }
+      ]
+    },
+    {
+      "from": 366,
+      "fromName": "Clamperl",
+      "to": 367,
+      "toName": "Huntail",
+      "targetTypes": [
+        "WATER"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "trade"
+        }
+      ]
+    },
+    {
+      "from": 366,
+      "fromName": "Clamperl",
+      "to": 368,
+      "toName": "Gorebyss",
+      "targetTypes": [
+        "WATER"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "trade"
+        }
+      ]
+    },
+    {
+      "from": 371,
+      "fromName": "Bagon",
+      "to": 372,
+      "toName": "Shelgon",
+      "targetTypes": [
+        "DRAGON"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "30"
+        }
+      ]
+    },
+    {
+      "from": 372,
+      "fromName": "Shelgon",
+      "to": 373,
+      "toName": "Salamence",
+      "targetTypes": [
+        "DRAGON",
+        "FLYING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "50"
+        }
+      ]
+    },
+    {
+      "from": 374,
+      "fromName": "Beldum",
+      "to": 375,
+      "toName": "Metang",
+      "targetTypes": [
+        "STEEL",
+        "PSYCHIC"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "20"
+        }
+      ]
+    },
+    {
+      "from": 375,
+      "fromName": "Metang",
+      "to": 376,
+      "toName": "Metagross",
+      "targetTypes": [
+        "STEEL",
+        "PSYCHIC"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "45"
+        }
+      ]
+    },
+    {
+      "from": 387,
+      "fromName": "Turtwig",
+      "to": 388,
+      "toName": "Grotle",
+      "targetTypes": [
+        "GRASS"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "18"
+        }
+      ]
+    },
+    {
+      "from": 388,
+      "fromName": "Grotle",
+      "to": 389,
+      "toName": "Torterra",
+      "targetTypes": [
+        "GRASS",
+        "GROUND"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "32"
+        }
+      ]
+    },
+    {
+      "from": 390,
+      "fromName": "Chimchar",
+      "to": 391,
+      "toName": "Monferno",
+      "targetTypes": [
+        "FIRE",
+        "FIGHTING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "14"
+        }
+      ]
+    },
+    {
+      "from": 391,
+      "fromName": "Monferno",
+      "to": 392,
+      "toName": "Infernape",
+      "targetTypes": [
+        "FIRE",
+        "FIGHTING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "36"
+        }
+      ]
+    },
+    {
+      "from": 393,
+      "fromName": "Piplup",
+      "to": 394,
+      "toName": "Prinplup",
+      "targetTypes": [
+        "WATER"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "16"
+        }
+      ]
+    },
+    {
+      "from": 394,
+      "fromName": "Prinplup",
+      "to": 395,
+      "toName": "Empoleon",
+      "targetTypes": [
+        "WATER",
+        "STEEL"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "36"
+        }
+      ]
+    },
+    {
+      "from": 396,
+      "fromName": "Starly",
+      "to": 397,
+      "toName": "Staravia",
+      "targetTypes": [
+        "NORMAL",
+        "FLYING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "14"
+        }
+      ]
+    },
+    {
+      "from": 397,
+      "fromName": "Staravia",
+      "to": 398,
+      "toName": "Staraptor",
+      "targetTypes": [
+        "NORMAL",
+        "FLYING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "34"
+        }
+      ]
+    },
+    {
+      "from": 399,
+      "fromName": "Bidoof",
+      "to": 400,
+      "toName": "Bibarel",
+      "targetTypes": [
+        "NORMAL",
+        "WATER"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "15"
+        }
+      ]
+    },
+    {
+      "from": 401,
+      "fromName": "Kricketot",
+      "to": 402,
+      "toName": "Kricketune",
+      "targetTypes": [
+        "BUG"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "10"
+        }
+      ]
+    },
+    {
+      "from": 403,
+      "fromName": "Shinx",
+      "to": 404,
+      "toName": "Luxio",
+      "targetTypes": [
+        "ELECTRIC"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "15"
+        }
+      ]
+    },
+    {
+      "from": 404,
+      "fromName": "Luxio",
+      "to": 405,
+      "toName": "Luxray",
+      "targetTypes": [
+        "ELECTRIC"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "30"
+        }
+      ]
+    },
+    {
+      "from": 406,
+      "fromName": "Budew",
+      "to": 315,
+      "toName": "Roselia",
+      "targetTypes": [
+        "GRASS",
+        "POISON"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up"
+        }
+      ]
+    },
+    {
+      "from": 408,
+      "fromName": "Cranidos",
+      "to": 409,
+      "toName": "Rampardos",
+      "targetTypes": [
+        "ROCK"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "30"
+        }
+      ]
+    },
+    {
+      "from": 410,
+      "fromName": "Shieldon",
+      "to": 411,
+      "toName": "Bastiodon",
+      "targetTypes": [
+        "ROCK",
+        "STEEL"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "30"
+        }
+      ]
+    },
+    {
+      "from": 412,
+      "fromName": "Burmy",
+      "to": 413,
+      "toName": "Wormadam",
+      "targetTypes": [
+        "BUG",
+        "GRASS"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "20"
+        },
+        {
+          "trigger": "level-up",
+          "minimum_level": "20"
+        },
+        {
+          "trigger": "level-up",
+          "minimum_level": "20"
+        }
+      ]
+    },
+    {
+      "from": 412,
+      "fromName": "Burmy",
+      "to": 414,
+      "toName": "Mothim",
+      "targetTypes": [
+        "BUG",
+        "FLYING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "20"
+        }
+      ]
+    },
+    {
+      "from": 415,
+      "fromName": "Combee",
+      "to": 416,
+      "toName": "Vespiquen",
+      "targetTypes": [
+        "BUG",
+        "FLYING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "21"
+        }
+      ]
+    },
+    {
+      "from": 418,
+      "fromName": "Buizel",
+      "to": 419,
+      "toName": "Floatzel",
+      "targetTypes": [
+        "WATER"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "26"
+        }
+      ]
+    },
+    {
+      "from": 420,
+      "fromName": "Cherubi",
+      "to": 421,
+      "toName": "Cherrim",
+      "targetTypes": [
+        "GRASS"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "25"
+        }
+      ]
+    },
+    {
+      "from": 422,
+      "fromName": "Shellos",
+      "to": 423,
+      "toName": "Gastrodon",
+      "targetTypes": [
+        "WATER",
+        "GROUND"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "30"
+        },
+        {
+          "trigger": "level-up",
+          "minimum_level": "30"
+        }
+      ]
+    },
+    {
+      "from": 425,
+      "fromName": "Drifloon",
+      "to": 426,
+      "toName": "Drifblim",
+      "targetTypes": [
+        "GHOST",
+        "FLYING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "28"
+        }
+      ]
+    },
+    {
+      "from": 427,
+      "fromName": "Buneary",
+      "to": 428,
+      "toName": "Lopunny",
+      "targetTypes": [
+        "NORMAL"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up"
+        }
+      ]
+    },
+    {
+      "from": 431,
+      "fromName": "Glameow",
+      "to": 432,
+      "toName": "Purugly",
+      "targetTypes": [
+        "NORMAL"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "38"
+        }
+      ]
+    },
+    {
+      "from": 433,
+      "fromName": "Chingling",
+      "to": 358,
+      "toName": "Chimecho",
+      "targetTypes": [
+        "PSYCHIC"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up"
+        }
+      ]
+    },
+    {
+      "from": 434,
+      "fromName": "Stunky",
+      "to": 435,
+      "toName": "Skuntank",
+      "targetTypes": [
+        "POISON",
+        "DARK"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "34"
+        }
+      ]
+    },
+    {
+      "from": 436,
+      "fromName": "Bronzor",
+      "to": 437,
+      "toName": "Bronzong",
+      "targetTypes": [
+        "STEEL",
+        "PSYCHIC"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "33"
+        }
+      ]
+    },
+    {
+      "from": 438,
+      "fromName": "Bonsly",
+      "to": 185,
+      "toName": "Sudowoodo",
+      "targetTypes": [
+        "ROCK"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up"
+        }
+      ]
+    },
+    {
+      "from": 439,
+      "fromName": "Mime Jr.",
+      "to": 122,
+      "toName": "Mr. Mime",
+      "targetTypes": [
+        "PSYCHIC",
+        "FAIRY"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up"
+        },
+        {
+          "trigger": "level-up"
+        }
+      ]
+    },
+    {
+      "from": 440,
+      "fromName": "Happiny",
+      "to": 113,
+      "toName": "Chansey",
+      "targetTypes": [
+        "NORMAL"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up"
+        },
+        {
+          "trigger": "use-item"
+        }
+      ]
+    },
+    {
+      "from": 443,
+      "fromName": "Gible",
+      "to": 444,
+      "toName": "Gabite",
+      "targetTypes": [
+        "DRAGON",
+        "GROUND"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "24"
+        }
+      ]
+    },
+    {
+      "from": 444,
+      "fromName": "Gabite",
+      "to": 445,
+      "toName": "Garchomp",
+      "targetTypes": [
+        "DRAGON",
+        "GROUND"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "48"
+        }
+      ]
+    },
+    {
+      "from": 446,
+      "fromName": "Munchlax",
+      "to": 143,
+      "toName": "Snorlax",
+      "targetTypes": [
+        "NORMAL"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up"
+        }
+      ]
+    },
+    {
+      "from": 447,
+      "fromName": "Riolu",
+      "to": 448,
+      "toName": "Lucario",
+      "targetTypes": [
+        "STEEL",
+        "FIGHTING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "time_of_day": "day",
+          "minimum_happiness": "160"
+        }
+      ]
+    },
+    {
+      "from": 449,
+      "fromName": "Hippopotas",
+      "to": 450,
+      "toName": "Hippowdon",
+      "targetTypes": [
+        "GROUND"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "34"
+        }
+      ]
+    },
+    {
+      "from": 451,
+      "fromName": "Skorupi",
+      "to": 452,
+      "toName": "Drapion",
+      "targetTypes": [
+        "POISON",
+        "DARK"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "40"
+        }
+      ]
+    },
+    {
+      "from": 453,
+      "fromName": "Croagunk",
+      "to": 454,
+      "toName": "Toxicroak",
+      "targetTypes": [
+        "POISON",
+        "FIGHTING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "37"
+        }
+      ]
+    },
+    {
+      "from": 456,
+      "fromName": "Finneon",
+      "to": 457,
+      "toName": "Lumineon",
+      "targetTypes": [
+        "WATER"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "31"
+        }
+      ]
+    },
+    {
+      "from": 458,
+      "fromName": "Mantyke",
+      "to": 226,
+      "toName": "Mantine",
+      "targetTypes": [
+        "WATER",
+        "FLYING"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up"
+        }
+      ]
+    },
+    {
+      "from": 459,
+      "fromName": "Snover",
+      "to": 460,
+      "toName": "Abomasnow",
+      "targetTypes": [
+        "GRASS",
+        "ICE"
+      ],
+      "traditionalConditions": [
+        {
+          "trigger": "level-up",
+          "minimum_level": "40"
+        }
+      ]
+    }
+  ]
 }
