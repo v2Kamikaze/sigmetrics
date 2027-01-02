@@ -1,34 +1,43 @@
+/** `id` é o nome das imagens em public/tutorial (geradas por `npm run tutorial`). */
 export const STEPS = [
   {
+    id: 'especie',
     title: 'Escolha a espécie',
-    text: 'Busque pelo nome ou pelo número da Pokédex, ou toque numa das sugestões. Se ela evolui, todos os caminhos entram na comparação.',
+    text: 'Busque pelo nome ou número, ou escolha uma das sugestões.',
   },
   {
+    id: 'exemplar',
     title: 'Informe o seu exemplar',
-    text: 'Raridade, shiny, nível, natureza e IVs, como aparecem na ficha do seu Pokémon. Os botões "Todos 0, 16 e 31" preenchem os IVs de uma vez.',
+    text: 'Marque a raridade e preencha nível, natureza e IVs como na ficha do jogo.',
   },
   {
+    id: 'modo',
     title: 'PvE ou PvP',
-    text: 'PvE: rotas, dungeons, bosses e Pilar Celeste.\nPvP: arena, torneios, guerras e quadras.\n\nCada espécie tem um multiplicador para cada um, que muda os atributos (menos a velocidade) e o POWER. Escolha o combate antes de comparar.',
+    text: 'PvE: rotas, dungeons, bosses e Pilar Celeste. PvP: arena, torneios, guerras e quadras. O multiplicador muda os atributos.',
   },
   {
+    id: 'recomendacao',
     title: 'Veja o melhor caminho',
-    text: 'A recomendação diz se vale manter ou evoluir e por quê. O selo Ótimo, Bom, Mediano ou Ruim resume o seu exemplar: IVs, natureza, tier e raridade.',
+    text: 'Manter ou evoluir, e por quê. O selo resume o seu exemplar.',
   },
   {
+    id: 'numeros',
     title: 'Entenda os números',
-    text: 'POWER: soma dos atributos com o bônus da raridade.\nGenética: quão perto do máximo da espécie.\nEncaixe IV: se os IVs altos caíram onde importa.\nTier: a caixa da espécie.\n\nPasse o mouse ou toque no que estiver sublinhado.',
+    text: 'O que está sublinhado explica a si mesmo: POWER, genética e encaixe dos IVs.',
   },
   {
+    id: 'golpes',
     title: 'Golpes',
-    text: 'Abra "Golpes" na carta para ver força, tipo, se é físico ou especial, recarga e contra quais tipos cada um tem vantagem. Os apagados ainda pedem um nível maior.',
+    text: 'Abra "Golpes" para ver força, recarga e contra quais tipos cada um tem vantagem.',
   },
   {
+    id: 'defesas',
     title: 'Fraquezas e defesas',
-    text: 'Cada carta mostra contra quais tipos o Pokémon é fraco, resistente ou imune. Toque num tipo para ver quanto o dano muda.',
+    text: 'Escolha um tipo para ver quanto o dano muda.',
   },
   {
+    id: 'tierlist',
     title: 'Tier list',
-    text: 'A aba "Tier list" agrupa as espécies por tier, normal ou shiny, e mostra o multiplicador de PvE ou PvP. Filtre por região, tipo e função, e toque numa espécie para avaliar.',
+    text: 'Veja as espécies separadas por tier e escolha uma para avaliar.',
   },
 ] as const
