@@ -15,7 +15,7 @@ export function AnalysisResults({ species, specimen }: { species: Species; speci
     <>
       <Verdict recommendation={recommendation} shiny={specimen.shiny} />
       {hasEvolutions && <Comparison results={results} />}
-      <section className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4.5">
+      <section className="grid grid-cols-[repeat(auto-fit,minmax(240px,360px))] items-start justify-center gap-4.5">
         {results.map((result, index) => (
           <ResultCard
             key={result.species.slug}

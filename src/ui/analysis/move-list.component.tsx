@@ -7,22 +7,56 @@ const CATEGORY_LABELS: Record<Move['category'], string> = { PHYSICAL: 'físico',
 
 const seconds = (milliseconds: number) => `${(milliseconds / 1000).toLocaleString('pt-BR')} s`
 
+const CHIP = 'rounded-xs border border-(--c) px-1 text-[10px] text-tone'
+const HEAD = 'pb-1.5 font-medium text-muted uppercase'
+
+function TypeChip({ type }: { type: PokemonType }) {
+  return (
+    <span className={CHIP} style={cssVars({ '--c': TYPE_COLORS[type] })}>
+      {type}
+    </span>
+  )
+}
+
 function Advantage({ type }: { type: PokemonType }) {
   const targets = strongAgainst(type)
-  if (targets.length === 0) return <span className="block text-muted">não bate dobrado em nenhum tipo</span>
+  if (targets.length === 0) return <p className="text-muted">Não bate dobrado em nenhum tipo</p>
   return (
-    <span className="flex flex-wrap items-center gap-1">
-      <span className="text-good">dobro contra</span>
+    <div className="flex flex-wrap items-center gap-1">
+      <span className="mr-0.5 text-good">Dobro contra</span>
       {targets.map((target) => (
-        <span
-          key={target}
-          className="rounded-xs border border-(--c) px-1 text-tone"
-          style={cssVars({ '--c': TYPE_COLORS[target] })}
-        >
-          {target}
-        </span>
+        <TypeChip key={target} type={target} />
       ))}
-    </span>
+    </div>
+  )
+}
+
+/** Um golpe em duas linhas: os números em colunas e, embaixo, contra quem ele bate dobrado. */
+function MoveRows({ move, level }: { move: Move; level: number }) {
+  const locked = move.learnLevel > level
+
+  return (
+    <tbody className={`border-t border-line ${locked ? 'opacity-50' : ''}`}>
+      <tr className="align-top">
+        <th scope="row" className="pt-2 pr-1 text-left">
+          <b className="block text-[13px]">{move.name}</b>
+          <span className="font-medium text-muted">
+            {CATEGORY_LABELS[move.category]}
+            {locked && ` · nível ${move.learnLevel}`}
+          </span>
+        </th>
+        <td className="pt-2 pr-1">
+          <TypeChip type={move.type} />
+        </td>
+        <td className="pt-2 text-right text-[13px] font-extrabold">{move.power > 0 ? move.power : 'status'}</td>
+        <td className="pt-2 pl-2 text-right whitespace-nowrap">{seconds(move.cooldownMs)}</td>
+      </tr>
+      <tr>
+        <td colSpan={4} className="pt-1 pb-2">
+          {move.power > 0 && <Advantage type={move.type} />}
+        </td>
+      </tr>
+    </tbody>
   )
 }
 
@@ -32,27 +66,24 @@ export function MoveList({ moves, level }: { moves: readonly Move[]; level: numb
 
   return (
     <details className="mt-3 border-t border-line pt-2">
-      <summary className="cursor-pointer text-[15px] font-bold">Golpes ({moves.length})</summary>
-      <ul className="mt-2 grid gap-2">
-        {sorted.map((move) => (
-          <li key={move.name} className={`text-[13px] ${move.learnLevel > level ? 'opacity-50' : ''}`}>
-            <span className="flex justify-between gap-2">
-              <b>{move.name}</b>
-              <span>{move.power > 0 ? move.power : 'status'}</span>
-            </span>
-            <span className="flex flex-wrap gap-x-2 text-muted">
-              <span className="text-tone" style={cssVars({ '--c': TYPE_COLORS[move.type] })}>
-                {move.type}
-              </span>
-              <span>{CATEGORY_LABELS[move.category]}</span>
-              <span>recarga {seconds(move.cooldownMs)}</span>
-              {move.learnLevel > level && <span>nível {move.learnLevel}</span>}
-            </span>
-            {move.power > 0 && <Advantage type={move.type} />}
-          </li>
-        ))}
-        {moves.length === 0 && <li className="text-[13px] text-muted">Nenhum golpe cadastrado.</li>}
-      </ul>
+      <summary className="cursor-pointer py-1 text-[15px] font-bold">Golpes ({moves.length})</summary>
+      {moves.length === 0 ? (
+        <p className="mt-2 text-[13px] text-muted">Nenhum golpe cadastrado.</p>
+      ) : (
+        <table className="mt-2 w-full border-collapse text-[11px]">
+          <thead>
+            <tr>
+              <th className={`${HEAD} text-left`}>Golpe</th>
+              <th className={`${HEAD} text-left`}>Tipo</th>
+              <th className={`${HEAD} text-right`}>Força</th>
+              <th className={`${HEAD} pl-2 text-right`}>Recarga</th>
+            </tr>
+          </thead>
+          {sorted.map((move) => (
+            <MoveRows key={move.name} move={move} level={level} />
+          ))}
+        </table>
+      )}
     </details>
   )
 }
