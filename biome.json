@@ -1,4 +1,5 @@
 {
+  "plugins": ["./lint/props-nomeadas.grit"],
   "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
   "files": { "includes": ["**", "!data", "!public", "!dist", "!coverage", "!**/*.md", "!package-lock.json"] },
   "css": { "parser": { "tailwindDirectives": true } },

@@ -1,0 +1,14 @@
+language js
+
+// Props de componente têm um tipo com nome: `type PanelProps = { ... }`
+or {
+  TsObjectType() as $found where {
+    $filename <: r".*\.tsx",
+    $found <: within JsFormalParameter(),
+    register_diagnostic(span=$found, message="Declare as props num tipo com nome: type ComponenteProps = { ... }", severity="error")
+  },
+  TsInterfaceDeclaration() as $found where {
+    $filename <: r".*\.tsx",
+    register_diagnostic(span=$found, message="Use type ComponenteProps = { ... } em vez de interface", severity="error")
+  }
+}
