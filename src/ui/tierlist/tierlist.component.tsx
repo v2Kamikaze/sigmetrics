@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { MODES, POKEMON_TYPES, ROLE_LABELS, ROLES } from '@/engine/pokemon/pokemon.constants'
 import { SPECIES } from '@/engine/pokemon/pokemon.repository'
 import type { Species, Variant } from '@/engine/pokemon/pokemon.types'
@@ -7,14 +6,19 @@ import { Panel } from '@/ui/shared/panel.component'
 import { Sprite } from '@/ui/shared/sprite.component'
 import { useSpecimen } from '@/ui/specimen/specimen.context'
 import { FIELD } from '@/ui/specimen/specimen.styles'
-import { type Filters, filterSpecies, groupByMultiplier, NO_FILTERS, REGIONS } from './tierlist.helpers'
+import { type Filters, filterSpecies, groupByMultiplier, REGIONS } from './tierlist.helpers'
 
 const TOGGLE = 'key px-3.5 py-1.5 aria-pressed:border-acc! aria-pressed:bg-selected! aria-pressed:font-extrabold'
 
-export function TierList({ onChoose }: { onChoose: (species: Species) => void }) {
+interface Props {
+  filters: Filters
+  onFilter: (filters: Filters) => void
+  onChoose: (species: Species) => void
+}
+
+export function TierList({ filters, onFilter, onChoose }: Props) {
   const { specimen, update } = useSpecimen()
-  const [filters, setFilters] = useState<Filters>(NO_FILTERS)
-  const filter = (changes: Partial<Filters>) => setFilters((previous) => ({ ...previous, ...changes }))
+  const filter = (changes: Partial<Filters>) => onFilter({ ...filters, ...changes })
 
   const variant: Variant = specimen.shiny ? 'shiny' : 'normal'
   const found = filterSpecies(SPECIES, filters)

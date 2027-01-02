@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { Species } from '@/engine/pokemon/pokemon.types'
 import { AnalysisResults } from './analysis/analysis-results.component'
 import { useView, VIEWS } from './navigation/view.hook'
@@ -7,11 +8,14 @@ import { SpecimenProvider, useSpecimen } from './specimen/specimen.context'
 import { SpecimenForm } from './specimen/specimen-form.component'
 import { ThemeToggle } from './theme/theme-toggle.component'
 import { TierList } from './tierlist/tierlist.component'
+import { NO_FILTERS } from './tierlist/tierlist.helpers'
 import { Tutorial } from './tutorial/tutorial.component'
 
 function Page() {
   const { selection, specimen, select } = useSpecimen()
   const view = useView()
+  // aqui em cima para os filtros continuarem depois de abrir um Pokémon e voltar
+  const [filters, setFilters] = useState(NO_FILTERS)
   const evaluateSpecies = (species: Species) => {
     select(species)
     window.location.hash = 'avaliar'
@@ -40,7 +44,7 @@ function Page() {
         ))}
       </div>
       {view === 'tiers' ? (
-        <TierList onChoose={evaluateSpecies} />
+        <TierList filters={filters} onFilter={setFilters} onChoose={evaluateSpecies} />
       ) : (
         <>
           <header>

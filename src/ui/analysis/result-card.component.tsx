@@ -9,6 +9,7 @@ import { GlassWindow } from '@/ui/shared/glass-window.component'
 import { Hint } from '@/ui/shared/hint.component'
 import { Sprite } from '@/ui/shared/sprite.component'
 import { barValue } from './bars.helpers'
+import { Defenses } from './defenses.component'
 import { HINTS } from './hints.constants'
 import { MoveList } from './move-list.component'
 
@@ -103,6 +104,7 @@ export function ResultCard({ result, current, specimen, maxStat }: Props) {
       </p>
       {strengths.length > 0 && <p className="mt-1.5 text-[15px] text-good">▲ IV alto em {names(strengths)}</p>}
       {weaknesses.length > 0 && <p className="mt-1.5 text-[15px] text-bad">▼ IV baixo em {names(weaknesses)}</p>}
+      <Defenses types={species.types} />
       <MoveList moves={species.moves} level={level} />
     </article>
   )

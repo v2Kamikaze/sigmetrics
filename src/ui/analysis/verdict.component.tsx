@@ -3,6 +3,7 @@ import type { Recommendation } from '@/engine/recommendation/recommendation'
 import { Eyebrow } from '@/ui/shared/eyebrow.component'
 import { Hint } from '@/ui/shared/hint.component'
 import { Sprite } from '@/ui/shared/sprite.component'
+import { CopyLink } from './copy-link.component'
 import { HINTS } from './hints.constants'
 
 const QUALITY_COLORS: Record<QualityLabel, string> = {
@@ -52,6 +53,7 @@ export function Verdict({ recommendation, shiny }: { recommendation: Recommendat
         {worthCollecting && (
           <p className="my-1 text-gold">★ Raridade alta ou shiny: vale guardar mesmo que não vá para a batalha.</p>
         )}
+        <CopyLink />
       </div>
     </section>
   )
