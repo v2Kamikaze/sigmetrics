@@ -2,6 +2,10 @@
 
 As versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## 0.13.0 - 2027-01-02
+
+- Tutorial mais completo: PvE e PvP, números da carta, golpes, fraquezas e tier list.
+
 ## 0.12.0 - 2027-01-02
 
 - Cada carta mostra contra o que o Pokémon é fraco, resistente e imune, com o quanto ao passar o mouse ou tocar.
