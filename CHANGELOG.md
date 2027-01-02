@@ -2,6 +2,11 @@
 
 As versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## 0.14.2 - 2027-01-02
+
+- Organiza os tipos das props dos componentes (sem mudança na tela).
+- Regra de lint: props de componente sempre num tipo com nome.
+
 ## 0.14.1 - 2027-01-02
 
 - Nos golpes, "bate dobrado" virou "vantagem contra".
