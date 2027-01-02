@@ -1,6 +1,6 @@
 <div align="center">
 
-# ★ Sigmetrics ★
+<img src="docs/logo.svg" alt="Sigmetrics" width="440">
 
 ### Qual o melhor destino do seu Pokémon?
 
@@ -13,7 +13,7 @@ Informe os dados dele e veja o melhor caminho, com os motivos.
 
 ### No celular
 
-<img src="docs/screenshots/mobile.png" alt="Três telas no celular: dados do Eevee, recomendação e detalhes da evolução">
+<img src="docs/screenshots/mobile.png" alt="Três telas no celular: escolha do Pokémon, recomendação e golpes">
 
 </div>
 
@@ -25,11 +25,19 @@ Manter ou evoluir, e para qual forma. Quando há empate, o app avisa em vez de e
 
 ### 📊 Comparação lado a lado
 
-Atributos, POWER, genética e encaixe dos IVs da forma atual e de cada evolução.
+Atributos, POWER, genética e encaixe dos IVs da forma atual e de cada evolução, em PvE ou PvP.
 
 ### 🧬 Do seu exemplar, não da espécie
 
 Raridade, shiny, nível, natureza e IVs entram na conta.
+
+### ⚔️ Golpes e tipos
+
+Força, recarga e contra quais tipos cada golpe tem vantagem, além das fraquezas e resistências de cada Pokémon.
+
+### 🏆 Tier list
+
+493 espécies separadas por tier, com filtros por região, tipo e função.
 
 ### 🔀 Evoluções ramificadas
 
