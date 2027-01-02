@@ -2,6 +2,10 @@
 
 As versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## 0.13.4 - 2027-01-02
+
+- Explicações nos golpes: físico, especial, tipo, força e recarga.
+
 ## 0.13.3 - 2027-01-02
 
 - Golpes em forma de tabela, com tipo, força e recarga em colunas.
