@@ -2,6 +2,11 @@
 
 As versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## 0.13.3 - 2027-01-02
+
+- Golpes em forma de tabela, com tipo, força e recarga em colunas.
+- As cartas têm largura máxima e ficam centralizadas, inclusive quando há uma só.
+
 ## 0.13.2 - 2027-01-02
 
 - Os multiplicadores aparecem escritos como Normal e Shiny, com explicação na tier list.
