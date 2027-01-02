@@ -2,6 +2,10 @@
 
 As versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## 0.14.4 - 2027-01-02
+
+- Os números da fórmula viraram constantes com nome (sem mudança na tela).
+
 ## 0.14.3 - 2027-01-02
 
 - Com duas cartas, as duas ficam grandes.
