@@ -1,3 +1,4 @@
+import { NATURE_BOOST, NATURE_PENALTY } from '../formula.constants'
 import { NATURES, STATS } from './pokemon.constants'
 import type { Nature, Stat, Stats } from './pokemon.types'
 
@@ -9,8 +10,8 @@ export const isNeutral = (nature: Nature): boolean => NATURES[nature].up === NAT
 export function natureMult(nature: Nature, stat: Stat): number {
   if (isNeutral(nature)) return 1
   const { up, down } = NATURES[nature]
-  if (up === stat) return 1.1
-  return down === stat ? 0.9 : 1
+  if (up === stat) return NATURE_BOOST
+  return down === stat ? NATURE_PENALTY : 1
 }
 
 export const mapStats = (value: (stat: Stat) => number): Stats => ({

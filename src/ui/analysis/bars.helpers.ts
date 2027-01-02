@@ -1,4 +1,4 @@
-import { HP_FACTOR } from '@/engine/evaluation.helpers'
+import { HP_FACTOR } from '@/engine/formula.constants'
 import type { Stat, Stats } from '@/engine/pokemon/pokemon.types'
 
 /** A VIDA volta à escala dos outros atributos, senão as demais barras somem. */
