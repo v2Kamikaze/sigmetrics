@@ -1,4 +1,5 @@
 import { strongAgainst } from '@/engine/pokemon/advantage.repository'
+import { TYPE_LABELS } from '@/engine/pokemon/pokemon.constants'
 import type { Move, PokemonType } from '@/engine/pokemon/pokemon.types'
 import { TYPE_COLORS } from '@/ui/shared/colors.constants'
 import { cssVars } from '@/ui/shared/dom.helpers'
@@ -30,7 +31,7 @@ const HEAD = 'pb-1.5 font-medium text-muted uppercase'
 function TypeChip({ type }: { type: PokemonType }) {
   return (
     <span className={CHIP} style={cssVars({ '--c': TYPE_COLORS[type] })}>
-      {type}
+      {TYPE_LABELS[type]}
     </span>
   )
 }

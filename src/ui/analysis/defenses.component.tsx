@@ -1,4 +1,5 @@
 import { defenses, type Matchup } from '@/engine/pokemon/advantage.repository'
+import { TYPE_LABELS } from '@/engine/pokemon/pokemon.constants'
 import type { PokemonType } from '@/engine/pokemon/pokemon.types'
 import { TYPE_COLORS } from '@/ui/shared/colors.constants'
 import { cssVars } from '@/ui/shared/dom.helpers'
@@ -19,8 +20,11 @@ function Row({ label, matchups }: { label: string; matchups: readonly Matchup[] 
       <span className="text-muted">{label}</span>
       {matchups.map(({ type, factor }) => (
         <span key={type} className="text-tone" style={cssVars({ '--c': TYPE_COLORS[type] })}>
-          <Hint text={`De golpes ${type}, ${EFFECTS[factor]}.`} className="rounded-xs border border-(--c) px-1">
-            {type}
+          <Hint
+            text={`De golpes do tipo ${TYPE_LABELS[type]}, ${EFFECTS[factor]}.`}
+            className="rounded-xs border border-(--c) px-1"
+          >
+            {TYPE_LABELS[type]}
           </Hint>
         </span>
       ))}

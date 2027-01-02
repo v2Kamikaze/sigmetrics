@@ -1,5 +1,5 @@
 import type { Evaluation } from '@/engine/evaluation.helpers'
-import { ROLE_LABELS, STAT_LABELS, STATS } from '@/engine/pokemon/pokemon.constants'
+import { ROLE_LABELS, STAT_LABELS, STATS, TYPE_LABELS } from '@/engine/pokemon/pokemon.constants'
 import type { Specimen, Stat } from '@/engine/pokemon/pokemon.types'
 import { TYPE_COLORS } from '@/ui/shared/colors.constants'
 import { cssVars, pointerHandlers } from '@/ui/shared/dom.helpers'
@@ -71,7 +71,7 @@ export function ResultCard({ result, current, specimen, maxStat }: Props) {
             style={cssVars({ '--c': TYPE_COLORS[type] })}
             className="rounded-xs border border-(--c) px-2 py-0.5 text-tone"
           >
-            {type}
+            {TYPE_LABELS[type]}
           </span>
         ))}
         <em className="p-0.5 text-muted not-italic">{ROLE_LABELS[species.role]}</em>

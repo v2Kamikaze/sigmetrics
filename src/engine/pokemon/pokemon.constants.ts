@@ -1,4 +1,4 @@
-import type { NatureEffect, NatureStat, Role, Stat } from './pokemon.types'
+import type { NatureEffect, NatureStat, PokemonType, Role, Stat } from './pokemon.types'
 
 export const STATS = ['hp', 'atk', 'def', 'spAtk', 'spDef', 'speed'] as const
 
@@ -28,6 +28,27 @@ export const MODES = [
   { id: 'pve', name: 'PvE' },
   { id: 'pvp', name: 'PvP' },
 ] as const
+
+export const TYPE_LABELS: Record<PokemonType, string> = {
+  NORMAL: 'Normal',
+  FIRE: 'Fogo',
+  WATER: 'Água',
+  GRASS: 'Planta',
+  ELECTRIC: 'Elétrico',
+  ICE: 'Gelo',
+  FIGHTING: 'Lutador',
+  POISON: 'Venenoso',
+  GROUND: 'Terra',
+  FLYING: 'Voador',
+  PSYCHIC: 'Psíquico',
+  BUG: 'Inseto',
+  ROCK: 'Pedra',
+  GHOST: 'Fantasma',
+  DRAGON: 'Dragão',
+  DARK: 'Sombrio',
+  STEEL: 'Aço',
+  FAIRY: 'Fada',
+}
 
 export const MOVE_CATEGORIES = ['PHYSICAL', 'SPECIAL'] as const
 

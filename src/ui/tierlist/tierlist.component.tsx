@@ -1,4 +1,4 @@
-import { MODES, POKEMON_TYPES, ROLE_LABELS, ROLES } from '@/engine/pokemon/pokemon.constants'
+import { MODES, POKEMON_TYPES, ROLE_LABELS, ROLES, TYPE_LABELS } from '@/engine/pokemon/pokemon.constants'
 import { SPECIES } from '@/engine/pokemon/pokemon.repository'
 import type { Species, Variant } from '@/engine/pokemon/pokemon.types'
 import { formatMultiplier } from '@/ui/shared/format.helpers'
@@ -8,6 +8,8 @@ import { useSpecimen } from '@/ui/specimen/specimen.context'
 import { FIELD } from '@/ui/specimen/specimen.styles'
 import { type Filters, filterSpecies, groupByMultiplier, REGIONS } from './tierlist.helpers'
 
+/** em ordem alfabética do nome em português */
+const TYPES_BY_NAME = [...POKEMON_TYPES].sort((a, b) => TYPE_LABELS[a].localeCompare(TYPE_LABELS[b], 'pt-BR'))
 const TOGGLE = 'key px-3.5 py-1.5 aria-pressed:border-acc! aria-pressed:bg-selected! aria-pressed:font-extrabold'
 
 interface Props {
@@ -77,9 +79,9 @@ export function TierList({ filters, onFilter, onChoose }: Props) {
             onChange={(event) => filter({ type: POKEMON_TYPES.find((type) => type === event.target.value) ?? 'all' })}
           >
             <option value="all">Todos os tipos</option>
-            {POKEMON_TYPES.map((type) => (
+            {TYPES_BY_NAME.map((type) => (
               <option key={type} value={type}>
-                {type}
+                {TYPE_LABELS[type]}
               </option>
             ))}
           </select>
