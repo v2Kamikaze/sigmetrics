@@ -12,7 +12,8 @@ function useSpecimenState() {
   const update = (changes: Partial<Specimen>) => setSpecimen((previous) => ({ ...previous, ...changes }))
 
   useEffect(() => {
-    history.replaceState(null, '', toSearch(selection, specimen) || window.location.pathname)
+    const address = toSearch(selection, specimen) || window.location.pathname
+    history.replaceState(null, '', address + window.location.hash)
   }, [selection, specimen])
 
   return {

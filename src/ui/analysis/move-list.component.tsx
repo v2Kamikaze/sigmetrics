@@ -1,10 +1,30 @@
-import type { Move } from '@/engine/pokemon/pokemon.types'
+import { strongAgainst } from '@/engine/pokemon/advantage.repository'
+import type { Move, PokemonType } from '@/engine/pokemon/pokemon.types'
 import { TYPE_COLORS } from '@/ui/shared/colors.constants'
 import { cssVars } from '@/ui/shared/dom.helpers'
 
 const CATEGORY_LABELS: Record<Move['category'], string> = { PHYSICAL: 'físico', SPECIAL: 'especial' }
 
 const seconds = (milliseconds: number) => `${(milliseconds / 1000).toLocaleString('pt-BR')} s`
+
+function Advantage({ type }: { type: PokemonType }) {
+  const targets = strongAgainst(type)
+  if (targets.length === 0) return <span className="block text-muted">não bate dobrado em nenhum tipo</span>
+  return (
+    <span className="flex flex-wrap items-center gap-1">
+      <span className="text-good">dobro contra</span>
+      {targets.map((target) => (
+        <span
+          key={target}
+          className="rounded-xs border border-(--c) px-1 text-tone"
+          style={cssVars({ '--c': TYPE_COLORS[target] })}
+        >
+          {target}
+        </span>
+      ))}
+    </span>
+  )
+}
 
 /** Golpes da espécie; os que o exemplar ainda não alcançou aparecem apagados. */
 export function MoveList({ moves, level }: { moves: readonly Move[]; level: number }) {
@@ -28,6 +48,7 @@ export function MoveList({ moves, level }: { moves: readonly Move[]; level: numb
               <span>recarga {seconds(move.cooldownMs)}</span>
               {move.learnLevel > level && <span>nível {move.learnLevel}</span>}
             </span>
+            {move.power > 0 && <Advantage type={move.type} />}
           </li>
         ))}
         {moves.length === 0 && <li className="text-[13px] text-muted">Nenhum golpe cadastrado.</li>}

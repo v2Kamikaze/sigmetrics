@@ -2,22 +2,22 @@ import { useState } from 'react'
 import { getSpecies, SPECIES } from '@/engine/pokemon/pokemon.repository'
 import type { Species } from '@/engine/pokemon/pokemon.types'
 import { Sprite } from '@/ui/shared/sprite.component'
+import { matchesQuery } from './species-search.helpers'
 import { useSpecimen } from './specimen.context'
 
 const SUGGESTIONS = ['eevee', 'scyther', 'tyrogue', 'dratini', 'larvitar', 'gastly'].map(getSpecies)
 const MAX_RESULTS = 12
 
-const normalize = (text: string) => text.toLowerCase().replace(/[^a-z0-9]/g, '')
-
 function searchSpecies(query: string): readonly Species[] {
   if (!query) return SUGGESTIONS
-  return SPECIES.filter((species) => normalize(species.name).includes(normalize(query))).slice(0, MAX_RESULTS)
+  return SPECIES.filter((species) => matchesQuery(species, query))
 }
 
 export function SpeciesPicker() {
   const { selection, select, specimen } = useSpecimen()
   const [query, setQuery] = useState('')
-  const options = searchSpecies(query)
+  const matches = searchSpecies(query)
+  const options = matches.slice(0, MAX_RESULTS)
 
   const choose = (species: Species) => {
     select(species)
@@ -31,7 +31,9 @@ export function SpeciesPicker() {
         type="search"
         className="w-full min-w-0 rounded-xs border border-line bg-field px-3 py-2.5"
         aria-label="Buscar espécie"
-        placeholder={selection.status === 'selected' ? `Trocar ${selection.species.name}…` : 'Buscar qualquer Pokémon…'}
+        placeholder={
+          selection.status === 'selected' ? `Trocar ${selection.species.name}…` : 'Nome ou número do Pokémon…'
+        }
         value={query}
         onChange={(event) => setQuery(event.target.value)}
         onKeyDown={(event) => event.key === 'Enter' && chooseFirst()}
@@ -52,6 +54,11 @@ export function SpeciesPicker() {
         ))}
         {options.length === 0 && <p>Nenhuma espécie com esse nome.</p>}
       </div>
+      {matches.length > options.length && (
+        <p className="text-sm text-muted">
+          Mostrando {options.length} de {matches.length}. Continue digitando para achar as outras.
+        </p>
+      )}
     </div>
   )
 }

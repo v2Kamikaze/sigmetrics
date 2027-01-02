@@ -7,11 +7,9 @@ export const cssVars = (vars: Record<`--${string}`, string>): CSSProperties => v
 function setPointer(element: HTMLElement, x: number, y: number) {
   element.style.setProperty('--x', `${x}`)
   element.style.setProperty('--y', `${y}`)
-  element.style.setProperty('--rx', `${-y * 10}deg`)
-  element.style.setProperty('--ry', `${x * 14}deg`)
 }
 
-/** Acompanha o mouse sobre o elemento: move as camadas e, em quem usa --rx/--ry, inclina. */
+/** Move as camadas atrás do vidro conforme o mouse sobre o elemento. */
 export const pointerHandlers = {
   onPointerMove(event: PointerEvent<HTMLElement>) {
     if (event.pointerType !== 'mouse') return
@@ -19,7 +17,6 @@ export const pointerHandlers = {
     setPointer(event.currentTarget, (event.clientX - left) / width - 0.5, (event.clientY - top) / height - 0.5)
   },
   onPointerLeave(event: PointerEvent<HTMLElement>) {
-    // sem valores próprios, as camadas voltam a seguir o ponteiro da página
-    for (const name of ['--x', '--y', '--rx', '--ry']) event.currentTarget.style.removeProperty(name)
+    setPointer(event.currentTarget, 0, 0)
   },
 }

@@ -4,6 +4,7 @@ import type { Specimen, Stat } from '@/engine/pokemon/pokemon.types'
 import { TYPE_COLORS } from '@/ui/shared/colors.constants'
 import { cssVars, pointerHandlers } from '@/ui/shared/dom.helpers'
 import { Eyebrow } from '@/ui/shared/eyebrow.component'
+import { formatMultiplier } from '@/ui/shared/format.helpers'
 import { GlassWindow } from '@/ui/shared/glass-window.component'
 import { Hint } from '@/ui/shared/hint.component'
 import { Sprite } from '@/ui/shared/sprite.component'
@@ -27,7 +28,6 @@ interface Props {
 export function ResultCard({ result, current, specimen, maxStat }: Props) {
   const { species, stats, power, genetics, ivFit, natureFit, tier, strengths, weaknesses } = result
   const { shiny, mode, level } = specimen
-  const multiplier = species.scaling[shiny ? 'shiny' : 'normal'][mode]
   const numbers = [
     { label: 'POWER', value: power.toLocaleString('pt-BR'), hint: HINTS.power },
     { label: 'genética', value: genetics === 'sem cálculo' ? '—' : `${genetics}%`, hint: HINTS.genetics },
@@ -36,14 +36,20 @@ export function ResultCard({ result, current, specimen, maxStat }: Props) {
 
   return (
     <article
-      className="rounded-xs border-2 border-t-4 border-line border-t-(--c) bg-panel p-4 shadow-block transition-transform duration-100 transform-[perspective(900px)_rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] motion-reduce:transform-none!"
+      className="rounded-xs border-2 border-t-4 border-line border-t-(--c) bg-panel p-4 shadow-block"
       style={cssVars({ '--c': TYPE_COLORS[species.types[0]] })}
       {...pointerHandlers}
     >
-      <header className="relative flex items-center justify-between">
+      <header className="relative flex flex-wrap items-center justify-between gap-y-1">
         <Eyebrow>{current ? 'forma atual' : 'evolução'}</Eyebrow>
-        <span className="ml-auto mr-2 text-[13px] text-muted">
-          ×{multiplier.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
+        <span className="order-last w-full text-right text-[13px] text-muted">
+          <span className={shiny ? '' : 'font-extrabold text-ink'}>
+            {formatMultiplier(species.scaling.normal[mode])}
+          </span>
+          {' · '}
+          <span className={shiny ? 'font-extrabold text-ink' : ''}>
+            ✦{formatMultiplier(species.scaling.shiny[mode])}
+          </span>
         </span>
         <Hint
           text={HINTS.tier}
@@ -76,9 +82,10 @@ export function ResultCard({ result, current, specimen, maxStat }: Props) {
           </Hint>
         ))}
       </div>
-      <ul className="my-3.5 grid gap-1.5">
+      <p className="mt-3 text-right text-[11px] text-muted uppercase">base · final</p>
+      <ul className="mt-1 mb-3.5 grid gap-1.5">
         {STATS.map((stat) => (
-          <li key={stat} className="grid grid-cols-[62px_1fr_52px] items-center gap-2 text-[13px]">
+          <li key={stat} className="grid grid-cols-[62px_1fr_28px_52px] items-center gap-2 text-[13px]">
             <span>{STAT_LABELS[stat]}</span>
             <i className="block h-1.5 overflow-hidden rounded-xs bg-track">
               <i
@@ -86,6 +93,7 @@ export function ResultCard({ result, current, specimen, maxStat }: Props) {
                 style={{ width: `${(barValue(stats, stat) / maxStat) * 100}%` }}
               />
             </i>
+            <span className="text-right text-muted">{species.base[stat]}</span>
             <b className="text-right">{stats[stat].toLocaleString('pt-BR')}</b>
           </li>
         ))}
