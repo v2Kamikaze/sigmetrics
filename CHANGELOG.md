@@ -2,6 +2,10 @@
 
 As versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## 0.13.2 - 2027-01-02
+
+- Os multiplicadores aparecem escritos como Normal e Shiny, com explicação na tier list.
+
 ## 0.13.1 - 2027-01-02
 
 - Pokémon sem evolução aparece só com o nome, sem "Manter como".
