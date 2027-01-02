@@ -6,7 +6,7 @@ import { Panel } from '@/ui/shared/panel.component'
 import { Sprite } from '@/ui/shared/sprite.component'
 import { useSpecimen } from '@/ui/specimen/specimen.context'
 import { FIELD } from '@/ui/specimen/specimen.styles'
-import { type Filters, filterSpecies, groupByMultiplier, REGIONS } from './tierlist.helpers'
+import { type Filters, filterSpecies, groupByTier, REGIONS } from './tierlist.helpers'
 
 /** em ordem alfabética do nome em português */
 const TYPES_BY_NAME = [...POKEMON_TYPES].sort((a, b) => TYPE_LABELS[a].localeCompare(TYPE_LABELS[b], 'pt-BR'))
@@ -24,7 +24,7 @@ export function TierList({ filters, onFilter, onChoose }: TierListProps) {
 
   const variant: Variant = specimen.shiny ? 'shiny' : 'normal'
   const found = filterSpecies(SPECIES, filters)
-  const groups = groupByMultiplier(found, variant, specimen.mode)
+  const groups = groupByTier(found, variant)
 
   return (
     <>
@@ -106,11 +106,8 @@ export function TierList({ filters, onFilter, onChoose }: TierListProps) {
           {found.length} de {SPECIES.length} espécies
         </p>
       </Panel>
-      {groups.map(({ multiplier, tiers, species }) => (
-        <Panel
-          key={multiplier}
-          title={`Multiplicador ${formatMultiplier(multiplier)} · ${tiers.length > 3 ? 'várias tiers' : tiers.join(' / ')} · ${species.length}`}
-        >
+      {groups.map(({ tier, species }) => (
+        <Panel key={tier} title={`${tier === 'sem caixa' ? 'Sem tier' : tier} · ${species.length}`}>
           <div className="grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-2.5">
             {species.map((item) => (
               <button
@@ -121,7 +118,6 @@ export function TierList({ filters, onFilter, onChoose }: TierListProps) {
               >
                 <Sprite id={item.id} shiny={specimen.shiny} name="" className="size-16 sprite-volume" />
                 <span>{item.name}</span>
-                <small className="text-xs text-gold">{item.tiers[variant]}</small>
                 {(['normal', 'shiny'] as const).map((kind) => (
                   <small key={kind} className={`text-xs ${kind === variant ? 'font-extrabold' : 'text-muted'}`}>
                     {kind === 'normal' ? 'Normal' : 'Shiny'} {formatMultiplier(item.scaling[kind][specimen.mode])}

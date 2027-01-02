@@ -1,5 +1,5 @@
 import { TIERS } from '@/engine/pokemon/pokemon.constants'
-import type { Mode, PokemonType, Role, Species, Tier, Variant } from '@/engine/pokemon/pokemon.types'
+import type { PokemonType, Role, Species, Tier, Variant } from '@/engine/pokemon/pokemon.types'
 import { matchesQuery } from '@/ui/specimen/species-search.helpers'
 
 export const REGIONS = [
@@ -32,23 +32,12 @@ export const filterSpecies = (species: readonly Species[], { query, region, type
   )
 
 export interface Group {
-  readonly multiplier: number
-  readonly tiers: readonly Tier[]
+  readonly tier: Tier
   readonly species: readonly Species[]
 }
 
-/** Agrupa pelo multiplicador do combate escolhido, do maior para o menor. */
-export function groupByMultiplier(species: readonly Species[], variant: Variant, mode: Mode): Group[] {
-  const groups = new Map<number, Species[]>()
-  for (const item of species) {
-    const multiplier = item.scaling[variant][mode]
-    groups.set(multiplier, [...(groups.get(multiplier) ?? []), item])
-  }
-  return [...groups]
-    .sort(([a], [b]) => b - a)
-    .map(([multiplier, members]) => ({
-      multiplier,
-      tiers: TIERS.filter((tier) => members.some((item) => item.tiers[variant] === tier)),
-      species: members,
-    }))
-}
+/** Uma caixa por tier, da melhor para a pior; as vazias ficam de fora. */
+export const groupByTier = (species: readonly Species[], variant: Variant): Group[] =>
+  TIERS.map((tier) => ({ tier, species: species.filter((item) => item.tiers[variant] === tier) })).filter(
+    (group) => group.species.length > 0,
+  )

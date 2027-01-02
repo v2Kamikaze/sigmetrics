@@ -29,6 +29,6 @@ export const STEPS = [
   },
   {
     title: 'Tier list',
-    text: 'A aba "Tier list" agrupa as espécies pelo multiplicador, em PvE ou PvP, normal ou shiny. Filtre por região, tipo e função, e toque numa espécie para avaliar.',
+    text: 'A aba "Tier list" agrupa as espécies por tier, normal ou shiny, e mostra o multiplicador de PvE ou PvP. Filtre por região, tipo e função, e toque numa espécie para avaliar.',
   },
 ] as const
