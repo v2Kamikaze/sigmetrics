@@ -2,6 +2,15 @@
 
 As versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## 0.11.0 - 2027-01-02
+
+- Tela de tier list agrupada por multiplicador, com filtros por região, tipo e função.
+- Busca por número da Pokédex, com aviso quando há mais resultados.
+- Atalhos de IV (0, 16, 31) e botão para restaurar o formulário.
+- Atributo base ao lado do final, e multiplicadores normal e shiny juntos.
+- Remove a inclinação das cartas.
+- Cada golpe mostra contra quais tipos bate dobrado.
+
 ## 0.10.0 - 2027-01-01
 
 - A recomendação diz se o Pokémon é Ótimo, Bom, Mediano ou Ruim, e por quê.
