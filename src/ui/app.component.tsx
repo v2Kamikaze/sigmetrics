@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { Species } from '@/engine/pokemon/pokemon.types'
 import { AnalysisResults } from './analysis/analysis-results.component'
 import { useView, VIEWS } from './navigation/view.hook'
+import { Logo } from './shared/logo.component'
 import { Panel } from './shared/panel.component'
 import { SpeciesPicker } from './specimen/species-picker.component'
 import { SpecimenProvider, useSpecimen } from './specimen/specimen.context'
@@ -24,9 +25,12 @@ function Page() {
   return (
     <main className="mx-auto grid max-w-300 grid-cols-[minmax(0,1fr)] gap-5 p-4">
       <nav className="-mx-4 -mt-1.5 flex items-center justify-between gap-3 rounded-xs border-2 border-line bg-panel px-3 py-3.5 shadow-block sm:px-5.5">
-        <strong className="text-base font-extrabold whitespace-nowrap text-gold sm:text-lg">★ SIGMETRICS ★</strong>
+        <span className="grid min-w-0 gap-0.5">
+          <Logo />
+          <span className="text-xs text-muted sm:hidden">v{__APP_VERSION__}</span>
+        </span>
         <span className="flex items-center gap-2 whitespace-nowrap sm:gap-3">
-          <span className="text-sm text-muted">v{__APP_VERSION__}</span>
+          <span className="hidden text-sm text-muted sm:inline">v{__APP_VERSION__}</span>
           <Tutorial />
           <ThemeToggle />
         </span>
