@@ -2,6 +2,11 @@
 
 As versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## 0.14.3 - 2027-01-02
+
+- Com duas cartas, as duas ficam grandes.
+- Com três ou mais, as cartas alinham com as bordas da página.
+
 ## 0.14.2 - 2027-01-02
 
 - Organiza os tipos das props dos componentes (sem mudança na tela).
