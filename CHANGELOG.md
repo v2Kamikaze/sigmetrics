@@ -2,6 +2,10 @@
 
 As versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## 0.15.0 - 2027-01-02
+
+- A tier list agrupa por tier, em vez de multiplicador.
+
 ## 0.14.4 - 2027-01-02
 
 - Os números da fórmula viraram constantes com nome (sem mudança na tela).
