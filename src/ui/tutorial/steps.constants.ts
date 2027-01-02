@@ -21,7 +21,7 @@ export const STEPS = [
   },
   {
     title: 'Golpes',
-    text: 'Abra "Golpes" na carta para ver força, tipo, se é físico ou especial, recarga e contra quais tipos cada um bate dobrado. Os apagados ainda pedem um nível maior.',
+    text: 'Abra "Golpes" na carta para ver força, tipo, se é físico ou especial, recarga e contra quais tipos cada um tem vantagem. Os apagados ainda pedem um nível maior.',
   },
   {
     title: 'Fraquezas e defesas',

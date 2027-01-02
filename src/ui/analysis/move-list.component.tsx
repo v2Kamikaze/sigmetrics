@@ -11,7 +11,7 @@ const CATEGORIES: Record<Move['category'], { label: string; hint: string }> = {
 }
 
 const COLUMNS = [
-  { title: 'Tipo', align: 'text-left', bubble: 'right', hint: 'O tipo decide contra quem o golpe bate mais forte.' },
+  { title: 'Tipo', align: 'text-left', bubble: 'right', hint: 'O tipo decide contra quem o golpe tem vantagem.' },
   {
     title: 'Força',
     align: 'text-right',
@@ -38,10 +38,10 @@ function TypeChip({ type }: { type: PokemonType }) {
 
 function Advantage({ type }: { type: PokemonType }) {
   const targets = strongAgainst(type)
-  if (targets.length === 0) return <p className="text-muted">Não bate dobrado em nenhum tipo</p>
+  if (targets.length === 0) return <p className="text-muted">Não tem vantagem contra nenhum tipo</p>
   return (
     <div className="flex flex-wrap items-center gap-1">
-      <span className="mr-0.5 text-good">Dobro contra</span>
+      <span className="mr-0.5 text-good">Vantagem contra</span>
       {targets.map((target) => (
         <TypeChip key={target} type={target} />
       ))}
@@ -49,7 +49,7 @@ function Advantage({ type }: { type: PokemonType }) {
   )
 }
 
-/** Um golpe em duas linhas: os números em colunas e, embaixo, contra quem ele bate dobrado. */
+/** Um golpe em duas linhas: os números em colunas e, embaixo, contra quem ele tem vantagem. */
 function MoveRows({ move, level }: { move: Move; level: number }) {
   const locked = move.learnLevel > level
 
