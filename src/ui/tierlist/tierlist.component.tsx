@@ -97,6 +97,9 @@ export function TierList({ filters, onFilter, onChoose }: Props) {
             ))}
           </select>
         </div>
+        <p className="text-sm text-muted">
+          O multiplicador aumenta os atributos no combate escolhido, menos a velocidade. ×1,00 é sem bônus.
+        </p>
         <p className="text-sm text-muted" aria-live="polite">
           {found.length} de {SPECIES.length} espécies
         </p>
@@ -104,7 +107,7 @@ export function TierList({ filters, onFilter, onChoose }: Props) {
       {groups.map(({ multiplier, tiers, species }) => (
         <Panel
           key={multiplier}
-          title={`${formatMultiplier(multiplier)} · ${tiers.length > 3 ? 'várias tiers' : tiers.join(' / ')} · ${species.length}`}
+          title={`Multiplicador ${formatMultiplier(multiplier)} · ${tiers.length > 3 ? 'várias tiers' : tiers.join(' / ')} · ${species.length}`}
         >
           <div className="grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-2.5">
             {species.map((item) => (
@@ -117,10 +120,11 @@ export function TierList({ filters, onFilter, onChoose }: Props) {
                 <Sprite id={item.id} shiny={specimen.shiny} name="" className="size-16 sprite-volume" />
                 <span>{item.name}</span>
                 <small className="text-xs text-gold">{item.tiers[variant]}</small>
-                <small className="text-xs text-muted">
-                  {formatMultiplier(item.scaling.normal[specimen.mode])} · ✦
-                  {formatMultiplier(item.scaling.shiny[specimen.mode])}
-                </small>
+                {(['normal', 'shiny'] as const).map((kind) => (
+                  <small key={kind} className={`text-xs ${kind === variant ? 'font-extrabold' : 'text-muted'}`}>
+                    {kind === 'normal' ? 'Normal' : 'Shiny'} {formatMultiplier(item.scaling[kind][specimen.mode])}
+                  </small>
+                ))}
               </button>
             ))}
           </div>

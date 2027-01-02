@@ -44,12 +44,13 @@ export function ResultCard({ result, current, specimen, maxStat }: Props) {
       <header className="relative flex flex-wrap items-center justify-between gap-y-1">
         <Eyebrow>{current ? 'forma atual' : 'evolução'}</Eyebrow>
         <span className="order-last w-full text-right text-[13px] text-muted">
+          {'Multiplicador: '}
           <span className={shiny ? '' : 'font-extrabold text-ink'}>
-            {formatMultiplier(species.scaling.normal[mode])}
+            normal {formatMultiplier(species.scaling.normal[mode])}
           </span>
           {' · '}
           <span className={shiny ? 'font-extrabold text-ink' : ''}>
-            ✦{formatMultiplier(species.scaling.shiny[mode])}
+            shiny {formatMultiplier(species.scaling.shiny[mode])}
           </span>
         </span>
         <Hint
