@@ -2,6 +2,12 @@
 
 As versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## 0.12.0 - 2027-01-02
+
+- Cada carta mostra contra o que o Pokémon é fraco, resistente e imune, com o quanto ao passar o mouse ou tocar.
+- Botão para copiar o link do exemplar.
+- A tier list lembra os filtros ao voltar.
+
 ## 0.11.0 - 2027-01-02
 
 - Tela de tier list agrupada por multiplicador, com filtros por região, tipo e função.
