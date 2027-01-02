@@ -2,6 +2,10 @@
 
 As versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## 0.17.1 - 2027-01-02
+
+- Contas reunidas em src/engine/calc (sem mudança na tela).
+
 ## 0.17.0 - 2027-01-02
 
 - Tutorial com imagens marcando onde clicar, com versões para computador e celular.
