@@ -1,6 +1,6 @@
 import { type ReactNode, useState } from 'react'
 
-interface Props {
+type HintProps = {
   text: string
   className: string
   children: ReactNode
@@ -14,7 +14,7 @@ const BUBBLE = { stretch: 'inset-x-0', left: 'left-0 w-52', right: 'right-0 w-52
  * Explica o que está dentro: abre ao passar o mouse, tocar ou focar pelo teclado.
  * O balão ocupa a largura do ancestral `relative` mais próximo, para não sair da carta.
  */
-export function Hint({ text, className, children, bubble = 'stretch' }: Props) {
+export function Hint({ text, className, children, bubble = 'stretch' }: HintProps) {
   const [open, setOpen] = useState(false)
 
   return (

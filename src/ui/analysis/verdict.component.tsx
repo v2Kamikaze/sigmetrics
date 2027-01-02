@@ -13,7 +13,12 @@ const QUALITY_COLORS: Record<QualityLabel, string> = {
   Ruim: 'border-bad text-bad',
 }
 
-export function Verdict({ recommendation, shiny }: { recommendation: Recommendation; shiny: boolean }) {
+type VerdictProps = {
+  recommendation: Recommendation
+  shiny: boolean
+}
+
+export function Verdict({ recommendation, shiny }: VerdictProps) {
   const { title, evolves, best, winners, reasons, worthCollecting, quality } = recommendation
   return (
     <section className="flex flex-wrap items-center gap-5 rounded-xs border-2 border-acc bg-panel p-5.5 shadow-block">

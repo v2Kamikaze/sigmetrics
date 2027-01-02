@@ -31,7 +31,11 @@ type SpecimenState = ReturnType<typeof useSpecimenState>
 
 const SpecimenContext = createContext<SpecimenState | 'missing'>('missing')
 
-export function SpecimenProvider({ children }: { children: ReactNode }) {
+type SpecimenProviderProps = {
+  children: ReactNode
+}
+
+export function SpecimenProvider({ children }: SpecimenProviderProps) {
   return <SpecimenContext.Provider value={useSpecimenState()}>{children}</SpecimenContext.Provider>
 }
 

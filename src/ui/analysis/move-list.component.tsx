@@ -28,7 +28,11 @@ const seconds = (milliseconds: number) => `${(milliseconds / 1000).toLocaleStrin
 const CHIP = 'rounded-xs border border-(--c) px-1 text-[10px] text-tone'
 const HEAD = 'pb-1.5 font-medium text-muted uppercase'
 
-function TypeChip({ type }: { type: PokemonType }) {
+type TypeChipProps = {
+  type: PokemonType
+}
+
+function TypeChip({ type }: TypeChipProps) {
   return (
     <span className={CHIP} style={cssVars({ '--c': TYPE_COLORS[type] })}>
       {TYPE_LABELS[type]}
@@ -36,7 +40,11 @@ function TypeChip({ type }: { type: PokemonType }) {
   )
 }
 
-function Advantage({ type }: { type: PokemonType }) {
+type AdvantageProps = {
+  type: PokemonType
+}
+
+function Advantage({ type }: AdvantageProps) {
   const targets = strongAgainst(type)
   if (targets.length === 0) return <p className="text-muted">Não tem vantagem contra nenhum tipo</p>
   return (
@@ -49,8 +57,13 @@ function Advantage({ type }: { type: PokemonType }) {
   )
 }
 
+type MoveRowsProps = {
+  move: Move
+  level: number
+}
+
 /** Um golpe em duas linhas: os números em colunas e, embaixo, contra quem ele tem vantagem. */
-function MoveRows({ move, level }: { move: Move; level: number }) {
+function MoveRows({ move, level }: MoveRowsProps) {
   const locked = move.learnLevel > level
 
   return (
@@ -80,8 +93,13 @@ function MoveRows({ move, level }: { move: Move; level: number }) {
   )
 }
 
+type MoveListProps = {
+  moves: readonly Move[]
+  level: number
+}
+
 /** Golpes da espécie; os que o exemplar ainda não alcançou aparecem apagados. */
-export function MoveList({ moves, level }: { moves: readonly Move[]; level: number }) {
+export function MoveList({ moves, level }: MoveListProps) {
   const sorted = [...moves].sort((a, b) => a.learnLevel - b.learnLevel || b.power - a.power)
 
   return (

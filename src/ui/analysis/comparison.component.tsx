@@ -11,7 +11,11 @@ const ROWS: [string, (result: Evaluation) => number][] = [
 
 const CELL = 'border-b border-line px-2.5 py-1.5 text-right whitespace-nowrap'
 
-export function Comparison({ results }: { results: readonly Evaluation[] }) {
+type ComparisonProps = {
+  results: readonly Evaluation[]
+}
+
+export function Comparison({ results }: ComparisonProps) {
   return (
     <Panel title="Comparação">
       <div className="overflow-x-auto">

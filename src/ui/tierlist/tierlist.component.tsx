@@ -12,13 +12,13 @@ import { type Filters, filterSpecies, groupByMultiplier, REGIONS } from './tierl
 const TYPES_BY_NAME = [...POKEMON_TYPES].sort((a, b) => TYPE_LABELS[a].localeCompare(TYPE_LABELS[b], 'pt-BR'))
 const TOGGLE = 'key px-3.5 py-1.5 aria-pressed:border-acc! aria-pressed:bg-selected! aria-pressed:font-extrabold'
 
-interface Props {
+type TierListProps = {
   filters: Filters
   onFilter: (filters: Filters) => void
   onChoose: (species: Species) => void
 }
 
-export function TierList({ filters, onFilter, onChoose }: Props) {
+export function TierList({ filters, onFilter, onChoose }: TierListProps) {
   const { specimen, update } = useSpecimen()
   const filter = (changes: Partial<Filters>) => onFilter({ ...filters, ...changes })
 

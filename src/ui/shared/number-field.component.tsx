@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { Limit } from '@/engine/pokemon/pokemon.types'
 
-interface Props {
+type NumberFieldProps = {
   value: number
   limit: Limit
   onCommit: (value: number) => void
@@ -11,7 +11,7 @@ interface Props {
 }
 
 /** Número que pode ser apagado e redigitado: o limite só é imposto ao sair do campo. */
-export function NumberField({ value, limit, onCommit, className, label, id }: Props) {
+export function NumberField({ value, limit, onCommit, className, label, id }: NumberFieldProps) {
   const [draft, setDraft] = useState<string>()
 
   const type = (text: string) => {

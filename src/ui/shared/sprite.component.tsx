@@ -1,4 +1,4 @@
-interface Props {
+type SpriteProps = {
   id: number
   shiny: boolean
   name: string
@@ -9,7 +9,7 @@ interface Props {
 const spriteSrc = (id: number, shiny: boolean) =>
   `${import.meta.env.BASE_URL}sprites/pixel/${shiny ? 'shiny' : 'normal'}/${id}.webp`
 
-export function Sprite({ id, shiny, name, className }: Props) {
+export function Sprite({ id, shiny, name, className }: SpriteProps) {
   return (
     <img
       className={`object-contain [image-rendering:pixelated] ${className}`}

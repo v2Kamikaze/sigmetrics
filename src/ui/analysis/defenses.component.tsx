@@ -13,7 +13,12 @@ const EFFECTS: Record<number, string> = {
   0: 'não leva dano',
 }
 
-function Row({ label, matchups }: { label: string; matchups: readonly Matchup[] }) {
+type RowProps = {
+  label: string
+  matchups: readonly Matchup[]
+}
+
+function Row({ label, matchups }: RowProps) {
   if (matchups.length === 0) return null
   return (
     <div className="relative flex flex-wrap items-center gap-1">
@@ -32,7 +37,11 @@ function Row({ label, matchups }: { label: string; matchups: readonly Matchup[] 
   )
 }
 
-export function Defenses({ types }: { types: readonly PokemonType[] }) {
+type DefensesProps = {
+  types: readonly PokemonType[]
+}
+
+export function Defenses({ types }: DefensesProps) {
   const { weak, resists, immune } = defenses(types)
   return (
     <div className="mt-3 grid gap-1.5 border-t border-line pt-2 text-[13px]">

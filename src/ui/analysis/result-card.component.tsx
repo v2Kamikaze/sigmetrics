@@ -19,14 +19,14 @@ const BOX = 'rounded-xs bg-well px-0.5 py-2'
 const BIG = 'block text-xl font-extrabold'
 const SMALL = 'text-xs text-muted uppercase underline decoration-dotted underline-offset-4'
 
-interface Props {
+type ResultCardProps = {
   result: Evaluation
   current: boolean
   specimen: Specimen
   maxStat: number
 }
 
-export function ResultCard({ result, current, specimen, maxStat }: Props) {
+export function ResultCard({ result, current, specimen, maxStat }: ResultCardProps) {
   const { species, stats, power, genetics, ivFit, natureFit, tier, strengths, weaknesses } = result
   const { shiny, mode, level } = specimen
   const numbers = [

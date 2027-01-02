@@ -6,7 +6,12 @@ import { Comparison } from './comparison.component'
 import { ResultCard } from './result-card.component'
 import { Verdict } from './verdict.component'
 
-export function AnalysisResults({ species, specimen }: { species: Species; specimen: Specimen }) {
+type AnalysisResultsProps = {
+  species: Species
+  specimen: Specimen
+}
+
+export function AnalysisResults({ species, specimen }: AnalysisResultsProps) {
   const { results, recommendation } = useAnalysis(species, specimen)
   const maxStat = Math.max(1, ...results.flatMap((r) => STATS.map((stat) => barValue(r.stats, stat))))
   const hasEvolutions = results.length > 1
