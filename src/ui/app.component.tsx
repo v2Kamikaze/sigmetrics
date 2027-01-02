@@ -15,7 +15,6 @@ import { Tutorial } from './tutorial/tutorial.component'
 function Page() {
   const { selection, specimen, select } = useSpecimen()
   const view = useView()
-  // aqui em cima para os filtros continuarem depois de abrir um Pokémon e voltar
   const [filters, setFilters] = useState(NO_FILTERS)
   const evaluateSpecies = (species: Species) => {
     select(species)

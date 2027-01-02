@@ -4,7 +4,7 @@ import tierList from '@data/sigma-tierlist.json'
 import { MOVE_CATEGORIES, POKEMON_TYPES, ROLES, TIERS } from './pokemon.constants'
 import type { NonEmpty, Species, Tier } from './pokemon.types'
 
-// Validação do JSON externo: se a wiki mudar o formato, falha aqui com uma mensagem clara.
+// Validação do JSON externo: se a fonte dos dados mudar o formato, falha aqui com uma mensagem clara.
 
 function oneOf<T extends string>(allowed: readonly T[], value: string, context: string): T {
   const found = allowed.find((item) => item === value)

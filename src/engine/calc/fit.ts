@@ -23,6 +23,7 @@ export type NatureFit = 'favorece' | 'prejudica' | 'neutra'
  *    metade do ATQ; com isso, um quinto. O expoente 2 é escolha, não há prova de que seja o ideal.
  * 3. atacante: escolhe entre ATQ e ATQ.ESP o de menor base e deixa 30% do peso, porque quase não usa.
  * 4. defensor e suporte: a função é aguentar, então VIDA, DEF e DEF.ESP nunca pesam pouco.
+ *    A VIDA tem o mínimo maior porque vale contra golpes físicos e especiais.
  *
  * Ex., Tyranitar (atacante): VIDA 0,56 · ATQ 1 · DEF 0,67 · ATQ.ESP 0,15 · DEF.ESP 0,56 · VEL 0,21
  */
@@ -31,7 +32,6 @@ export function weights({ base, role }: Species): Stats {
   const relative = mapStats((stat) => (base[stat] / highest) ** 2)
 
   if (role === 'attacker') {
-    // o ataque menos usado pela espécie quase não conta
     const unused = base.atk >= base.spAtk ? 'spAtk' : 'atk'
     return { ...relative, [unused]: relative[unused] * UNUSED_ATTACK_WEIGHT }
   }

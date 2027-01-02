@@ -7,7 +7,7 @@ const table: Readonly<Record<string, Readonly<Record<string, number>>>> = chart
 
 const factor = (attack: PokemonType, defender: PokemonType) => table[attack]?.[defender] ?? 1
 
-/** Tipos contra os quais um golpe deste tipo bate dobrado. */
+/** Tipos contra os quais um golpe deste tipo tem vantagem. */
 export const strongAgainst = (type: PokemonType): readonly PokemonType[] =>
   POKEMON_TYPES.filter((target) => factor(type, target) > 1)
 

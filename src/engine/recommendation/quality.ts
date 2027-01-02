@@ -17,9 +17,7 @@ import {
 /** Quanto menor, melhor: a ordem de TIERS vai da melhor caixa para a pior. */
 export const tierRank = (tier: Tier): number => TIERS.indexOf(tier)
 
-/**
- * ESTIMADO: nota mínima para valer o investimento (os motivos estão em constants.ts).
- */
+/** ESTIMADO: nota mínima para valer o investimento. */
 export function minScore(tier: Tier): number {
   if (tier === 'Unranked' || tier === 'sem caixa') return MIN_SCORE_MID_TIER
   if (tierRank(tier) <= tierRank(HIGH_TIER)) return MIN_SCORE_HIGH_TIER

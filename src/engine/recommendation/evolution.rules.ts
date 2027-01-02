@@ -1,4 +1,3 @@
-// Restrições: quais evoluções este exemplar consegue fazer, conforme as condições cadastradas nos dados.
 import * as Calc from '@/engine/calc'
 import { getStatRequirements } from '@/engine/pokemon/pokemon.repository'
 import type { Specimen } from '@/engine/pokemon/pokemon.types'
