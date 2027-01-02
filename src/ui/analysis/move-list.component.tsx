@@ -2,8 +2,25 @@ import { strongAgainst } from '@/engine/pokemon/advantage.repository'
 import type { Move, PokemonType } from '@/engine/pokemon/pokemon.types'
 import { TYPE_COLORS } from '@/ui/shared/colors.constants'
 import { cssVars } from '@/ui/shared/dom.helpers'
+import { Hint } from '@/ui/shared/hint.component'
 
-const CATEGORY_LABELS: Record<Move['category'], string> = { PHYSICAL: 'físico', SPECIAL: 'especial' }
+const CATEGORIES: Record<Move['category'], { label: string; hint: string }> = {
+  PHYSICAL: { label: 'físico', hint: 'Golpe físico: usa o ATQ de quem ataca contra a DEF do alvo.' },
+  SPECIAL: { label: 'especial', hint: 'Golpe especial: usa o ATQ.ESP de quem ataca contra a DEF.ESP do alvo.' },
+}
+
+const COLUMNS = [
+  { title: 'Tipo', align: 'text-left', bubble: 'right', hint: 'O tipo decide contra quem o golpe bate mais forte.' },
+  {
+    title: 'Força',
+    align: 'text-right',
+    bubble: 'right',
+    hint: 'Quanto maior, mais forte o golpe. Golpe de status não tem força.',
+  },
+  { title: 'Recarga', align: 'pl-2 text-right', bubble: 'right', hint: 'Espera até poder usar o golpe de novo.' },
+] as const
+
+const UNDERLINE = 'underline decoration-dotted underline-offset-4'
 
 const seconds = (milliseconds: number) => `${(milliseconds / 1000).toLocaleString('pt-BR')} s`
 
@@ -40,8 +57,10 @@ function MoveRows({ move, level }: { move: Move; level: number }) {
       <tr className="align-top">
         <th scope="row" className="pt-2 pr-1 text-left">
           <b className="block text-[13px]">{move.name}</b>
-          <span className="font-medium text-muted">
-            {CATEGORY_LABELS[move.category]}
+          <span className="relative block font-medium text-muted">
+            <Hint text={CATEGORIES[move.category].hint} className={UNDERLINE} bubble="left">
+              {CATEGORIES[move.category].label}
+            </Hint>
             {locked && ` · nível ${move.learnLevel}`}
           </span>
         </th>
@@ -74,9 +93,15 @@ export function MoveList({ moves, level }: { moves: readonly Move[]; level: numb
           <thead>
             <tr>
               <th className={`${HEAD} text-left`}>Golpe</th>
-              <th className={`${HEAD} text-left`}>Tipo</th>
-              <th className={`${HEAD} text-right`}>Força</th>
-              <th className={`${HEAD} pl-2 text-right`}>Recarga</th>
+              {COLUMNS.map(({ title, align, bubble, hint }) => (
+                <th key={title} className={`${HEAD} ${align}`}>
+                  <span className="relative block">
+                    <Hint text={hint} className={`uppercase ${UNDERLINE}`} bubble={bubble}>
+                      {title}
+                    </Hint>
+                  </span>
+                </th>
+              ))}
             </tr>
           </thead>
           {sorted.map((move) => (

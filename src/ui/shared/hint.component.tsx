@@ -4,13 +4,17 @@ interface Props {
   text: string
   className: string
   children: ReactNode
+  /** onde o balão fica; por padrão, a largura do ancestral */
+  bubble?: keyof typeof BUBBLE
 }
+
+const BUBBLE = { stretch: 'inset-x-0', left: 'left-0 w-52', right: 'right-0 w-52' }
 
 /**
  * Explica o que está dentro: abre ao passar o mouse, tocar ou focar pelo teclado.
  * O balão ocupa a largura do ancestral `relative` mais próximo, para não sair da carta.
  */
-export function Hint({ text, className, children }: Props) {
+export function Hint({ text, className, children, bubble = 'stretch' }: Props) {
   const [open, setOpen] = useState(false)
 
   return (
@@ -32,7 +36,7 @@ export function Hint({ text, className, children }: Props) {
       {open && (
         <span
           role="tooltip"
-          className="absolute inset-x-0 bottom-full z-10 mb-2 rounded-xs border border-acc bg-head p-2.5 text-left text-[13px] leading-normal font-medium text-ink normal-case tracking-normal shadow-lg"
+          className={`${BUBBLE[bubble]} absolute bottom-full z-10 mb-2 rounded-xs border border-acc bg-head p-2.5 text-left text-[13px] leading-normal font-medium text-ink normal-case tracking-normal shadow-lg`}
         >
           {text}
         </span>
