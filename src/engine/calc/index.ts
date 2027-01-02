@@ -1,0 +1,7 @@
+// Todas as contas do jogo. Use como: import * as Calc from '@/engine/calc'
+export * from './constants'
+export * from './evaluation'
+export * from './fit'
+export * from './genetics'
+export * from './matchups'
+export * from './stats'

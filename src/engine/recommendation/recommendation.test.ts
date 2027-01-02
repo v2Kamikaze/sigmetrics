@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { evaluate } from '@/engine/evaluation.helpers'
+import * as Calc from '@/engine/calc'
 import { mapStats } from '@/engine/pokemon/pokemon.helpers'
 import { getDescendants, getLine, getSpecies } from '@/engine/pokemon/pokemon.repository'
 import type { Specimen, Stats } from '@/engine/pokemon/pokemon.types'
@@ -13,7 +13,7 @@ const max = mapStats(() => 31)
 function run(slug: string, ivs: Stats) {
   const specimen: Specimen = { ivs, level: 50, rarity: 1, nature: 'hardy', shiny: false, mode: 'pve' }
   const [first, ...rest] = getLine(getSpecies(slug))
-  return recommend([evaluate(first, specimen), ...rest.map((s) => evaluate(s, specimen))], specimen)
+  return recommend([Calc.evaluate(first, specimen), ...rest.map((s) => Calc.evaluate(s, specimen))], specimen)
 }
 
 describe('recomendação', () => {

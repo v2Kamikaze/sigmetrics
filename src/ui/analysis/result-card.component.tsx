@@ -1,4 +1,4 @@
-import type { Evaluation } from '@/engine/evaluation.helpers'
+import type * as Calc from '@/engine/calc'
 import { ROLE_LABELS, STAT_LABELS, STATS, TYPE_LABELS } from '@/engine/pokemon/pokemon.constants'
 import type { Specimen, Stat } from '@/engine/pokemon/pokemon.types'
 import { TYPE_COLORS } from '@/ui/shared/colors.constants'
@@ -20,7 +20,7 @@ const BIG = 'block text-xl font-extrabold'
 const SMALL = 'text-xs text-muted uppercase underline decoration-dotted underline-offset-4'
 
 type ResultCardProps = {
-  result: Evaluation
+  result: Calc.Evaluation
   current: boolean
   specimen: Specimen
   maxStat: number

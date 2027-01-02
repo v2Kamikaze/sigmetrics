@@ -1,4 +1,4 @@
-import { strongAgainst } from '@/engine/pokemon/advantage.repository'
+import * as Calc from '@/engine/calc'
 import { TYPE_LABELS } from '@/engine/pokemon/pokemon.constants'
 import type { Move, PokemonType } from '@/engine/pokemon/pokemon.types'
 import { TYPE_COLORS } from '@/ui/shared/colors.constants'
@@ -45,7 +45,7 @@ type AdvantageProps = {
 }
 
 function Advantage({ type }: AdvantageProps) {
-  const targets = strongAgainst(type)
+  const targets = Calc.strongAgainst(type)
   if (targets.length === 0) return <p className="text-muted">Não tem vantagem contra nenhum tipo</p>
   return (
     <div className="flex flex-wrap items-center gap-1">

@@ -1,18 +1,21 @@
-import type { Evaluation } from '@/engine/evaluation.helpers'
+import type * as Calc from '@/engine/calc'
 import { STAT_LABELS, STATS } from '@/engine/pokemon/pokemon.constants'
 import { evolvesWithin } from '@/engine/pokemon/pokemon.repository'
 import type { NonEmpty, Specimen, Stat } from '@/engine/pokemon/pokemon.types'
 import { restrictEvolutions } from './evolution.rules'
 import { tierRank } from './tier.helpers'
 
-/** diferença de nota considerada empate */
+/**
+ * Diferença de nota que conta como empate. A nota é estimativa: poucos pontos não bastam
+ * para dizer que um caminho é melhor que outro.
+ */
 export const TIE_MARGIN = 3
 
 export const statNames = (stats: readonly Stat[], separator = ' e ') =>
   stats.map((stat) => STAT_LABELS[stat]).join(separator)
 
 /** Tudo que as regras podem consultar. Se uma regra nova precisar de outro dado, acrescente aqui. */
-export function buildContext(line: NonEmpty<Evaluation>, specimen: Specimen) {
+export function buildContext(line: NonEmpty<Calc.Evaluation>, specimen: Specimen) {
   const [current, ...evolutions] = line
   const restriction = restrictEvolutions(current, evolutions, specimen)
 

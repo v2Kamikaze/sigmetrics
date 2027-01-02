@@ -1,6 +1,6 @@
 import chart from '@data/tipos.json'
-import { POKEMON_TYPES } from './pokemon.constants'
-import type { PokemonType } from './pokemon.types'
+import { POKEMON_TYPES } from '../pokemon/pokemon.constants'
+import type { PokemonType } from '../pokemon/pokemon.types'
 
 // só os fatores diferentes de 1: atacante -> defensor
 const table: Readonly<Record<string, Readonly<Record<string, number>>>> = chart

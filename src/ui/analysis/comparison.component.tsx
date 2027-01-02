@@ -1,18 +1,18 @@
-import type { Evaluation } from '@/engine/evaluation.helpers'
+import type * as Calc from '@/engine/calc'
 import { STAT_LABELS, STATS } from '@/engine/pokemon/pokemon.constants'
 import { Panel } from '@/ui/shared/panel.component'
 
-const ROWS: [string, (result: Evaluation) => number][] = [
+const ROWS: [string, (result: Calc.Evaluation) => number][] = [
   ['Nota', (r) => r.score],
   ['POWER', (r) => r.power],
   ['Encaixe IV', (r) => r.ivFit],
-  ...STATS.map((stat): [string, (r: Evaluation) => number] => [STAT_LABELS[stat], (r) => r.stats[stat]]),
+  ...STATS.map((stat): [string, (r: Calc.Evaluation) => number] => [STAT_LABELS[stat], (r) => r.stats[stat]]),
 ]
 
 const CELL = 'border-b border-line px-2.5 py-1.5 text-right whitespace-nowrap'
 
 type ComparisonProps = {
-  results: readonly Evaluation[]
+  results: readonly Calc.Evaluation[]
 }
 
 export function Comparison({ results }: ComparisonProps) {

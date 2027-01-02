@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { evaluate } from '@/engine/evaluation.helpers'
+import * as Calc from '@/engine/calc'
 import { mapStats } from '@/engine/pokemon/pokemon.helpers'
 import { getSpecies } from '@/engine/pokemon/pokemon.repository'
 import type { RarityMult } from '@/engine/pokemon/pokemon.types'
@@ -7,7 +7,7 @@ import { rateQuality } from './quality.helpers'
 
 function rate(slug: string, iv: number, rarity: RarityMult) {
   const specimen = { ivs: mapStats(() => iv), level: 50, rarity, nature: 'hardy', shiny: false, mode: 'pve' } as const
-  return rateQuality(evaluate(getSpecies(slug), specimen), specimen).label
+  return rateQuality(Calc.evaluate(getSpecies(slug), specimen), specimen).label
 }
 
 describe('o Pokémon é bom?', () => {

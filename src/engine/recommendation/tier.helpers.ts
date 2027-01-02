@@ -5,8 +5,10 @@ import type { Tier } from '@/engine/pokemon/pokemon.types'
 export const tierRank = (tier: Tier): number => TIERS.indexOf(tier)
 
 /**
- * ESTIMADO: encaixe mínimo para valer o investimento.
- * Caixa alta tolera IVs piores; caixa baixa exige IVs melhores.
+ * ESTIMADO: nota mínima para valer o investimento: 35, 45 ou 55.
+ *
+ * Motivo: uma espécie de tier alta continua boa com IVs medianos; numa de tier baixa, só um
+ * exemplar acima da média compensa os recursos gastos. Sem tier conhecida, fica o valor do meio.
  */
 export function minScore(tier: Tier): number {
   if (tier === 'Unranked' || tier === 'sem caixa') return 45

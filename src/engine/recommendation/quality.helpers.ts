@@ -1,4 +1,4 @@
-import type { Evaluation } from '@/engine/evaluation.helpers'
+import type * as Calc from '@/engine/calc'
 import type { Specimen } from '@/engine/pokemon/pokemon.types'
 import { minScore, tierRank } from './tier.helpers'
 
@@ -9,23 +9,30 @@ export interface Quality {
   readonly detail: string
 }
 
-/** encaixe a partir do qual os IVs contam como ótimos */
+/** nota a partir da qual os IVs contam como ótimos: três quartos do caminho até o perfeito */
 const GREAT_SCORE = 75
 
-/** -1 caixa baixa, 0 média ou desconhecida, 1 alta */
-function tierPoints(tier: Evaluation['tier']): number {
+/**
+ * Ponto do selo pela tier: -1 baixa, 0 média ou desconhecida, 1 alta.
+ * Motivo: o mesmo exemplar vale mais numa espécie melhor.
+ */
+function tierPoints(tier: Calc.Evaluation['tier']): number {
   if (tier === 'Unranked' || tier === 'sem caixa') return 0
   if (tierRank(tier) <= tierRank('Tier 2')) return 1
   return tierRank(tier) >= tierRank('Tier 5') ? -1 : 0
 }
 
+/** Ponto do selo pela raridade, que multiplica os atributos: Épico ou mais soma, Fraco e Comum tiram. */
 const rarityPoints = (rarity: Specimen['rarity']) => (rarity >= 1.6 ? 1 : rarity < 1.2 ? -1 : 0)
 
 /**
- * ESTIMADO: nota geral do exemplar na forma recomendada.
- * IVs abaixo do mínimo da tier já o reprovam; acima dele, tier e raridade sobem ou descem a nota.
+ * ESTIMADO: o selo do exemplar na forma recomendada.
+ *
+ * IVs abaixo do mínimo da tier dão 'Ruim' direto: tier e raridade não consertam IV no lugar errado.
+ * Acima dele, somam-se três pontos (IVs ótimos, tier, raridade): 2 ou mais é 'Ótimo', para exigir
+ * pelo menos duas qualidades; 0 ou 1 é 'Bom'; negativo é 'Mediano'.
  */
-export function rateQuality({ score, tier }: Evaluation, { rarity }: Specimen): Quality {
+export function rateQuality({ score, tier }: Calc.Evaluation, { rarity }: Specimen): Quality {
   const ivs = score >= GREAT_SCORE ? 'ótimos' : score >= minScore(tier) ? 'razoáveis' : 'fracos'
   const rarityText = { 1: 'alta', 0: 'média', [-1]: 'baixa' }[rarityPoints(rarity)]
   const detail = `IVs e natureza ${ivs}, raridade ${rarityText}.`

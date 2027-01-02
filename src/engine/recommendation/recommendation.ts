@@ -1,4 +1,4 @@
-import type { Evaluation } from '@/engine/evaluation.helpers'
+import type * as Calc from '@/engine/calc'
 import type { NonEmpty, Specimen } from '@/engine/pokemon/pokemon.types'
 import { type Quality, rateQuality } from './quality.helpers'
 import { reasonRule } from './reason.rules'
@@ -10,21 +10,21 @@ export interface Recommendation {
   readonly evolves: boolean
   readonly kind: VerdictKind
   /** forma que o veredito aponta */
-  readonly best: Evaluation
+  readonly best: Calc.Evaluation
   /** formas em destaque (mais de uma em empate) */
-  readonly winners: NonEmpty<Evaluation>
+  readonly winners: NonEmpty<Calc.Evaluation>
   readonly reasons: readonly string[]
   readonly worthCollecting: boolean
   readonly quality: Quality
 }
 
 interface Outcome {
-  readonly target: (context: RecommendationContext) => Evaluation
-  readonly winners: (context: RecommendationContext) => NonEmpty<Evaluation>
+  readonly target: (context: RecommendationContext) => Calc.Evaluation
+  readonly winners: (context: RecommendationContext) => NonEmpty<Calc.Evaluation>
   readonly title: (names: string) => string
 }
 
-const tiedForms = ({ tied, current }: RecommendationContext): NonEmpty<Evaluation> => {
+const tiedForms = ({ tied, current }: RecommendationContext): NonEmpty<Calc.Evaluation> => {
   const [leader = current, ...rest] = tied
   return [leader, ...rest]
 }
@@ -40,7 +40,7 @@ const OUTCOMES: Record<VerdictKind, Outcome> = {
 }
 
 /** ESTIMADO: recomendação do Sigmetrics. O primeiro item da linha é a forma atual. */
-export function recommend(line: NonEmpty<Evaluation>, specimen: Specimen): Recommendation {
+export function recommend(line: NonEmpty<Calc.Evaluation>, specimen: Specimen): Recommendation {
   const context = buildContext(line, specimen)
   const [verdict = DEFAULT_VERDICT] = verdictRule(context)
   const outcome = OUTCOMES[verdict.kind]

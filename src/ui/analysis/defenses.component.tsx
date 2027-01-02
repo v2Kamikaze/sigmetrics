@@ -1,4 +1,4 @@
-import { defenses, type Matchup } from '@/engine/pokemon/advantage.repository'
+import * as Calc from '@/engine/calc'
 import { TYPE_LABELS } from '@/engine/pokemon/pokemon.constants'
 import type { PokemonType } from '@/engine/pokemon/pokemon.types'
 import { TYPE_COLORS } from '@/ui/shared/colors.constants'
@@ -15,7 +15,7 @@ const EFFECTS: Record<number, string> = {
 
 type RowProps = {
   label: string
-  matchups: readonly Matchup[]
+  matchups: readonly Calc.Matchup[]
 }
 
 function Row({ label, matchups }: RowProps) {
@@ -42,7 +42,7 @@ type DefensesProps = {
 }
 
 export function Defenses({ types }: DefensesProps) {
-  const { weak, resists, immune } = defenses(types)
+  const { weak, resists, immune } = Calc.defenses(types)
   return (
     <div className="mt-3 grid gap-1.5 border-t border-line pt-2 text-[13px]">
       <Row label="é fraco contra" matchups={weak} />

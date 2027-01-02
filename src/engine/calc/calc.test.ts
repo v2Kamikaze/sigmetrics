@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { computeGenetics, computePower, computeStats, evaluate } from './evaluation.helpers'
-import { mapStats } from './pokemon/pokemon.helpers'
-import { getSpecies } from './pokemon/pokemon.repository'
-import type { Specimen, Stats } from './pokemon/pokemon.types'
+import { mapStats } from '../pokemon/pokemon.helpers'
+import { getSpecies } from '../pokemon/pokemon.repository'
+import type { Specimen, Stats } from '../pokemon/pokemon.types'
+import { computeGenetics, computePower, computeStats, evaluate } from '.'
 
 const base = mapStats(() => 35)
 const one = { pve: 1, pvp: 1 }
