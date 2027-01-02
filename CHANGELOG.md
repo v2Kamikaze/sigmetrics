@@ -2,6 +2,11 @@
 
 As versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## 0.16.0 - 2027-01-02
+
+- Logo novo em pixel art, também no ícone da aba.
+- Imagem de compartilhamento e telas do README atualizadas.
+
 ## 0.15.0 - 2027-01-02
 
 - A tier list agrupa por tier, em vez de multiplicador.
