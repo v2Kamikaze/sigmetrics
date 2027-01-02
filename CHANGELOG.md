@@ -2,6 +2,11 @@
 
 As versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## 0.14.0 - 2027-01-02
+
+- Tipos em português nas cartas, golpes, fraquezas e filtros.
+- Quando há uma só carta, ela fica mais larga.
+
 ## 0.13.4 - 2027-01-02
 
 - Explicações nos golpes: físico, especial, tipo, força e recarga.
