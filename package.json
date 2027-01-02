@@ -1,6 +1,6 @@
 {
   "name": "sigmetrics",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
@@ -11,6 +11,7 @@
     "test": "vitest run",
     "lint": "biome check",
     "lint:fix": "biome check --write",
+    "tutorial": "node scripts/capture-tutorial.mjs",
     "sprites": "node scripts/download-sprites.mjs",
     "dex": "node scripts/import-tierdex.mjs",
     "evolutions": "node scripts/import-evolutions.mjs",
