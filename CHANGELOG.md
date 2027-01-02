@@ -2,6 +2,10 @@
 
 As versões seguem [SemVer](https://semver.org/lang/pt-BR/).
 
+## 0.14.1 - 2027-01-02
+
+- Nos golpes, "bate dobrado" virou "vantagem contra".
+
 ## 0.14.0 - 2027-01-02
 
 - Tipos em português nas cartas, golpes, fraquezas e filtros.
