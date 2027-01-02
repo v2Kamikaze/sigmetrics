@@ -38,7 +38,7 @@ export function Tutorial() {
         <h2 id="tutorial-title" className="my-2 text-xl font-extrabold text-gold">
           {step.title}
         </h2>
-        <p className="min-h-24 text-[15px] leading-relaxed">{step.text}</p>
+        <p className="min-h-40 text-[15px] leading-relaxed whitespace-pre-line">{step.text}</p>
         {/* invertido: o avanço vem primeiro no HTML para receber o foco quando o diálogo abre */}
         <div className="mt-4 flex flex-row-reverse items-center gap-2">
           <button
