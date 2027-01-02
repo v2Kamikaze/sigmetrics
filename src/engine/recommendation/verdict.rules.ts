@@ -1,7 +1,8 @@
 // Decide o veredito. A primeira regra que se aplica vence, então a ordem importa.
-import { statNames, TIE_MARGIN } from './recommendation.context'
+import { TIE_MARGIN } from './constants'
+import { minScore } from './quality'
+import { statNames } from './recommendation.context'
 import { firstOf, when } from './rule.helpers'
-import { minScore } from './tier.helpers'
 
 export type VerdictKind = 'skip' | 'keep' | 'tie' | 'either' | 'evolve'
 

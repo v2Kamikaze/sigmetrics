@@ -2,14 +2,9 @@ import type * as Calc from '@/engine/calc'
 import { STAT_LABELS, STATS } from '@/engine/pokemon/pokemon.constants'
 import { evolvesWithin } from '@/engine/pokemon/pokemon.repository'
 import type { NonEmpty, Specimen, Stat } from '@/engine/pokemon/pokemon.types'
+import { TIE_MARGIN } from './constants'
 import { restrictEvolutions } from './evolution.rules'
-import { tierRank } from './tier.helpers'
-
-/**
- * Diferença de nota que conta como empate. A nota é estimativa: poucos pontos não bastam
- * para dizer que um caminho é melhor que outro.
- */
-export const TIE_MARGIN = 3
+import { tierRank } from './quality'
 
 export const statNames = (stats: readonly Stat[], separator = ' e ') =>
   stats.map((stat) => STAT_LABELS[stat]).join(separator)

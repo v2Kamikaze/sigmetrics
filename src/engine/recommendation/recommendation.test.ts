@@ -3,8 +3,8 @@ import * as Calc from '@/engine/calc'
 import { mapStats } from '@/engine/pokemon/pokemon.helpers'
 import { getDescendants, getLine, getSpecies } from '@/engine/pokemon/pokemon.repository'
 import type { Specimen, Stats } from '@/engine/pokemon/pokemon.types'
+import { minScore } from './quality'
 import { recommend } from './recommendation'
-import { minScore } from './tier.helpers'
 
 const zero = mapStats(() => 0)
 const mid = mapStats(() => 15)

@@ -1,5 +1,4 @@
-import type { QualityLabel } from '@/engine/recommendation/quality.helpers'
-import type { Recommendation } from '@/engine/recommendation/recommendation'
+import type { QualityLabel, Recommendation } from '@/engine/recommendation'
 import { Eyebrow } from '@/ui/shared/eyebrow.component'
 import { Hint } from '@/ui/shared/hint.component'
 import { Sprite } from '@/ui/shared/sprite.component'

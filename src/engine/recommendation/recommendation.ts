@@ -1,6 +1,7 @@
 import type * as Calc from '@/engine/calc'
 import type { NonEmpty, Specimen } from '@/engine/pokemon/pokemon.types'
-import { type Quality, rateQuality } from './quality.helpers'
+import { COLLECTIBLE_RARITY } from './constants'
+import { type Quality, rateQuality } from './quality'
 import { reasonRule } from './reason.rules'
 import { buildContext, type RecommendationContext } from './recommendation.context'
 import { DEFAULT_VERDICT, type VerdictKind, verdictRule } from './verdict.rules'
@@ -56,7 +57,7 @@ export function recommend(line: NonEmpty<Calc.Evaluation>, specimen: Specimen): 
     best: outcome.target(context),
     winners,
     reasons: [...context.restrictionReasons, ...verdict.reasons, ...reasonRule(context)],
-    worthCollecting: specimen.shiny || specimen.rarity >= 1.6,
+    worthCollecting: specimen.shiny || specimen.rarity >= COLLECTIBLE_RARITY,
     quality: rateQuality(outcome.target(context), specimen),
   }
 }

@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import * as Calc from '@/engine/calc'
 import { getLine } from '@/engine/pokemon/pokemon.repository'
 import type { Species, Specimen } from '@/engine/pokemon/pokemon.types'
-import { recommend } from '@/engine/recommendation/recommendation'
+import { recommend } from '@/engine/recommendation'
 
 export function useAnalysis(species: Species, specimen: Specimen) {
   return useMemo(() => {
