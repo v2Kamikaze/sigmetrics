@@ -47,4 +47,7 @@ describe('recomendação', () => {
   it('caixa alta tolera IVs piores', () => {
     expect([minScore('Tier 2'), minScore('Tier 4'), minScore('Tier 6')]).toEqual([35, 45, 55])
   })
+  it('quem não evolui aparece só com o nome', () => {
+    expect(run('tyranitar', max).title).toBe('Tyranitar')
+  })
 })

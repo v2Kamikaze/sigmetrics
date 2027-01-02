@@ -14,7 +14,7 @@ const QUALITY_COLORS: Record<QualityLabel, string> = {
 }
 
 export function Verdict({ recommendation, shiny }: { recommendation: Recommendation; shiny: boolean }) {
-  const { title, best, winners, reasons, worthCollecting, quality } = recommendation
+  const { title, evolves, best, winners, reasons, worthCollecting, quality } = recommendation
   return (
     <section className="flex flex-wrap items-center gap-5 rounded-xs border-2 border-acc bg-panel p-5.5 shadow-block">
       <div className="mx-auto flex flex-wrap justify-center">
@@ -29,7 +29,7 @@ export function Verdict({ recommendation, shiny }: { recommendation: Recommendat
         ))}
       </div>
       <div className="flex-[1_1_280px]">
-        <Eyebrow>Melhor caminho (estimativa)</Eyebrow>
+        <Eyebrow>{evolves ? 'Melhor caminho' : 'Avaliação'} (estimativa)</Eyebrow>
         <h2 className="my-1.5 text-[clamp(20px,2.6vw,26px)] leading-tight font-extrabold text-gold">{title}</h2>
         <p className="my-2 flex flex-wrap items-center gap-2.5">
           <strong

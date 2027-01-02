@@ -7,6 +7,7 @@ import { DEFAULT_VERDICT, type VerdictKind, verdictRule } from './verdict.rules'
 
 export interface Recommendation {
   readonly title: string
+  readonly evolves: boolean
   readonly kind: VerdictKind
   /** forma que o veredito aponta */
   readonly best: Evaluation
@@ -44,10 +45,14 @@ export function recommend(line: NonEmpty<Evaluation>, specimen: Specimen): Recom
   const [verdict = DEFAULT_VERDICT] = verdictRule(context)
   const outcome = OUTCOMES[verdict.kind]
   const winners = outcome.winners(context)
+  const names = winners.map((w) => w.species.name).join(' ou ')
+  // sem evolução não há o que decidir: o título é só o nome
+  const evolves = line.length > 1
 
   return {
     kind: verdict.kind,
-    title: outcome.title(winners.map((w) => w.species.name).join(' ou ')),
+    title: !evolves && verdict.kind === 'keep' ? names : outcome.title(names),
+    evolves,
     best: outcome.target(context),
     winners,
     reasons: [...context.restrictionReasons, ...verdict.reasons, ...reasonRule(context)],
